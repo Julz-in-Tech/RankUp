@@ -1,0 +1,23 @@
+# Tool configuration only. Dependencies live in requirements/*.in.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+# E/W/F: errors, I: import order, B: bugbear, UP: modern syntax,
+# S: security (bandit rules), DJ: Django best practices
+select = ["E", "W", "F", "I", "B", "UP", "S", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+"conftest.py" = ["S101"]
+"config/settings/*.py" = ["F403", "F405"]
+"config/settings/dev.py" = ["F403", "F405", "S105"]
+"config/settings/test.py" = ["F403", "F405", "S105"]
+
+[tool.pytest.ini_options]
+# --ds wins over the DJANGO_SETTINGS_MODULE=dev that docker compose sets.
+addopts = "--ds=config.settings.test -ra --strict-markers"
+python_files = ["test_*.py"]

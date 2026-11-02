@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (lint, migrations, tests, API schema, deploy check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create CI environment file
+        run: cp .env.example .env
+
+      - name: Build backend image
+        run: docker compose build backend
+
+      - name: Start database and Redis
+        run: docker compose up -d --wait db redis
+
+      # Run as the runner's own user so files written to the bind mount are writable.
+      - name: Lint (ruff)
+        run: docker compose run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp backend sh -c "ruff check . && ruff format --check ."
+
+      - name: No missing migrations
+        run: docker compose run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp backend python manage.py makemigrations --check --dry-run
+
+      - name: Tests (pytest)
+        run: docker compose run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp backend pytest
+
+      - name: OpenAPI schema is up to date
+        run: |
+          docker compose run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp backend python manage.py spectacular --file openapi.yaml --validate --fail-on-warn
+          git diff --exit-code -- backend/openapi.yaml
+
+      - name: Production settings pass Django's deploy checks
+        run: |
+          docker compose run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -e DJANGO_SETTINGS_MODULE=config.settings.prod \
+            -e DJANGO_SECRET_KEY="$(openssl rand -hex 48)" \
+            -e DJANGO_ALLOWED_HOSTS=rankup.example \
+            backend python manage.py check --deploy --fail-level WARNING
+
+  frontend:
+    name: Frontend (lint, types, tests, build, API contract, audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: TypeScript API types match backend/openapi.yaml
+        run: |
+          npm run api:types
+          git diff --exit-code -- src/api/schema.d.ts
+
+      # Fails on high/critical. Known moderate: minimatch ReDoS in dev-only lint tooling
+      # (fixed only in minimatch 11; see docs/threat-model.md).
+      - name: Dependency vulnerabilities (npm audit)
+        run: npm audit --audit-level=high
+
+  security:
+    name: Security scans (Bandit, pip-audit, gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans the full history
+
+      - name: Secret scanning (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
+      - name: Build backend image
+        run: cp .env.example .env && docker compose build backend
+
+      - name: Static analysis (Bandit)
+        run: docker compose run --rm --no-deps backend bandit -r apps config -x "*/tests/*" -ll
+
+      - name: Dependency vulnerabilities (pip-audit)
+        run: docker compose run --rm --no-deps -e HOME=/tmp backend pip-audit
+
+  semgrep:
+    name: Static analysis (Semgrep)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container: semgrep/semgrep:1.97.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config p/python --config p/django --metrics=off --error backend
