@@ -1,0 +1,60 @@
+# 12 — Data Sources and Verification
+
+## What it does
+This is the trust system behind every piece of transport information. It answers, for anything on screen: **Where did this come from? Has someone checked it? When?**
+
+## Verification statuses
+| Status | Passenger sees | Typical source |
+|---|---|---|
+| `official` | Official information | Authority or operator publication (for example Gautrain) |
+| `verified` | Verified by RankUp | Moderator checked it (field survey, phone call, multiple sources) |
+| `source_imported` | From public map data – not yet checked | OpenStreetMap import |
+| `community_reported` | Reported by the community – not confirmed | Accepted user report |
+| `unverified` | Not yet verified | Draft |
+| `outdated` | May be out of date | Was verified, now needs re-checking |
+
+Plus the computed `is_stale` flag (last verified > 180 days ago) and the separate `is_dev_fixture` flag.
+
+## Where the code lives
+| Side | Path |
+|---|---|
+| Backend | `backend/apps/core/verification.py` (`VerificationStatus`, `VerifiedContent` abstract model, `is_stale`), `backend/apps/core/serializers.py` (`VerificationSerializer`), `backend/apps/core/models.py` (DataSource), `backend/apps/core/management/commands/assert_no_dev_fixtures.py` (**the production container runs this first and refuses to start if fixtures exist**) ✅ built |
+| Backend | `backend/fixtures/dev/` (fake data), `backend/apps/places/management/commands/import_osm.py` |
+| Frontend | `frontend/src/components/ui/VerificationBadge.tsx`, `SourceInfo.tsx`, `TestDataBadge.tsx` |
+
+## Development fixtures
+- Located only in `backend/fixtures/dev/`, loaded by `manage.py load_dev_fixtures` (works in dev only).
+- Every fixture row has `is_dev_fixture = true` and a `data_sources` row of kind `dev_fixture`.
+- Fixture names include "(TEST DATA)". Fixture coordinates may sit on real streets so the map looks realistic, but **routes, signal meanings and notices in fixtures use obviously fake destinations** ("Test Destination A").
+- The frontend shows a yellow **TEST DATA** badge on any fixture record.
+
+## Real data sources to investigate
+| Source | What | Licence notes |
+|---|---|---|
+| OpenStreetMap (Overpass / Geofabrik extract) | Bus stops and stations, rail and Gautrain stations, some taxi ranks | ODbL: attribution required; share-alike applies to derived databases |
+| Gautrain public information | Stations, Gautrain bus routes | Check terms; record the URL as the source |
+| Rea Vaya / Metrobus / PUTCO / Tshwane bus info | Bus stations and routes | Check each operator's terms |
+| Municipal / provincial transport data (City of Johannesburg, Gauteng Dept. of Roads and Transport) | Rank lists, integrated transport plans | Often PDFs; enter manually with the source |
+| Academic and NGO research on minibus taxi networks (for example the WhereIsMyTransport open data, if still available) | Routes, ranks | Check licence before use |
+| Field surveys (you / volunteers) | Hand signals, rank details, routes | Record date, surveyor and method |
+
+**Mapping services do not provide minibus-taxi routes or hand-signal meanings.** These must come from local, sourced research.
+
+## Rules
+- Every content row has a `source_id`. Published signal guides additionally need `last_verified_at` (database constraint).
+- Only admins can set `official`.
+- Changing a record's content resets it to `unverified` unless the editor re-verifies it in the same action.
+
+## Tests
+Fixture loader refuses to run in production; production startup check fails with fixtures present; badge text for each status; `is_stale` computation; editing resets the status.
+
+## Importing real places
+`python manage.py import_places` loads `backend/apps/places/data/johannesburg_places.json` (added 2026-11-02):
+- **41 places from OpenStreetMap** (ODbL, "© OpenStreetMap contributors"), status `source_imported`: Noord ("MTN") Taxi Rank, Bree Street Taxi Rank, Wanderers Taxi Rank, Alexandra Taxi Rank, Johannesburg Park Station, Rosebank Gautrain Station and the 35 Rea Vaya stations mapped on OSM. Rea Vaya stations mapped twice (one per direction) were merged.
+- **3 placeholders** (no location, status `unverified`): Honeydew, Cosmo City and Enkomeni taxi ranks. They are not on OSM, and coordinates are never guessed. Add the real location once someone has checked it on the ground.
+- **Not included:** Putco. OSM only has Putco *depots* (where buses are parked), not passenger terminals. Bus depots are left out for the same reason.
+
+The file is a hand-checked snapshot, so imports are repeatable and don't depend on the Overpass API being up. Running the command again updates places by `external_ref`, but **never touches a place that staff have reviewed (its status changed) or deleted**.
+
+## Status
+🟡 Verification block, sources, test-data loader and production guard done. Johannesburg place import done (`import_places`). Full Gauteng OSM import not built yet.
