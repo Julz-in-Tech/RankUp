@@ -1,0 +1,31 @@
+# Feature Guides
+
+There is one file per feature. Every file uses the same sections:
+
+1. **What it does** — in plain English
+2. **User journey** — step by step, from the passenger's point of view
+3. **Where the code lives** — exact folders in `backend/` and `frontend/`
+4. **Data** — database tables used
+5. **API** — endpoints (the full contract is in [../api-contracts.md](../api-contracts.md))
+6. **Rules and safeguards** — what must never happen
+7. **Security and privacy**
+8. **Tests**
+9. **Status** — honest progress tracking
+
+| # | Feature | Status |
+|---|---|---|
+| 01 | [Home page](01-home.md) | ✅ Done |
+| 02 | [Nearby transport and map](02-nearby-transport-map.md) | ✅ Done |
+| 03 | [Taxi rank finder](03-taxi-rank-finder.md) | ✅ Done (routes pending) |
+| 04 | [Taxi route finder](04-taxi-routes.md) | Planned |
+| 05 | [How to stop a taxi (hand signals)](05-hand-signal-guide.md) | Planned |
+| 06 | [E-hailing pickup information](06-ehailing-pickup-info.md) | Planned |
+| 07 | [Passenger safety centre](07-safety-centre.md) | Planned |
+| 08 | [Reports and moderation](08-reports-moderation.md) | Planned |
+| 09 | [Accounts and login](09-accounts.md) | Planned |
+| 10 | [Admin dashboard](10-admin-dashboard.md) | Planned |
+| 11 | [Search and geocoding](11-search-and-geocoding.md) | 🟡 Partly done |
+| 12 | [Data sources and verification](12-data-sources-and-verification.md) | 🟡 Partly done |
+
+**Status values:** Planned → In progress → Backend done → Frontend done → Tested → Released.
+Update the status here **and** in the feature file whenever it changes.

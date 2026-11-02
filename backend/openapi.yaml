@@ -1,0 +1,508 @@
+openapi: 3.0.3
+info:
+  title: RankUp API
+  version: 1.0.0
+  description: See docs/api-contracts.md for conventions.
+paths:
+  /api/v1/areas/search:
+    get:
+      operationId: v1_areas_search_list
+      description: GET /areas/search?q= — autocomplete for suburbs, townships and
+        landmarks.
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Area'
+          description: ''
+  /api/v1/categories:
+    get:
+      operationId: v1_categories_list
+      description: GET /categories — transport types and their icons.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/health:
+    get:
+      operationId: v1_health_retrieve
+      description: Used by Docker / load balancer health checks. Reveals nothing but
+        up/down.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/places/{place_id}:
+    get:
+      operationId: v1_places_retrieve
+      description: GET /places/{id} — unpublished or deleted places return 404.
+      parameters:
+      - in: path
+        name: place_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceDetail'
+          description: ''
+  /api/v1/places/nearby:
+    get:
+      operationId: v1_places_nearby_retrieve
+      description: |-
+        GET /places/nearby — places near a point, closest first.
+
+        Privacy: the coordinates are used for this query only. They are never saved,
+        and the log filter removes them from request logs.
+      parameters:
+      - in: query
+        name: categories
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 400
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 100
+          default: 5000
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPlaceList'
+          description: ''
+  /api/v1/places/search:
+    get:
+      operationId: v1_places_search_retrieve
+      description: GET /places/search?q= — by name, alias or area.
+      parameters:
+      - in: query
+        name: categories
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 400
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: q
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+        required: true
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 100
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPlaceList'
+          description: ''
+components:
+  schemas:
+    Area:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        kind:
+          $ref: '#/components/schemas/AreaKindEnum'
+        municipality:
+          type: string
+          maxLength: 150
+        province:
+          type: string
+          maxLength: 100
+        centroid:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+      required:
+      - centroid
+      - id
+      - kind
+      - name
+    AreaKindEnum:
+      enum:
+      - suburb
+      - township
+      - cbd
+      - landmark
+      - shopping_centre
+      - municipality
+      type: string
+      description: |-
+        * `suburb` - Suburb
+        * `township` - Township
+        * `cbd` - City centre
+        * `landmark` - Landmark
+        * `shopping_centre` - Shopping centre
+        * `municipality` - Municipality
+    AreaSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+      required:
+      - id
+      - name
+    Category:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 100
+        icon_key:
+          type: string
+          maxLength: 40
+      required:
+      - code
+      - icon_key
+      - name
+    DataSourceSummary:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/DataSourceSummaryKindEnum'
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - kind
+      - name
+    DataSourceSummaryKindEnum:
+      enum:
+      - official
+      - operator
+      - openstreetmap
+      - field_survey
+      - community
+      - research
+      - dev_fixture
+      type: string
+      description: |-
+        * `official` - Official authority
+        * `operator` - Transport operator
+        * `openstreetmap` - OpenStreetMap
+        * `field_survey` - Field survey
+        * `community` - Community report
+        * `research` - Published research
+        * `dev_fixture` - Development test data
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+      - status
+    PaginatedPlaceList:
+      type: object
+      description: Response shape of the paginated place endpoints (for the API schema).
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Place'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    Place:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        category:
+          $ref: '#/components/schemas/Category'
+        area:
+          allOf:
+          - $ref: '#/components/schemas/AreaSummary'
+          nullable: true
+        address_text:
+          type: string
+          maxLength: 300
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - area
+      - category
+      - distance_m
+      - id
+      - location
+      - name
+      - verification
+    PlaceDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        category:
+          $ref: '#/components/schemas/Category'
+        area:
+          allOf:
+          - $ref: '#/components/schemas/AreaSummary'
+          nullable: true
+        address_text:
+          type: string
+          maxLength: 300
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+        description:
+          type: string
+        operating_hours:
+          nullable: true
+        contact_phone:
+          type: string
+          maxLength: 30
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - area
+      - category
+      - distance_m
+      - id
+      - location
+      - name
+      - verification
+    StatusEnum:
+      enum:
+      - active
+      - temporarily_closed
+      - closed
+      type: string
+      description: |-
+        * `active` - Open
+        * `temporarily_closed` - Temporarily closed
+        * `closed` - Closed
+    Verification:
+      type: object
+      description: |-
+        The `verification` object included in every transport record.
+
+        Use on a model serializer as: verification = VerificationSerializer(source="*", read_only=True)
+      properties:
+        status:
+          type: string
+        status_label:
+          type: string
+        source:
+          $ref: '#/components/schemas/DataSourceSummary'
+        last_verified_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_stale:
+          type: boolean
+        is_dev_fixture:
+          type: boolean
+      required:
+      - is_dev_fixture
+      - is_stale
+      - last_verified_at
+      - source
+      - status
+      - status_label
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

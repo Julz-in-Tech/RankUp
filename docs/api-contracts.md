@@ -1,0 +1,154 @@
+# API Contracts
+
+> Status: **PROPOSED — awaiting approval.**
+> This is the single agreed list of endpoints. Codex and Claude must both follow it.
+> Changing an endpoint means updating this file **in the same commit**.
+
+## 1. Conventions
+
+- Base path: `/api/v1`
+- JSON only. Field names use `snake_case`.
+- Times are ISO-8601 UTC (`2026-11-02T08:30:00Z`). Distances are in **metres** (integers).
+- **Pagination:** `?page=1&page_size=20` (`page_size` max 50). The response looks like this:
+  ```json
+  { "count": 134, "page": 1, "page_size": 20, "results": [ ... ] }
+  ```
+- **Errors** follow RFC 9457 "problem details", and never include stack traces or SQL:
+  ```json
+  { "type": "validation_error", "title": "Invalid request", "status": 400,
+    "errors": { "radius_m": ["Must be at most 50000."] } }
+  ```
+- **Authentication:** an HttpOnly session cookie. Any request that changes data (POST, PATCH, DELETE) must send the `X-CSRFToken` header.
+- **Rate limiting:** `429 Too Many Requests` with a `Retry-After` header.
+- Unknown JSON fields in request bodies return a **400 error** (they are rejected, not silently ignored).
+
+### The shared `verification` object (included in every transport record)
+```json
+"verification": {
+  "status": "verified",
+  "status_label": "Verified by RankUp",
+  "source": { "name": "Field survey, Oct 2026", "kind": "field_survey", "url": null },
+  "last_verified_at": "2026-10-14T00:00:00Z",
+  "is_stale": false,
+  "is_dev_fixture": false
+}
+```
+
+## 2. Public endpoints (no account needed)
+
+| Method & path | Purpose | Key parameters |
+|---|---|---|
+| `GET /categories` | Transport categories and their icons | — |
+| `GET /places/nearby` | Places near a point, sorted by distance | `lat`, `lng` (required, limited to Southern Africa bounds), `radius_m` (default 5000, **max 50000**), `categories` (comma list), `page` |
+| `GET /places/search` | Search places by name, alias or area | `q` (2–100 chars), optional `lat`/`lng` to sort by distance, `categories`, `radius_m` |
+| `GET /places/{id}` | Place detail | — |
+| `GET /places/{id}/routes` | Routes starting at this rank | — |
+| `GET /areas/search` | Autocomplete for suburbs, townships and landmarks (our own table) | `q` |
+| `GET /geocode` | Free-text address → coordinates (backend calls the provider) | `q` |
+| `GET /routes/search` | Find verified taxi routes | `from_area_id` **or** `from_lat`+`from_lng`; `to_area_id` **or** `to_q` |
+| `GET /routes/{id}` | Route detail including variations and stops | — |
+| `GET /signals/gestures` | All gesture shapes (for the visual guide) | — |
+| `GET /signals/guides` | Signal guides for a journey | `from_area_id`, `to_area_id`, or `route_id` |
+| `GET /signals/guides/{id}` | Guide detail | — |
+| `GET /pickup-notices` | E-hailing pickup information | `lat`+`lng`+`radius_m` **or** `area_id`; `service`; `type` |
+| `GET /pickup-notices/{id}` | Notice detail | — |
+| `GET /safety/notices` | Current safety notices | `area_id` or `lat`/`lng`/`radius_m` |
+| `GET /safety/emergency-contacts` | Verified emergency numbers | — |
+| `POST /reports` | Submit a report (see D8 for anonymous reports) | body below |
+| `GET /share/{token}` | View a trip share *(later phase)* | — |
+
+### Example: `GET /places/nearby?lat=-26.2041&lng=28.0473&radius_m=5000&categories=taxi_rank`
+```json
+{
+  "count": 2, "page": 1, "page_size": 20,
+  "results": [{
+    "id": "3f6c…",
+    "name": "Example Rank (TEST DATA)",
+    "category": { "code": "taxi_rank", "name": "Taxi rank", "icon_key": "taxi_rank" },
+    "area": { "id": "a1…", "name": "Johannesburg CBD" },
+    "address_text": "…",
+    "location": { "lat": -26.20, "lng": 28.04 },
+    "distance_m": 640,
+    "status": "active",
+    "verification": { "status": "verified", "is_dev_fixture": true, "...": "..." }
+  }]
+}
+```
+
+### Example: `POST /reports`
+```json
+{
+  "report_type": "wrong_route_info",
+  "target_type": "route",
+  "target_id": "9b2…",
+  "description": "This taxi no longer stops at …",
+  "location": { "lat": -26.19, "lng": 28.03 }
+}
+```
+Response `201`: `{ "id": "…", "status": "submitted" }`. The report is **not** published.
+
+## 3. Authentication endpoints
+
+| Method & path | Purpose |
+|---|---|
+| `GET /auth/csrf` | Sets the CSRF cookie |
+| `POST /auth/register` | `{email, password, display_name?}` → always the same response (prevents email enumeration) |
+| `POST /auth/verify-email` | `{token}` |
+| `POST /auth/login` | `{email, password}` → `200 {mfa_required: true}` for staff, otherwise a session |
+| `POST /auth/mfa/verify` | `{code}` or `{recovery_code}` |
+| `POST /auth/mfa/setup` / `POST /auth/mfa/confirm` | TOTP enrolment (required for moderators and admins) |
+| `POST /auth/logout` | Ends the current session |
+| `POST /auth/password-reset/request` | `{email}` → always `202`, whether or not the email exists |
+| `POST /auth/password-reset/confirm` | `{token, new_password}` → revokes all of the user's sessions |
+| `GET /auth/session` | The current user (`id`, `email`, `display_name`, `role`, `mfa_enabled`) or `401` |
+
+## 4. "Me" endpoints (logged-in user, only ever their own data)
+
+| Method & path | Purpose |
+|---|---|
+| `GET/PATCH /me` | Profile (only `display_name` can be changed. `email` and `role` cannot be changed here.) |
+| `POST /me/change-password` | `{current_password, new_password}` |
+| `DELETE /me` | Delete account (needs the password) |
+| `GET /me/export` | Download my data (POPIA access request) |
+| `GET /me/sessions` / `DELETE /me/sessions/{id}` / `DELETE /me/sessions` | List and revoke sessions |
+| `GET /me/reports` | My report history (status only, no moderator notes) |
+| `GET/POST /me/saved-places`, `PATCH/DELETE /me/saved-places/{id}` | Saved places and destinations |
+| `…/me/trip-shares` *(later phase)* | Create, list and revoke trip shares |
+
+**IDOR rule:** every `/me/*` query is filtered by `user = request.user` inside the selector. An ID belonging to someone else returns `404` (not `403`), so the API does not even confirm that it exists.
+
+## 5. Staff endpoints (`/api/v1/admin/...`)
+
+All of these need a logged-in **moderator or admin with MFA completed in this session**.
+
+| Resource | Endpoints | Moderator | Admin |
+|---|---|---|---|
+| Reports | `GET /admin/reports`, `GET /admin/reports/{id}`, `POST /admin/reports/{id}/transition` `{to_status, note}` | ✅ | ✅ |
+| Pickup notices | CRUD + `POST …/{id}/verify` | ✅ | ✅ |
+| Safety notices | CRUD + verify | ✅ | ✅ |
+| Places | CRUD + verify | edit, verify | ✅ |
+| Routes / variations / stops | CRUD + verify | edit, verify | ✅ |
+| Signal guides and gestures | CRUD + verify | edit only | ✅ (verify and publish) |
+| Mark anything as `official` | — | ❌ | ✅ |
+| Categories, data sources, emergency contacts, operators, areas | CRUD | ❌ | ✅ |
+| Users | `GET /admin/users`, `PATCH /admin/users/{id}` `{role, is_active}` | ❌ | ✅ (cannot change their own role) |
+| Audit log | `GET /admin/audit-log` | own actions | ✅ all |
+| Stats | `GET /admin/stats` | ✅ | ✅ |
+| Dev data | `POST /admin/dev/load-fixtures` | **dev environment only** | **dev environment only** |
+
+(The exact moderator/admin split is decision D6.)
+
+## 6. Rate limits (initial values, configurable)
+
+| Endpoint | Limit |
+|---|---|
+| `POST /auth/login` | 5 per minute per IP+email, 20 per hour per IP; progressive delay after failures |
+| `POST /auth/register` | 5 per hour per IP |
+| `POST /auth/password-reset/request` | 3 per hour per email, 10 per hour per IP |
+| `POST /auth/mfa/verify` | 5 per 5 minutes per session |
+| `POST /reports` | 10 per day per user; 3 per day per IP if anonymous |
+| `GET /places/*`, `/routes/*`, `/signals/*` | 60 per minute per IP |
+| `GET /geocode` | 10 per minute per IP (protects the external provider) |
+| Everything else | 120 per minute per IP |
+
+Maximum request body: **64 KB** (no file uploads in v1; see D9).
