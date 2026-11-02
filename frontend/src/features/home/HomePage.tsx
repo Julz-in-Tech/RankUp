@@ -62,14 +62,14 @@ export function HomePage() {
   return (
     <div className="space-y-10">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-brand-700 px-5 py-10 text-white sm:px-10 sm:py-14">
-        <div className="absolute -right-10 -top-10 opacity-10" aria-hidden="true">
+      <section className="relative overflow-hidden glass rounded-3xl bg-gradient-to-br from-brand-500/30 via-white/[0.03] to-accent-500/10 px-5 py-10 text-white sm:px-10 sm:py-14">
+        <div className="absolute -right-10 -top-10 opacity-[0.06] mix-blend-luminosity" aria-hidden="true">
           <LogoMark className="h-64 w-64" />
         </div>
         <div className="relative max-w-2xl space-y-5">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Where are you going today?</h1>
-          <p className="text-lg text-brand-100">Find taxi ranks and nearby transport, and travel with confidence.</p>
-          <div className="text-slate-900">
+          <p className="text-lg text-slate-300">Find taxi ranks and nearby transport, and travel with confidence.</p>
+          <div>
             <AreaSearch
               size="lg"
               label="Search for a suburb, township or landmark"
@@ -81,7 +81,7 @@ export function HomePage() {
             type="button"
             onClick={request}
             disabled={state.status === "locating"}
-            className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 font-semibold text-slate-900 shadow hover:bg-accent-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400/50 disabled:opacity-70"
+            className="inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 font-semibold text-ink-950 shadow-[0_8px_30px_-8px_rgba(245,158,11,0.6)] hover:bg-accent-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400/50 disabled:opacity-70"
           >
             {state.status === "locating" ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
@@ -95,7 +95,7 @@ export function HomePage() {
               {problem}
             </p>
           )}
-          <p className="text-xs text-brand-100">
+          <p className="text-xs text-slate-400">
             We only use your location to find what's near you. It is never saved.
           </p>
         </div>
@@ -111,14 +111,14 @@ export function HomePage() {
             <li key={to}>
               <Link
                 to={to}
-                className="group flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                className="group flex h-full flex-col gap-3 glass rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-brand-300/40 hover:bg-white/[0.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400/30 to-brand-600/20 text-brand-200 ring-1 ring-inset ring-brand-300/20">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block font-semibold text-slate-900">{title}</span>
-                  <span className="block text-sm text-slate-600">{text}</span>
+                  <span className="block font-semibold text-white">{title}</span>
+                  <span className="block text-sm text-slate-300">{text}</span>
                 </span>
               </Link>
             </li>
@@ -131,8 +131,8 @@ export function HomePage() {
       {recent.length > 0 && (
         <section aria-labelledby="recent-title" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 id="recent-title" className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              <History className="h-5 w-5 text-slate-500" aria-hidden="true" /> Recent searches
+            <h2 id="recent-title" className="flex items-center gap-2 text-lg font-semibold text-white">
+              <History className="h-5 w-5 text-slate-400" aria-hidden="true" /> Recent searches
             </h2>
             <button
               type="button"
@@ -154,14 +154,14 @@ export function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-slate-500">Saved only on this device.</p>
+          <p className="text-xs text-slate-400">Saved only on this device.</p>
         </section>
       )}
 
       <section className="card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-semibold text-slate-900">Travel safely</h2>
-          <p className="text-slate-600">Safety notices and how to report a problem.</p>
+          <h2 className="font-semibold text-white">Travel safely</h2>
+          <p className="text-slate-300">Safety notices and how to report a problem.</p>
         </div>
         <Link to="/safety" className="btn-secondary">
           Safety centre <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -180,7 +180,7 @@ function NearbyPreview() {
   return (
     <section aria-labelledby="preview-title" className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 id="preview-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="preview-title" className="text-lg font-semibold text-white">
           Nearby {origin!.label === "Your current location" ? "you" : origin!.label}
         </h2>
         <Link to="/nearby" className="link text-sm">

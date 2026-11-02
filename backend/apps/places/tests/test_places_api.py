@@ -157,6 +157,24 @@ def test_search_rejects_bad_input(api_client, params):
     assert api_client.get("/api/v1/places/search", params).status_code == 400
 
 
+def test_unmapped_place_is_found_by_name_but_never_nearby(api_client):
+    f.place("Rank near", at=f.ONE_KM_NORTH)
+    f.place("Rank unmapped", location=None)
+
+    assert names(nearby(api_client, radius_m=50_000)) == ["Rank near"]
+
+    by_name = api_client.get("/api/v1/places/search", {"q": "Rank"}).json()["results"]
+    unmapped = next(p for p in by_name if p["name"] == "Rank unmapped")
+    assert unmapped["location"] is None
+
+    # With a point, mapped places come first (sorted by distance), unmapped ones last.
+    with_point = api_client.get(
+        "/api/v1/places/search", {"q": "Rank", "lat": f.CBD[0], "lng": f.CBD[1]}
+    ).json()["results"]
+    assert [p["name"] for p in with_point] == ["Rank near", "Rank unmapped"]
+    assert with_point[1]["distance_m"] is None
+
+
 # --- Place detail ------------------------------------------------------------------------
 
 
@@ -176,6 +194,13 @@ def test_detail_shows_contact_details_only_when_verified(api_client):
     assert trusted_data["operating_hours"] == {"summary": "05:00–20:00"}
     assert unchecked_data["contact_phone"] == ""
     assert unchecked_data["operating_hours"] is None
+
+
+def test_detail_of_unmapped_place_has_null_location(api_client):
+    unmapped = f.place("Unmapped", location=None)
+    response = api_client.get(f"/api/v1/places/{unmapped.id}")
+    assert response.status_code == 200
+    assert response.json()["location"] is None
 
 
 def test_detail_of_unpublished_place_is_404(api_client):

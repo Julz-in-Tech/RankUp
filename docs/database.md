@@ -63,7 +63,7 @@ The API also returns a computed `is_stale` flag when `last_verified_at` is older
 | Table | Key columns |
 |---|---|
 | `transport_categories` | id, code (`taxi_rank`, `taxi_stop`, `metered_taxi`, `ehailing_pickup_point`, `bus_station`, `bus_stop`, `gautrain_station`, `gautrain_bus_stop`, `rail_station`, `long_distance_bus_terminal`), name, icon_key, sort_order |
-| `transport_places` | id, category_id, name, description, address_text, area_id, location (Point, **GiST index**), operating_hours (jsonb, only if verified), contact_phone, website, status (`active`, `temporarily_closed`, `closed`), external_ref (for example an OSM id) **+ verification block** |
+| `transport_places` | id, category_id, name, description, address_text, area_id, location (Point, **GiST index**; **nullable** — empty only for a placeholder: a real place whose position hasn't been mapped yet), operating_hours (jsonb, only if verified), contact_phone, website, status (`active`, `temporarily_closed`, `closed`), external_ref (for example an OSM id) **+ verification block** |
 | `place_aliases` | id, place_id, alias (for example "Bree", "Noord") |
 
 ### taxi_routes

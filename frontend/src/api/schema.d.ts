@@ -183,7 +183,7 @@ export interface components {
             readonly location: {
                 lat: number;
                 lng: number;
-            };
+            } | null;
             readonly distance_m: number | null;
             status?: components["schemas"]["StatusEnum"];
             readonly verification: components["schemas"]["Verification"];
@@ -198,7 +198,7 @@ export interface components {
             readonly location: {
                 lat: number;
                 lng: number;
-            };
+            } | null;
             readonly distance_m: number | null;
             status?: components["schemas"]["StatusEnum"];
             readonly verification: components["schemas"]["Verification"];

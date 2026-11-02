@@ -383,6 +383,7 @@ components:
             lng:
               type: number
           readOnly: true
+          nullable: true
         distance_m:
           type: integer
           nullable: true
@@ -431,6 +432,7 @@ components:
             lng:
               type: number
           readOnly: true
+          nullable: true
         distance_m:
           type: integer
           nullable: true

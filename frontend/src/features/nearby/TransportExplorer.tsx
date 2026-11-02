@@ -65,7 +65,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
           <label htmlFor="name-search" className="sr-only">
             {nameSearch.label}
           </label>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
             id="name-search"
             type="search"
@@ -73,7 +73,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
             value={nameText}
             onChange={(e) => setNameText(e.target.value)}
             placeholder={nameSearch.placeholder}
-            className="w-full rounded-2xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30"
+            className="input py-2.5 pl-10 pr-3"
           />
         </div>
       )}
@@ -82,7 +82,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
       <div className="space-y-2">
         <fieldset className="flex flex-wrap items-center gap-2">
           <legend className="sr-only">Distance</legend>
-          <span className="mr-1 text-sm font-medium text-slate-600" aria-hidden="true">
+          <span className="mr-1 text-sm font-medium text-slate-300" aria-hidden="true">
             Within
           </span>
           {RADIUS_OPTIONS.map((option) => (
@@ -120,14 +120,14 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
 
       {/* Map / list toggle (mobile only; desktop shows both side by side) */}
       {ready && (
-        <div className="flex rounded-xl bg-slate-100 p-1 lg:hidden" role="group" aria-label="Choose view">
+        <div className="flex rounded-xl border border-white/10 bg-white/5 p-1 lg:hidden" role="group" aria-label="Choose view">
           {(["list", "map"] as const).map((v) => (
             <button
               key={v}
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium text-slate-600 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium text-slate-300 aria-pressed:bg-white/15 aria-pressed:text-white aria-pressed:shadow-glass"
             >
               {v === "list" ? <List className="h-4 w-4" aria-hidden="true" /> : <MapIcon className="h-4 w-4" aria-hidden="true" />}
               {v === "list" ? "List" : "Map"}
@@ -154,7 +154,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
               </EmptyState>
             )}
             {results.length > 0 && (
-              <p className="text-sm text-slate-600" aria-live="polite">
+              <p className="text-sm text-slate-300" aria-live="polite">
                 {places.data!.count > results.length
                   ? `Showing the closest ${MAX_PAGE_SIZE} of ${places.data!.count} places`
                   : `${places.data!.count} ${places.data!.count === 1 ? "place" : "places"} found`}
@@ -171,7 +171,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
 
           <section
             aria-label="Map"
-            className={`${view === "list" ? "hidden lg:block" : ""} h-[65vh] overflow-hidden rounded-2xl border border-slate-200 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]`}
+            className={`${view === "list" ? "hidden lg:block" : ""} h-[65vh] overflow-hidden rounded-2xl border border-white/10 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]`}
           >
             <LazyMapView origin={origin?.coords ?? null} places={results} selectedId={selectedId} onSelect={select} />
           </section>

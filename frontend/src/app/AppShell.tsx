@@ -6,7 +6,7 @@ import { Logo } from "../components/brand/Logo";
 import { BOTTOM_NAV, NAV_ITEMS } from "./navigation";
 
 const desktopLink = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`;
+  `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? "bg-brand-400/15 text-brand-300" : "text-slate-300 hover:bg-white/10 hover:text-white"}`;
 
 export function AppShell() {
   const location = useLocation();
@@ -25,11 +25,11 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-lg focus:bg-ink-800 focus:px-4 focus:text-white focus:py-2 focus:shadow">
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-[1100] border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-[1100] border-b border-white/10 bg-ink-950/70 backdrop-blur-2xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
           <Link to="/" aria-label="RankUp home" className="shrink-0">
             <Logo />
@@ -50,7 +50,7 @@ export function AppShell() {
             </Link>
             <button
               type="button"
-              className="hidden rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:inline-flex xl:hidden"
+              className="hidden rounded-lg p-2 text-slate-200 hover:bg-white/10 md:inline-flex xl:hidden"
               aria-label="Open menu"
               aria-expanded={moreOpen}
               onClick={() => setMoreOpen(!moreOpen)}
@@ -65,7 +65,7 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <footer className="hidden border-t border-slate-200 py-6 text-center text-sm text-slate-500 md:block">
+      <footer className="hidden border-t border-white/10 py-6 text-center text-sm text-slate-400 md:block">
         RankUp · Information is labelled with its source and when it was last checked. · Map data ©
         OpenStreetMap contributors
       </footer>
@@ -73,7 +73,7 @@ export function AppShell() {
       {/* Mobile bottom navigation */}
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-[1100] border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[1100] border-t border-white/10 bg-ink-950/80 backdrop-blur-2xl pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <ul className="grid grid-cols-5">
           {bottomItems.map(({ to, short, Icon }) => (
@@ -82,7 +82,7 @@ export function AppShell() {
                 to={to}
                 end={to === "/"}
                 className={({ isActive }) =>
-                  `flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive ? "text-brand-700" : "text-slate-500"}`
+                  `flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive ? "text-brand-300" : "text-slate-400"}`
                 }
               >
                 <Icon className="h-6 w-6" aria-hidden="true" />
@@ -95,7 +95,7 @@ export function AppShell() {
               type="button"
               aria-expanded={moreOpen}
               onClick={() => setMoreOpen(!moreOpen)}
-              className={`flex w-full flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${moreOpen ? "text-brand-700" : "text-slate-500"}`}
+              className={`flex w-full flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${moreOpen ? "text-brand-300" : "text-slate-400"}`}
             >
               {moreOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
               More
@@ -106,10 +106,10 @@ export function AppShell() {
 
       {/* "More" sheet (mobile) / menu (tablet) */}
       {moreOpen && (
-        <div className="fixed inset-0 z-[1050] bg-slate-900/40 xl:hidden" onClick={() => setMoreOpen(false)}>
+        <div className="fixed inset-0 z-[1050] bg-black/60 backdrop-blur-sm xl:hidden" onClick={() => setMoreOpen(false)}>
           <nav
             aria-label="More"
-            className="absolute inset-x-0 bottom-16 rounded-t-3xl bg-white p-4 shadow-xl md:bottom-auto md:left-auto md:right-4 md:top-20 md:w-72 md:rounded-2xl"
+            className="absolute inset-x-0 bottom-16 glass-solid rounded-t-3xl p-4 md:bottom-auto md:left-auto md:right-4 md:top-20 md:w-72 md:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <ul className="space-y-1">
@@ -119,7 +119,7 @@ export function AppShell() {
                     to={to}
                     end={to === "/"}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-xl px-3 py-3 font-medium ${isActive ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-slate-50"}`
+                      `flex items-center gap-3 rounded-xl px-3 py-3 font-medium ${isActive ? "bg-brand-400/15 text-brand-300" : "text-slate-200 hover:bg-white/5"}`
                     }
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />

@@ -1,5 +1,6 @@
 import type { RouteObject } from "react-router-dom";
 
+import { HelpPage } from "../features/help/HelpPage";
 import { HomePage } from "../features/home/HomePage";
 import {
   AccountPage,
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
       { path: "signals", element: <SignalGuidePage /> },
       { path: "safety", element: <SafetyPage /> },
       { path: "e-hailing", element: <EhailingPage /> },
+      { path: "help", element: <HelpPage /> },
       { path: "account", element: <AccountPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

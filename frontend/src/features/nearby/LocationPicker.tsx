@@ -46,19 +46,19 @@ export function LocationPicker() {
       </div>
 
       {problem && (
-        <p role="status" className="rounded-xl bg-info-50 px-3 py-2 text-sm text-info-700">
+        <p role="status" className="rounded-xl bg-info-400/10 px-3 py-2 text-sm text-info-300">
           {problem}
         </p>
       )}
 
       {origin && (
-        <p className="flex items-center gap-2 text-sm text-slate-700">
-          <MapPin className="h-4 w-4 text-brand-700" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-sm text-slate-200">
+          <MapPin className="h-4 w-4 text-brand-300" aria-hidden="true" />
           Showing results near <strong>{origin.label}</strong>
           <button
             type="button"
             onClick={() => setOrigin(null)}
-            className="ml-1 inline-flex items-center rounded-full p-1 text-slate-500 hover:bg-slate-100"
+            className="ml-1 inline-flex items-center rounded-full p-1 text-slate-400 hover:bg-white/10"
             aria-label="Clear starting point"
           >
             <X className="h-4 w-4" aria-hidden="true" />

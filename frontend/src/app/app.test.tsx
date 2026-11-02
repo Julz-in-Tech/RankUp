@@ -24,6 +24,7 @@ describe("navigation", () => {
       "Hand Signal Guide",
       "Transport Safety",
       "E-hailing Information",
+      "Help & FAQ",
       "My Account",
     ]) {
       expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
@@ -146,6 +147,24 @@ describe("nearby transport", () => {
   });
 });
 
+describe("help and safety", () => {
+  it("answers common questions for newcomers", async () => {
+    mockApi();
+    renderApp("/help");
+    expect(screen.getByRole("heading", { level: 1, name: "Help & FAQ" })).toBeInTheDocument();
+    await userEvent.click(screen.getByText("Do I need a travel card for taxis?"));
+    expect(screen.getByText(/only take cash/i)).toBeVisible();
+  });
+
+  it("shows safety tips next to the emergency guidance", () => {
+    mockApi();
+    renderApp("/safety");
+    expect(screen.getByRole("heading", { name: "Safety tips" })).toBeInTheDocument();
+    expect(screen.getByText(/confirm the destination with the driver/i)).toBeInTheDocument();
+    expect(screen.getByText(/RankUp is not an emergency service/i)).toBeInTheDocument();
+  });
+});
+
 describe("place detail", () => {
   it("shows verification details and never invents routes", async () => {
     mockApi((url) =>
@@ -157,6 +176,26 @@ describe("place detail", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Test Taxi Rank A (TEST DATA)" })).toBeInTheDocument();
     expect(screen.getByText("RankUp development test data")).toBeInTheDocument();
     expect(screen.getByText(/haven't verified the routes from this rank yet/i)).toBeInTheDocument();
+  });
+
+  it("explains when a place hasn't been mapped yet, with no directions or map", async () => {
+    mockApi((url) =>
+      url.pathname === "/api/v1/places/p1"
+        ? {
+            body: {
+              ...place({ name: "Unmapped Rank", location: null, distance_m: null }),
+              description: "",
+              operating_hours: null,
+              contact_phone: "",
+              website: "",
+            },
+          }
+        : undefined,
+    );
+    renderApp("/places/p1");
+    expect(await screen.findByRole("heading", { level: 1, name: "Unmapped Rank" })).toBeInTheDocument();
+    expect(screen.getByText(/haven't mapped where this rank is yet/i)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /get directions/i })).not.toBeInTheDocument();
   });
 
   it("shows a not-found message for a missing place", async () => {
