@@ -16,9 +16,9 @@ const STATUS: Record<string, { tone: Tone; Icon: ComponentType<{ className?: str
 };
 
 const TONE_CLASSES: Record<Tone, string> = {
-  verified: "bg-verified-50 text-verified-700 ring-verified-700/20",
-  caution: "bg-caution-50 text-caution-700 ring-caution-700/20",
-  neutral: "bg-slate-100 text-slate-700 ring-slate-500/20",
+  verified: "bg-verified-400/10 text-verified-300 ring-verified-300/25",
+  caution: "bg-caution-400/10 text-caution-300 ring-caution-300/25",
+  neutral: "bg-white/10 text-slate-200 ring-white/15",
 };
 
 /** Icon + words + colour, so meaning never depends on colour alone. */
@@ -37,7 +37,7 @@ export function VerificationBadge({ verification }: { verification: Verification
 export function TestDataBadge() {
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full bg-accent-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-700 ring-1 ring-inset ring-accent-700/30"
+      className="inline-flex items-center gap-1 rounded-full bg-accent-400/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-300 ring-1 ring-inset ring-accent-300/30"
       title="Fake data for development. This place does not exist."
     >
       <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
@@ -48,19 +48,19 @@ export function TestDataBadge() {
 
 export function VerificationDetails({ verification }: { verification: Verification }) {
   return (
-    <div className="space-y-2 text-sm text-slate-700">
+    <div className="space-y-2 text-sm text-slate-200">
       <div className="flex flex-wrap items-center gap-2">
         <VerificationBadge verification={verification} />
         {verification.is_dev_fixture && <TestDataBadge />}
       </div>
       <dl className="grid grid-cols-[auto,1fr] gap-x-3 gap-y-1">
-        <dt className="text-slate-500">Source</dt>
+        <dt className="text-slate-400">Source</dt>
         <dd>{verification.source.name}</dd>
-        <dt className="text-slate-500">Last checked</dt>
+        <dt className="text-slate-400">Last checked</dt>
         <dd>{verification.last_verified_at ? formatDate(verification.last_verified_at) : "Not yet checked"}</dd>
       </dl>
       {verification.is_stale && verification.last_verified_at && (
-        <p className="flex items-center gap-1.5 text-caution-700">
+        <p className="flex items-center gap-1.5 text-caution-300">
           <AlertTriangle className="h-4 w-4" aria-hidden="true" />
           This information may be out of date.
         </p>

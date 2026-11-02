@@ -38,6 +38,13 @@ Small, reviewable pull requests: roughly one feature slice (backend + tests, the
 
 **Checkpoint:** component tests + Playwright tests on mobile and desktop viewports.
 
+## Requested on 2026-11-02 (in this order, each with a review checkpoint)
+1. ✅ **Real places:** Johannesburg ranks, Park Station, Rosebank Gautrain and Rea Vaya stations from OpenStreetMap, plus 3 unmapped placeholders (see features/12).
+2. **Accounts + access rules + first-login tour.** Sign up, log in, log out, password reset (D2 sessions). Without an account, only *finding the nearest rank* and *searching places* work; Emergency and the safety centre stay open to everyone. Other features need sign-in. After the first login, a short tour of pop-ups with **Next** and a small **×** to exit.
+3. **Hand signals from published research**, with the source cited on every guide.
+4. **Walk trail + walking / in-a-car detection.** Records the walk, shows the distance and guides you back to the start. Saved to the user's account, which **changes D15 ("no live tracking")** and needs a POPIA privacy review; to be written up as a new feature doc and decision first. Works only while the app is open (web app limit).
+5. **Fares:** official published fares (Gautrain, Rea Vaya, Putco); taxi fares only with a recorded source. Needs routes (feature 04).
+
 ## Phase 4 — Administration dashboard
 Report queue, content management (places, routes, guides, notices), verification actions, user and role management, audit-log viewer, stats.
 

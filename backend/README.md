@@ -31,7 +31,7 @@ backend/
 │   ├── core/         ✅ verification block, data sources, errors, pagination, logging
 │   ├── accounts/     🟡 user model done; auth endpoints next
 │   ├── geo/          ✅ areas + autocomplete (aliases, typo-tolerant)
-│   ├── places/       ✅ categories, places, PostGIS nearby + text search, load_dev_fixtures
+│   ├── places/       ✅ categories, places, PostGIS nearby + text search, load_dev_fixtures, import_places
 │   ├── taxi_routes/  hand_signals/
 │   ├── pickup_notices/  safety/  reports/  audit/
 ├── fixtures/dev/     labelled TEST DATA only

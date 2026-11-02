@@ -74,6 +74,7 @@
   }]
 }
 ```
+`location` is **`null`** for a place we know exists but haven't mapped yet (a *placeholder*). Such places are returned by `/places/search` (after the mapped ones, with `distance_m: null`) and `/places/{id}`, but **never** by `/places/nearby`. Clients must not offer directions or a map pin for them.
 
 ### Example: `POST /reports`
 ```json

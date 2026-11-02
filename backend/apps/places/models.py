@@ -39,7 +39,9 @@ class TransportPlace(UUIDModel, TimeStampedModel, SoftDeleteModel, VerifiedConte
         "geo.Area", on_delete=models.SET_NULL, null=True, blank=True, related_name="places"
     )
     # Spatial index is created automatically for geometry fields.
-    location = gis_models.PointField(geography=True, srid=4326)
+    # Empty only for a place we know exists but haven't mapped yet ("placeholder"):
+    # it can be found by name, but never appears on the map or in nearby results.
+    location = gis_models.PointField(geography=True, srid=4326, null=True, blank=True)
     # Shown to passengers ONLY when the place is verified or official.
     operating_hours = models.JSONField(null=True, blank=True)
     contact_phone = models.CharField(max_length=30, blank=True)

@@ -75,7 +75,8 @@ class CategorySerializer(serializers.ModelSerializer):
 class PlaceSerializer(serializers.ModelSerializer):
     category = CategorySerializer()
     area = AreaSummarySerializer(allow_null=True)
-    location = LatLngField()
+    # null for a place whose location hasn't been mapped yet.
+    location = LatLngField(allow_null=True)
     distance_m = serializers.SerializerMethodField()
     verification = VerificationSerializer(source="*", read_only=True)
 

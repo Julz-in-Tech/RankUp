@@ -75,7 +75,7 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
         {label}
       </label>
       <Search
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 ${size === "lg" ? "left-4 h-5 w-5" : "left-3 h-4 w-4"}`}
+        className={`pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 text-slate-400 ${size === "lg" ? "left-4 h-5 w-5" : "left-3 h-4 w-4"}`}
         aria-hidden="true"
       />
       <input
@@ -98,10 +98,10 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={onKeyDown}
-        className={`w-full rounded-2xl border border-slate-300 bg-white pr-10 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30 ${inputSize}`}
+        className={`input pr-10 ${inputSize}`}
       />
       {isFetching && (
-        <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-slate-400" aria-hidden="true" />
+        <Loader2 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 animate-spin text-slate-400" aria-hidden="true" />
       )}
 
       {showList && (
@@ -109,11 +109,11 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
           id={`${id}-list`}
           role="listbox"
           aria-label={`${label} suggestions`}
-          className="absolute z-[1000] mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-slate-200 bg-white py-1 shadow-lg"
+          className="absolute z-[1000] mt-2 max-h-72 w-full overflow-auto glass-solid rounded-2xl py-1"
         >
-          {isError && <li className="px-4 py-3 text-sm text-danger-700">Search isn't available right now.</li>}
+          {isError && <li className="px-4 py-3 text-sm text-danger-300">Search isn't available right now.</li>}
           {!isError && !isFetching && areas.length === 0 && (
-            <li className="px-4 py-3 text-sm text-slate-600">No matching places yet. Try another name.</li>
+            <li className="px-4 py-3 text-sm text-slate-300">No matching places yet. Try another name.</li>
           )}
           {areas.map((area, index) => (
             <li
@@ -125,11 +125,11 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
                 e.preventDefault();
                 choose(area);
               }}
-              className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${index === active ? "bg-brand-50" : "hover:bg-slate-50"}`}
+              className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${index === active ? "bg-brand-400/15" : "hover:bg-white/5"}`}
             >
-              <MapPin className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
-              <span className="flex-1 text-slate-900">{area.name}</span>
-              <span className="text-xs text-slate-500">{KIND_LABELS[area.kind] ?? area.kind}</span>
+              <MapPin className="h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+              <span className="flex-1 text-white">{area.name}</span>
+              <span className="text-xs text-slate-400">{KIND_LABELS[area.kind] ?? area.kind}</span>
             </li>
           ))}
         </ul>

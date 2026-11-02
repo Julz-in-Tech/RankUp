@@ -15,4 +15,5 @@ export type Place = Schemas["Place"];
 export type PlaceDetail = Schemas["PlaceDetail"];
 export type PaginatedPlaceList = Schemas["PaginatedPlaceList"];
 export type Verification = Schemas["Verification"];
-export type LatLng = Place["location"];
+// A place's location is null while it hasn't been mapped yet; LatLng itself is always a real point.
+export type LatLng = NonNullable<Place["location"]>;

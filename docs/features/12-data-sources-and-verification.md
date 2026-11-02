@@ -48,5 +48,13 @@ Plus the computed `is_stale` flag (last verified > 180 days ago) and the separat
 ## Tests
 Fixture loader refuses to run in production; production startup check fails with fixtures present; badge text for each status; `is_stale` computation; editing resets the status.
 
+## Importing real places
+`python manage.py import_places` loads `backend/apps/places/data/johannesburg_places.json` (added 2026-11-02):
+- **41 places from OpenStreetMap** (ODbL, "© OpenStreetMap contributors"), status `source_imported`: Noord ("MTN") Taxi Rank, Bree Street Taxi Rank, Wanderers Taxi Rank, Alexandra Taxi Rank, Johannesburg Park Station, Rosebank Gautrain Station and the 35 Rea Vaya stations mapped on OSM. Rea Vaya stations mapped twice (one per direction) were merged.
+- **3 placeholders** (no location, status `unverified`): Honeydew, Cosmo City and Enkomeni taxi ranks. They are not on OSM, and coordinates are never guessed. Add the real location once someone has checked it on the ground.
+- **Not included:** Putco. OSM only has Putco *depots* (where buses are parked), not passenger terminals. Bus depots are left out for the same reason.
+
+The file is a hand-checked snapshot, so imports are repeatable and don't depend on the Overpass API being up. Running the command again updates places by `external_ref`, but **never touches a place that staff have reviewed (its status changed) or deleted**.
+
 ## Status
-🟡 Verification block, sources, test-data loader and production guard done. OSM import not built yet.
+🟡 Verification block, sources, test-data loader and production guard done. Johannesburg place import done (`import_places`). Full Gauteng OSM import not built yet.

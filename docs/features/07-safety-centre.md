@@ -47,5 +47,8 @@ Loaded from the `emergency_contacts` table. Each entry has a source and last-ver
 - Backend: expired notices hidden; coarsened location in the public serializer; emergency contacts ordered; (later) share token expiry and revocation, and other users' shares give 404.
 - Frontend: disclaimer visible; tel: links have clear labels; the emergency button is reachable from every page via keyboard.
 
+### 5. Safety tips *(added 2026-11-02)*
+General passenger advice that applies anywhere (before you leave, at the rank, on the way, at night, if something feels wrong). It is plain guidance, not transport data, so it lives in the frontend: `frontend/src/features/safety/SafetyTips.tsx`. Anything about a **specific** place or time (an unsafe stop, a strike) must be a moderated safety notice instead.
+
 ## Status
-Planned (trip sharing: later phase)
+🟡 Safety tips and the emergency disclaimer done (frontend, tested). Notices, emergency numbers and reporting: planned. Trip sharing: later phase.

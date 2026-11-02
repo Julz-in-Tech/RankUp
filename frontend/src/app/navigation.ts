@@ -1,5 +1,6 @@
 import {
   CarTaxiFront,
+  CircleHelp,
   Hand,
   Home,
   MapPinned,
@@ -26,6 +27,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/signals", label: "Hand Signal Guide", short: "Stop a Taxi", Icon: Hand },
   { to: "/safety", label: "Transport Safety", short: "Safety", Icon: Shield },
   { to: "/e-hailing", label: "E-hailing Information", short: "E-hailing", Icon: Smartphone },
+  { to: "/help", label: "Help & FAQ", short: "Help", Icon: CircleHelp },
   { to: "/account", label: "My Account", short: "Account", Icon: UserRound },
 ];
 

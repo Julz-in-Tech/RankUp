@@ -20,12 +20,13 @@ There is one file per feature. Every file uses the same sections:
 | 04 | [Taxi route finder](04-taxi-routes.md) | Planned |
 | 05 | [How to stop a taxi (hand signals)](05-hand-signal-guide.md) | Planned |
 | 06 | [E-hailing pickup information](06-ehailing-pickup-info.md) | Planned |
-| 07 | [Passenger safety centre](07-safety-centre.md) | Planned |
+| 07 | [Passenger safety centre](07-safety-centre.md) | 🟡 Partly done (safety tips) |
 | 08 | [Reports and moderation](08-reports-moderation.md) | Planned |
 | 09 | [Accounts and login](09-accounts.md) | Planned |
 | 10 | [Admin dashboard](10-admin-dashboard.md) | Planned |
 | 11 | [Search and geocoding](11-search-and-geocoding.md) | 🟡 Partly done |
 | 12 | [Data sources and verification](12-data-sources-and-verification.md) | 🟡 Partly done |
+| 13 | [Help & FAQ](13-help-faq.md) | Frontend done · Tested |
 
 **Status values:** Planned → In progress → Backend done → Frontend done → Tested → Released.
 Update the status here **and** in the feature file whenever it changes.

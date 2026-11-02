@@ -24,6 +24,11 @@ export interface MapViewProps {
   onSelect: (id: string) => void;
 }
 
+/** Places that haven't been mapped yet have no location, so they get no marker. */
+function isMapped(place: Place): place is Place & { location: LatLng } {
+  return place.location !== null;
+}
+
 const iconCache = new Map<string, L.DivIcon>();
 
 /** Marker icons are built from OUR static SVG only, never from API text (no XSS). */
@@ -45,8 +50,9 @@ function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
         borderRadius: 12,
         background: bg,
         color: fg,
-        border: `3px solid ${selected ? "#0F172A" : "#FFFFFF"}`,
-        boxShadow: "0 2px 6px rgba(15,23,42,.35)",
+        // On the dark map the selected marker gets an amber ring and glow.
+        border: `3px solid ${selected ? "#FBBF24" : "#FFFFFF"}`,
+        boxShadow: selected ? "0 0 0 4px rgba(251,191,36,.25), 0 4px 14px rgba(0,0,0,.6)" : "0 2px 8px rgba(0,0,0,.55)",
       }}
     >
       <Icon width={selected ? 22 : 18} height={selected ? 22 : 18} />
@@ -60,7 +66,7 @@ function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
 function FitToContent({ origin, places }: Pick<MapViewProps, "origin" | "places">) {
   const map = useMap();
   useEffect(() => {
-    const points: [number, number][] = places.map((p) => [p.location.lat, p.location.lng]);
+    const points: [number, number][] = places.filter(isMapped).map((p) => [p.location.lat, p.location.lng]);
     if (origin) points.push([origin.lat, origin.lng]);
     if (points.length === 1) map.setView(points[0]!, 15);
     else if (points.length > 1) map.fitBounds(points, { padding: [40, 40], maxZoom: 16 });
@@ -71,7 +77,7 @@ function FitToContent({ origin, places }: Pick<MapViewProps, "origin" | "places"
 export default function MapView({ origin, places, selectedId, onSelect }: MapViewProps) {
   const markers = useMemo(
     () =>
-      places.map((place) => (
+      places.filter(isMapped).map((place) => (
         <Marker
           key={place.id}
           position={[place.location.lat, place.location.lng]}
@@ -104,7 +110,7 @@ export default function MapView({ origin, places, selectedId, onSelect }: MapVie
         <CircleMarker
           center={[origin.lat, origin.lng]}
           radius={9}
-          pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#2563EB", fillOpacity: 1 }}
+          pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#4466E0", fillOpacity: 1 }}
         />
       )}
       {markers}

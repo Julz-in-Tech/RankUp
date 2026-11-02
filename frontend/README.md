@@ -48,14 +48,35 @@ Files: `public/logo.svg` (full logo), `public/favicon.svg` (browser tab icon), `
 3. Same address = cookies stay first-party and **no CORS setup is needed**.
 4. When the backend API changes: `npm run api:types` regenerates `src/api/schema.d.ts`, and TypeScript shows every place that needs updating. CI fails if you forget.
 
+## Look and feel: dark glass
+RankUp has **one** look: dark "glass". There is no light/dark switch, so never add `dark:` classes.
+- The page is near-black ink (`ink-950`) with soft blue and amber glows behind it (`body::before` in `src/index.css`).
+- Panels are see-through glass. Use the shared classes in `src/index.css` instead of picking colours by hand:
+
+| Class | Use |
+|---|---|
+| `.glass` | Any panel or tile (add your own padding and rounding) |
+| `.glass-solid` | Things that float over content: menus, dropdowns, sheets |
+| `.card` | A glass panel with standard padding |
+| `.input` | Text and search inputs |
+| `.btn-primary` / `.btn-secondary` / `.chip` / `.link` | Buttons, filter chips and links |
+
+- Text colours: headings `text-white`, body `text-slate-200`, secondary `text-slate-300`, hints `text-slate-400`.
+- The map tiles are darkened with a CSS filter (bottom of `src/index.css`). The tile provider itself is unchanged (decision D5).
+
 ## Design tokens
 | Token | Colour | Use |
 |---|---|---|
-| `brand-700` | Route blue `#1E3A8A` | Primary buttons, active navigation, links |
-| `accent-500` | Taxi amber `#F59E0B` | Highlights, taxi rank markers, "use my location" |
-| `verified-700` | Green `#15803D` | Verified / official badges |
-| `caution-700` | Amber-brown `#B45309` | Unconfirmed, may be out of date |
-| `danger-700` | Red `#B91C1C` | Errors, emergency button |
+| `ink-950` | Near-black `#05070F` | Page background (`ink-700`–`900` for raised surfaces) |
+| `brand-500` | Route blue `#4466E0` | Primary buttons (gradient `brand-400` → `brand-600`) |
+| `brand-300` | Light route blue `#93B4FF` | Links, active navigation, icons on dark |
+| `accent-500` | Taxi amber `#F59E0B` | Highlights, taxi rank markers, "use my location" (`accent-300` for amber text) |
+| `verified-300` | Green `#6EE7A8` | Verified / official badges |
+| `caution-300` | Orange `#FDBA74` | Unconfirmed, may be out of date |
+| `danger-300` / `danger-700` | Red `#FCA5A5` / `#B91C1C` | Error text / emergency button |
+| `info-300` | Sky `#7DD3FC` | Information notes |
+
+Status colours: use the **300** shade for text and icons, and the **400** shade at low opacity for tints (for example `bg-verified-400/10`).
 | `info-700` | Sky `#0369A1` | Information messages |
 
 Badges always combine **icon + text + colour**; colour alone never carries meaning.

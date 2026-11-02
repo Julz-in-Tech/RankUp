@@ -1,0 +1,531 @@
+{
+  "about": "Johannesburg transport places for RankUp. Built 2026-11-02 from OpenStreetMap (Overpass API) and checked by hand. Load with: python manage.py import_places. Re-running updates records by external_ref.",
+  "sources": {
+    "openstreetmap": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL 1.0",
+      "attribution_text": "© OpenStreetMap contributors"
+    },
+    "placeholder": {
+      "name": "RankUp team – places waiting to be mapped",
+      "url": "",
+      "licence": "",
+      "attribution_text": ""
+    }
+  },
+  "places": [
+    {
+      "external_ref": "osm:way/235100008",
+      "lat": -26.199023,
+      "lng": 28.047791,
+      "description": "",
+      "address_text": "Plein Street, Johannesburg CBD",
+      "aliases": [
+        "MTN Taxi Rank",
+        "MTN Noord Taxi Rank",
+        "MTN rank",
+        "Noord"
+      ],
+      "name": "Noord Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7886257586",
+      "lat": -26.200813,
+      "lng": 28.036534,
+      "description": "",
+      "address_text": "Bree Street, Johannesburg CBD",
+      "aliases": [
+        "Bree Taxi Rank",
+        "Bree"
+      ],
+      "name": "Bree Street Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1566814304",
+      "lat": -26.197454,
+      "lng": 28.044251,
+      "description": "",
+      "address_text": "Johannesburg CBD, next to Park Station",
+      "aliases": [
+        "Wanderers"
+      ],
+      "name": "Wanderers Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1233250529",
+      "lat": -26.105631,
+      "lng": 28.101427,
+      "description": "",
+      "address_text": "Selborne Street, Alexandra",
+      "aliases": [
+        "Alex Taxi Rank",
+        "Alex rank",
+        "Alexandre Taxi Rank"
+      ],
+      "name": "Alexandra Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6983463551",
+      "lat": -26.195541,
+      "lng": 28.041633,
+      "description": "Johannesburg's main train station, in the CBD.",
+      "address_text": "Johannesburg CBD",
+      "aliases": [
+        "Park Station",
+        "Gautrain Park Station",
+        "Joburg Park Station"
+      ],
+      "name": "Johannesburg Park Station",
+      "category": "rail_station",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6983544367",
+      "lat": -26.145068,
+      "lng": 28.044142,
+      "description": "",
+      "address_text": "Rosebank",
+      "aliases": [
+        "Rosebank station",
+        "Rosebank Gautrain"
+      ],
+      "name": "Rosebank Gautrain Station",
+      "category": "gautrain_station",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1558084337",
+      "name": "Arthol Square Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.106412,
+      "lng": 28.06552,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1558084335",
+      "name": "Balfour Park Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.138139,
+      "lng": 28.086543,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565204963",
+      "name": "Bellevue Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.175361,
+      "lng": 28.066283,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21499937",
+      "name": "Brenthurst Clinic Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.184156,
+      "lng": 28.047313,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21486397",
+      "name": "Carlton Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.204036,
+      "lng": 28.048142,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564771742",
+      "name": "Chancellor House Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.20541,
+      "lng": 28.03621,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21499936",
+      "name": "Constitutional Hill Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.190759,
+      "lng": 28.041198,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: F11, T3.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1558084325",
+      "name": "Corlett Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.126314,
+      "lng": 28.085012,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564917710",
+      "name": "Coronationville Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.190127,
+      "lng": 27.96828,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21622524",
+      "name": "Diepkloof Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.233425,
+      "lng": 27.953199,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: C1, T1, T2.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1567160318",
+      "name": "Dobsonville Rea Vaya Bus Terminus",
+      "category": "bus_station",
+      "lat": -26.22212,
+      "lng": 27.873457,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: C1, C2, C6.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564894515",
+      "name": "Doornfontein Campus Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.192792,
+      "lng": 28.054198,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564894517",
+      "name": "Ellis Park East Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.194975,
+      "lng": 28.065573,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564894516",
+      "name": "Ellis Park North Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.191426,
+      "lng": 28.061591,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21486398",
+      "name": "Fashion Square Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.201649,
+      "lng": 28.048802,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564894527",
+      "name": "Harrison Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.203012,
+      "lng": 28.040162,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21486399",
+      "name": "Johannesburg Art Gallery Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.196014,
+      "lng": 28.048059,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21486396",
+      "name": "Library Gardens Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.204815,
+      "lng": 28.041276,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: C1, T1, T3.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1558084326",
+      "name": "Marlboro Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.097589,
+      "lng": 28.085692,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21615791",
+      "name": "Mavumbi Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.228857,
+      "lng": 28.020614,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: C1, T1, T2.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565204950",
+      "name": "Metro Centre Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.190004,
+      "lng": 28.039602,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1567315286",
+      "name": "Nasrec Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.240308,
+      "lng": 27.980051,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1567160329",
+      "name": "Noordgesig Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.228574,
+      "lng": 27.933445,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: C1, T1, T2.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/547630305",
+      "name": "Noordgesig Extension Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.226438,
+      "lng": 27.93469,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564894513",
+      "name": "Old Synagogue Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.193587,
+      "lng": 28.050113,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565204968",
+      "name": "Orchards Clinic Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.157823,
+      "lng": 28.085128,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565204999",
+      "name": "Pan Africa Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.109652,
+      "lng": 28.084933,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/739519828",
+      "name": "Park Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.195687,
+      "lng": 28.040902,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station. Routes listed on OpenStreetMap: T3, T4.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564894507",
+      "name": "Rissik Street Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.202056,
+      "lng": 28.041758,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564917686",
+      "name": "UJ Kingsway Campus Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.181988,
+      "lng": 27.998961,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21488875",
+      "name": "UJ Sophiatown Residence Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.183097,
+      "lng": 28.00406,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/547630300",
+      "name": "Westbury Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.186814,
+      "lng": 27.976096,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1564917681",
+      "name": "Wits Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.185393,
+      "lng": 28.028658,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1558084334",
+      "name": "Wynberg Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.1194,
+      "lng": 28.084301,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565204959",
+      "name": "Yeoville Bus Station (Rea Vaya)",
+      "category": "bus_station",
+      "lat": -26.178394,
+      "lng": 28.059008,
+      "aliases": [],
+      "address_text": "",
+      "description": "Rea Vaya bus station.",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "rankup:placeholder:honeydew-taxi-rank",
+      "name": "Honeydew Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "Honeydew",
+      "aliases": [
+        "Honeydew rank"
+      ],
+      "description": "We know this rank exists but haven't mapped where it is yet. Ask locally before you travel.",
+      "source": "placeholder"
+    },
+    {
+      "external_ref": "rankup:placeholder:cosmo-city-taxi-rank",
+      "name": "Cosmo City Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "Cosmo City",
+      "aliases": [
+        "Cosmo rank",
+        "Cosmo City rank"
+      ],
+      "description": "We know this rank exists but haven't mapped where it is yet. Ask locally before you travel.",
+      "source": "placeholder"
+    },
+    {
+      "external_ref": "rankup:placeholder:enkomeni-taxi-rank",
+      "name": "Enkomeni Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Enkomeni rank"
+      ],
+      "description": "We know this rank exists but haven't mapped where it is yet. Ask locally before you travel.",
+      "source": "placeholder"
+    }
+  ]
+}

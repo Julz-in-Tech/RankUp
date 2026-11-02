@@ -16,7 +16,7 @@ class MapErrorBoundary extends Component<{ children: ReactNode }, { failed: bool
   render() {
     if (this.state.failed) {
       return (
-        <div role="alert" className="flex h-full items-center justify-center p-6 text-center text-slate-600">
+        <div role="alert" className="flex h-full items-center justify-center p-6 text-center text-slate-300">
           The map couldn't load. You can still use the list.
         </div>
       );
