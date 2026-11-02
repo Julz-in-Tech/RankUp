@@ -1,0 +1,84 @@
+# Render Blueprint: the RankUp API with its PostGIS database and Redis.
+# Create it in the Render dashboard: New → Blueprint → pick this repository.
+# Step-by-step guide: docs/deployment.md
+#
+# Frankfurt is the Render region closest to South Africa.
+
+databases:
+  - name: rankup-db
+    databaseName: rankup
+    user: rankup
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+    # Only the API (inside Render) may connect. Migration 0001 enables PostGIS.
+    ipAllowList: []
+
+services:
+  - type: keyvalue
+    name: rankup-redis
+    plan: free
+    region: frankfurt
+    # Only used for rate-limit counters, so old keys can be dropped when full.
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+  - type: web
+    name: rankup-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    # Free instances can't run a separate pre-deploy step, so each start:
+    # 1. applies migrations, 2. (re)loads the real Johannesburg places (safe to repeat),
+    # 3. refuses to start if any test data exists, 4. starts the web server.
+    dockerCommand: >-
+      sh -c "python manage.py migrate --noinput
+      && python manage.py import_places
+      && python manage.py assert_no_dev_fixtures
+      && exec gunicorn config.wsgi:application -c gunicorn.conf.py"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Asked for when the Blueprint is created (see docs/deployment.md).
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      # Requests arrive through Vercel and then Render's proxy, so the real client IP
+      # (used for rate limits) is two hops back in X-Forwarded-For.
+      - key: DJANGO_NUM_PROXIES
+        value: "2"
+      - key: PORT
+        value: "8000"
+      - key: GUNICORN_WORKERS
+        value: "2"
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: rankup-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: rankup-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: rankup-db
+          property: password
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: rankup-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: rankup-db
+          property: port
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: rankup-redis
+          property: connectionString
