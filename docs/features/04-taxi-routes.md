@@ -34,7 +34,7 @@ The passenger enters **where they are** and **where they want to go**. The app s
 This is deliberately simple and honest. It does **not** calculate transfers or journey times. Multi-leg journeys are a possible later feature.
 
 ## Rules and safeguards
-- **Never invent routes.** Only `verified` or `official` routes are listed as answers. `source_imported` / `community_reported` routes are not shown in v1.
+- **Never invent routes.** Verified and official routes are listed first. *Changed by decision D20 (2026-11-03):* owner-reported routes (`community_reported`) may also be shown, always labelled "Reported by the community – not confirmed". `source_imported` routes are still not shown.
 - The text must not imply fixed schedules or that all taxis follow identical paths. A standard note on every route: *"Routes can change. Always confirm the destination with the driver before you get in."*
 
 ## Security and privacy
@@ -45,4 +45,4 @@ Standard input validation; From/To coordinates are not stored. Write endpoints a
 - Frontend: "no verified route" state; the result card shows the source and date; links to the signal guide and directions.
 
 ## Status
-Planned
+🟡 First slice built (2026-11-03): `taxi_routes` table, `routes_to()` selector, `import_routes` command with two owner-reported Rosebank routes; used by the AI assistant (features/16). Route finder page, operators, variations and stops: planned.

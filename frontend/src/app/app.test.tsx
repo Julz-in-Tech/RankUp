@@ -179,6 +179,65 @@ describe("nearby transport", () => {
   });
 });
 
+describe("assistant chat", () => {
+  it("answers a question with links to the ranks it mentions", async () => {
+    const fetchMock = mockApi((url) =>
+      url.pathname === "/api/v1/assistant/chat"
+        ? {
+            body: {
+              reply: "Taxis to Rosebank leave from Bree Street Taxi Rank and Noord Taxi Rank. This hasn't been confirmed yet.",
+              places: [
+                { id: "bree", name: "Bree Street Taxi Rank" },
+                { id: "noord", name: "Noord Taxi Rank" },
+              ],
+            },
+          }
+        : undefined,
+    );
+    renderApp("/");
+    await userEvent.click(screen.getByRole("button", { name: /ask rankup/i }));
+    const chat = screen.getByRole("dialog", { name: /ask rankup/i });
+    expect(within(chat).getByText(/confirm the destination with the driver/i)).toBeInTheDocument();
+
+    await userEvent.click(within(chat).getByRole("button", { name: "Where can I catch a taxi to Rosebank?" }));
+    expect(await within(chat).findByText(/leave from Bree Street Taxi Rank/)).toBeInTheDocument();
+    expect(within(chat).getByRole("link", { name: "Bree Street Taxi Rank" })).toHaveAttribute("href", "/places/bree");
+
+    // fetch(url, init): the mock is typed with the URL only, so read the init argument explicitly.
+    const [, init] = fetchMock.mock.calls.find(([u]) => String(u).includes("/assistant/chat")) as unknown as [string, RequestInit];
+    expect(JSON.parse(String(init.body))).toEqual({
+      messages: [{ role: "user", content: "Where can I catch a taxi to Rosebank?" }],
+    });
+  });
+
+  it("says messages stay on RankUp in no-AI mode, and that they go to Claude in AI mode", async () => {
+    let mode = "basic";
+    mockApi((url) => (url.pathname === "/api/v1/assistant/status" ? { body: { mode } } : undefined));
+    const first = renderApp("/");
+    await userEvent.click(screen.getByRole("button", { name: /ask rankup/i }));
+    expect(await screen.findByText(/your messages stay on RankUp/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Anthropic/)).not.toBeInTheDocument();
+    first.unmount();
+
+    mode = "ai";
+    renderApp("/");
+    await userEvent.click(screen.getByRole("button", { name: /ask rankup/i }));
+    expect(await screen.findByText(/sent to Anthropic's Claude/i)).toBeInTheDocument();
+  });
+
+  it("shows a friendly message when the assistant can't answer", async () => {
+    mockApi((url) =>
+      url.pathname === "/api/v1/assistant/chat"
+        ? { status: 503, body: { type: "assistant_unavailable", status: 503, detail: "The assistant isn't available right now. Try again in a moment." } }
+        : undefined,
+    );
+    renderApp("/");
+    await userEvent.click(screen.getByRole("button", { name: /ask rankup/i }));
+    await userEvent.type(screen.getByRole("textbox", { name: /your question/i }), "Hello{Enter}");
+    expect(await screen.findByText(/isn't available right now/i)).toBeInTheDocument();
+  });
+});
+
 describe("offline", () => {
   it("tells the user when the connection drops and when it comes back", async () => {
     mockApi();

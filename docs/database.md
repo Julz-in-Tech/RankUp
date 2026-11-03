@@ -70,7 +70,7 @@ The API also returns a computed `is_stale` flag when `last_verified_at` is older
 | Table | Key columns |
 |---|---|
 | `operators` | id, name, kind (`taxi_association`, `bus_operator`, `rail_operator`, `metered_taxi_company`), contact, **verification block** |
-| `taxi_routes` | id, origin_place_id (the rank), destination_area_id, destination_label (the wording on the taxi or that the driver uses), direction_notes, operator_id (nullable), passenger_instructions, **verification block** |
+| `taxi_routes` | id, origin_place_id (the rank), destination_area_id, destination_label (the wording on the taxi or that the driver uses), direction_notes, operator_id (nullable), passenger_instructions, external_ref (repeatable imports), **verification block**. *Built 2026-11-03 without `operator_id` (operators table not built yet).* |
 | `route_variations` | id, route_id, name, notes, path (LineString, nullable), **verification block** |
 | `route_stops` | id, variation_id, sequence, label, place_id (nullable), location (nullable) |
 

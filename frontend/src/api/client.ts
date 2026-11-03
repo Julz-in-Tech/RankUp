@@ -42,14 +42,32 @@ function messageFor(status: number): string {
   return "That request didn't work. Please check and try again.";
 }
 
-export async function apiGet<T>(path: string, params?: QueryParams, signal?: AbortSignal): Promise<T> {
+export function apiGet<T>(path: string, params?: QueryParams, signal?: AbortSignal): Promise<T> {
+  return send<T>(buildUrl(path, params), { headers: { Accept: "application/json" }, signal });
+}
+
+/** Django's CSRF cookie, sent back as a header on writes (needed once people log in). */
+function csrfToken(): string | undefined {
+  return document.cookie
+    .split("; ")
+    .find((part) => part.startsWith("csrftoken="))
+    ?.split("=")[1];
+}
+
+export function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const token = csrfToken();
+  return send<T>(buildUrl(path), {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json", ...(token ? { "X-CSRFToken": token } : {}) },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+async function send<T>(url: string, init: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(buildUrl(path, params), {
-      headers: { Accept: "application/json" },
-      credentials: "same-origin",
-      signal,
-    });
+    response = await fetch(url, { ...init, credentials: "same-origin" });
   } catch (error) {
     if ((error as Error).name === "AbortError") throw error;
     throw new ApiError(0, "network_error", messageFor(0));
@@ -59,12 +77,16 @@ export async function apiGet<T>(path: string, params?: QueryParams, signal?: Abo
 
   let type = "error";
   let fieldErrors = {};
+  let detail: string | undefined;
   try {
     const problem = await response.json();
     type = problem.type ?? type;
     fieldErrors = problem.errors ?? {};
+    detail = problem.detail;
   } catch {
     // Not JSON (e.g. a proxy error page). Use the generic message.
   }
-  throw new ApiError(response.status, type, messageFor(response.status), fieldErrors);
+  // Our "service unavailable" details are written for passengers ("The assistant isn't switched on yet.").
+  const message = response.status === 503 && detail ? detail : messageFor(response.status);
+  throw new ApiError(response.status, type, message, fieldErrors);
 }

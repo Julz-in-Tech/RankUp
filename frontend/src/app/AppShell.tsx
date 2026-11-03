@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { Logo } from "../components/brand/Logo";
+import { AssistantChat } from "../features/assistant/AssistantChat";
 import { useIsOffline } from "../pwa";
 import { ACCOUNT_PATH, BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, type NavItem } from "./navigation";
 
@@ -168,6 +169,8 @@ export function AppShell() {
       <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-6 md:pb-12 lg:px-8">
         <Outlet />
       </main>
+
+      <AssistantChat />
 
       <footer className="hidden border-t border-line py-6 text-center text-sm text-fg-3 md:block">
         RankUp · Information is labelled with its source and when it was last checked. · Map data ©

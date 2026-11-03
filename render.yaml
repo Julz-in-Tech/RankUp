@@ -31,11 +31,12 @@ services:
     dockerContext: ./backend
     dockerfilePath: ./backend/Dockerfile
     # Free instances can't run a separate pre-deploy step, so each start:
-    # 1. applies migrations, 2. (re)loads the real Johannesburg places (safe to repeat),
+    # 1. applies migrations, 2. (re)loads the real places and reported routes (safe to repeat),
     # 3. refuses to start if any test data exists, 4. starts the web server.
     dockerCommand: >-
       sh -c "python manage.py migrate --noinput
       && python manage.py import_places
+      && python manage.py import_routes
       && python manage.py assert_no_dev_fixtures
       && exec gunicorn config.wsgi:application -c gunicorn.conf.py"
     healthCheckPath: /api/v1/health
@@ -48,6 +49,9 @@ services:
       - key: DJANGO_ALLOWED_HOSTS
         sync: false
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      # AI assistant: paste your Anthropic API key in the Render dashboard (never in this file).
+      - key: ANTHROPIC_API_KEY
         sync: false
       # Requests arrive through Vercel and then Render's proxy, so the real client IP
       # (used for rate limits) is two hops back in X-Forwarded-For.

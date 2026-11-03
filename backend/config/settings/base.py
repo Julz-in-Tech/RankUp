@@ -29,6 +29,8 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.geo",
     "apps.places",
+    "apps.taxi_routes",
+    "apps.assistant",
 ]
 
 MIDDLEWARE = [
@@ -143,6 +145,8 @@ REST_FRAMEWORK = {
         "search": "30/min",
         "directions": "20/min",
         "geocode": "10/min",
+        "assistant": "10/min",
+        "assistant_basic": "30/min",
     },
     # How many reverse proxies (nginx) sit in front of us; used to find the real client IP.
     "NUM_PROXIES": env_int("DJANGO_NUM_PROXIES", 0),
@@ -210,3 +214,8 @@ DIRECTIONS_ATTRIBUTION = "Route: OSRM, © OpenStreetMap contributors"
 GEOCODER_URL = env("GEOCODER_URL", default="https://nominatim.openstreetmap.org")
 GEOCODER_USER_AGENT = DIRECTIONS_USER_AGENT
 GEOCODER_ATTRIBUTION = "Address: © OpenStreetMap contributors"
+
+# AI assistant (docs/features/16-…, decision D20). Off unless ANTHROPIC_API_KEY is
+# set; the Anthropic SDK reads the key from the environment itself.
+ASSISTANT_ENABLED = bool(env("ANTHROPIC_API_KEY", default=""))
+ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="claude-opus-5-5")
