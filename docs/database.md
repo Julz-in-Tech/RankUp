@@ -30,10 +30,10 @@ These columns appear on **places, routes, route variations, signal guides, picku
 |---|---|
 | `official` | "Official information" (from an authority or operator) |
 | `verified` | "Verified by RankUp" |
-| `source_imported` | "From public map data – not yet checked" (for example OpenStreetMap) |
+| `source_imported` | "Public map data – not yet verified" (for example OpenStreetMap) |
 | `community_reported` | "Reported by the community – not confirmed" |
 | `unverified` | "Not yet verified" (usually not published) |
-| `outdated` | "May be out of date" |
+| `outdated` | "Information needs review" |
 
 The API also returns a computed `is_stale` flag when `last_verified_at` is older than a configurable age (proposed: 180 days).
 

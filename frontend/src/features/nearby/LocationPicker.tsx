@@ -2,6 +2,7 @@ import { Crosshair, Loader2, MapPin, X } from "lucide-react";
 import { useEffect } from "react";
 
 import { useOrigin } from "../../app/OriginContext";
+import { AddressLine } from "../../components/location/AddressLine";
 import { AreaSearch } from "../../components/search/AreaSearch";
 import { GEOLOCATION_MESSAGES, useGeolocation } from "../../hooks/useGeolocation";
 import { addRecentSearch } from "../../lib/recentSearches";
@@ -46,25 +47,27 @@ export function LocationPicker() {
       </div>
 
       {problem && (
-        <p role="status" className="rounded-xl bg-info-400/10 px-3 py-2 text-sm text-info-300">
+        <p role="status" className="rounded-btn border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-sm text-brand-200">
           {problem}
         </p>
       )}
 
       {origin && (
-        <p className="flex items-center gap-2 text-sm text-slate-200">
+        <p className="flex items-center gap-2 text-sm text-fg">
           <MapPin className="h-4 w-4 text-brand-300" aria-hidden="true" />
           Showing results near <strong>{origin.label}</strong>
           <button
             type="button"
             onClick={() => setOrigin(null)}
-            className="ml-1 inline-flex items-center rounded-full p-1 text-slate-400 hover:bg-white/10"
+            className="ml-1 inline-flex items-center rounded-full p-1 text-fg-3 hover:bg-white/10"
             aria-label="Clear starting point"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </p>
       )}
+      {/* For your own location, show the street address so you can check it's right. */}
+      {origin?.kind === "device" && <AddressLine point={origin.coords} prefix="You're near" className="pl-6" />}
     </div>
   );
 }

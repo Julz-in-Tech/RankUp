@@ -44,6 +44,8 @@
 | `GET /places/{id}` | Place detail | — |
 | `GET /places/{id}/routes` | Routes starting at this rank | — |
 | `GET /areas/search` | Autocomplete for suburbs, townships and landmarks (our own table) | `q` |
+| `GET /geocode/reverse` | Street address at a point ("You're near …"; features/11). Point in Southern Africa; 10/min; `503 address_unavailable` if the address service is busy or down | `lat`, `lng` |
+| `GET /directions/walking` | Walking route between two points (D19, features/15). Points in Southern Africa, ≤ 20 km apart; 20/min; `503 directions_unavailable` if the routing service fails | `from_lat`, `from_lng`, `to_lat`, `to_lng` |
 | `GET /geocode` | Free-text address → coordinates (backend calls the provider) | `q` |
 | `GET /routes/search` | Find verified taxi routes | `from_area_id` **or** `from_lat`+`from_lng`; `to_area_id` **or** `to_q` |
 | `GET /routes/{id}` | Route detail including variations and stops | — |

@@ -8,10 +8,10 @@ This is the trust system behind every piece of transport information. It answers
 |---|---|---|
 | `official` | Official information | Authority or operator publication (for example Gautrain) |
 | `verified` | Verified by RankUp | Moderator checked it (field survey, phone call, multiple sources) |
-| `source_imported` | From public map data – not yet checked | OpenStreetMap import |
+| `source_imported` | Public map data – not yet verified | OpenStreetMap import |
 | `community_reported` | Reported by the community – not confirmed | Accepted user report |
 | `unverified` | Not yet verified | Draft |
-| `outdated` | May be out of date | Was verified, now needs re-checking |
+| `outdated` | Information needs review | Was verified, now needs re-checking |
 
 Plus the computed `is_stale` flag (last verified > 180 days ago) and the separate `is_dev_fixture` flag.
 

@@ -17,7 +17,7 @@
     color-scheme: dark;
   }
   body {
-    @apply min-h-screen bg-ink-950 font-sans text-slate-200 antialiased;
+    @apply min-h-screen bg-ink-950 font-sans text-fg antialiased;
   }
   /* The background glows. A fixed layer (not background-attachment: fixed,
      which stutters on phones) that sits behind everything. */
@@ -46,6 +46,10 @@
   .glass {
     @apply border border-white/10 bg-white/[0.045] shadow-glass backdrop-blur-xl;
   }
+  /* Same as .glass (kept so every panel uses one name or the other). */
+  .surface {
+    @apply glass;
+  }
   /* Less see-through glass for things that float over content
      (header, menus, dropdowns), so text behind them never shows through. */
   .glass-solid {
@@ -72,18 +76,28 @@
   .link {
     @apply font-medium text-brand-300 underline-offset-2 hover:text-brand-200 hover:underline;
   }
+  /* Numbers that line up (distances, times). */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* --- Map (Leaflet) in the dark look --- */
 /* (Rules start with .leaflet-container so they beat leaflet.css, which loads later.)
-   The OpenStreetMap tiles are light, so we darken them with a filter.
+   The street tiles are light, so we darken them with a filter (street view only).
    This only changes how they look; the tile provider stays the same (D5).
    Markers are in a different layer and keep their real colours. */
 div.leaflet-container {
   background: #0a0f1f;
+  font-family: inherit;
 }
-.leaflet-tile-pane {
+/* Street view: light OSM tiles turned dark to match the app. Satellite photos are never filtered. */
+.leaflet-container .rankup-tiles-dark {
   filter: invert(1) hue-rotate(200deg) brightness(0.9) contrast(0.9) saturate(0.45);
+}
+/* Terrain view: kept in its own colours, just a little dimmer so it isn't glaring. */
+.leaflet-container .rankup-tiles-dim {
+  filter: brightness(0.85);
 }
 .leaflet-container .leaflet-bar a,
 .leaflet-container .leaflet-bar a:hover {

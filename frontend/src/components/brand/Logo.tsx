@@ -29,7 +29,7 @@ export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <LogoMark className={mark} />
-      <span className={`${text} font-extrabold tracking-tight text-white`}>
+      <span className={`${text} font-extrabold tracking-tight text-fg`}>
         Rank<span className="text-brand-300">Up</span>
       </span>
     </span>

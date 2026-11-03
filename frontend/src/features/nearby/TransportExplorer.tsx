@@ -16,6 +16,25 @@ export const RADIUS_OPTIONS = [
   { label: "All", value: 50_000 }, // the server's maximum (decision D12)
 ];
 
+/**
+ * The transport filter shows four simple groups instead of every category.
+ * "Other transport" is everything the API returns that isn't in the first three,
+ * so a new category added on the server still appears without a frontend change.
+ */
+const NAMED_GROUPS = [
+  { label: "Taxi rank", codes: ["taxi_rank", "taxi_stop"] },
+  { label: "Bus", codes: ["bus_station", "bus_stop", "long_distance_bus_terminal"] },
+  { label: "Gautrain", codes: ["gautrain_station", "gautrain_bus_stop"] },
+];
+
+function transportGroups(allCodes: string[]) {
+  const named = new Set(NAMED_GROUPS.flatMap((g) => g.codes));
+  return [
+    ...NAMED_GROUPS.map((g) => ({ ...g, codes: g.codes.filter((c) => allCodes.includes(c)) })),
+    { label: "Other transport", codes: allCodes.filter((c) => !named.has(c)) },
+  ].filter((g) => g.codes.length > 0);
+}
+
 interface TransportExplorerProps {
   /** Fix the categories (e.g. ["taxi_rank"]) and hide the category filter. */
   fixedCategories?: string[];
@@ -50,9 +69,9 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
 
   const select = useCallback((id: string) => setSelectedId(id), []);
 
-  function toggleCategory(code: string) {
+  function toggleGroup(codes: string[]) {
     setChosenCategories((current) =>
-      current.includes(code) ? current.filter((c) => c !== code) : [...current, code],
+      codes.every((c) => current.includes(c)) ? current.filter((c) => !codes.includes(c)) : [...current, ...codes],
     );
   }
 
@@ -65,7 +84,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
           <label htmlFor="name-search" className="sr-only">
             {nameSearch.label}
           </label>
-          <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-fg-3" aria-hidden="true" />
           <input
             id="name-search"
             type="search"
@@ -82,7 +101,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
       <div className="space-y-2">
         <fieldset className="flex flex-wrap items-center gap-2">
           <legend className="sr-only">Distance</legend>
-          <span className="mr-1 text-sm font-medium text-slate-300" aria-hidden="true">
+          <span className="mr-1 text-sm font-medium text-fg-2" aria-hidden="true">
             Within
           </span>
           {RADIUS_OPTIONS.map((option) => (
@@ -101,17 +120,17 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
         </fieldset>
 
         {!fixedCategories && allCategories && (
-          <fieldset className="flex gap-2 overflow-x-auto pb-1">
+          <fieldset className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <legend className="sr-only">Transport types</legend>
-            {allCategories.map((category) => (
+            {transportGroups(allCategories.map((c) => c.code)).map((group) => (
               <button
-                key={category.code}
+                key={group.label}
                 type="button"
-                aria-pressed={chosenCategories.includes(category.code)}
-                onClick={() => toggleCategory(category.code)}
+                aria-pressed={group.codes.every((c) => chosenCategories.includes(c))}
+                onClick={() => toggleGroup(group.codes)}
                 className="chip shrink-0"
               >
-                {category.name}
+                {group.label}
               </button>
             ))}
           </fieldset>
@@ -120,14 +139,14 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
 
       {/* Map / list toggle (mobile only; desktop shows both side by side) */}
       {ready && (
-        <div className="flex rounded-xl border border-white/10 bg-white/5 p-1 lg:hidden" role="group" aria-label="Choose view">
+        <div className="flex rounded-btn border border-line bg-white/[0.03] p-1 lg:hidden" role="group" aria-label="Choose view">
           {(["list", "map"] as const).map((v) => (
             <button
               key={v}
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium text-slate-300 aria-pressed:bg-white/15 aria-pressed:text-white aria-pressed:shadow-glass"
+              className="flex flex-1 items-center justify-center gap-2 rounded-[8px] py-2 text-sm font-medium text-fg-2 aria-pressed:bg-white/15 aria-pressed:text-fg aria-pressed:shadow-glass"
             >
               {v === "list" ? <List className="h-4 w-4" aria-hidden="true" /> : <MapIcon className="h-4 w-4" aria-hidden="true" />}
               {v === "list" ? "List" : "Map"}
@@ -154,7 +173,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
               </EmptyState>
             )}
             {results.length > 0 && (
-              <p className="text-sm text-slate-300" aria-live="polite">
+              <p className="num text-sm text-fg-2" aria-live="polite">
                 {places.data!.count > results.length
                   ? `Showing the closest ${MAX_PAGE_SIZE} of ${places.data!.count} places`
                   : `${places.data!.count} ${places.data!.count === 1 ? "place" : "places"} found`}
@@ -171,7 +190,7 @@ export function TransportExplorer({ fixedCategories, nameSearch }: TransportExpl
 
           <section
             aria-label="Map"
-            className={`${view === "list" ? "hidden lg:block" : ""} h-[65vh] overflow-hidden rounded-2xl border border-white/10 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]`}
+            className={`${view === "list" ? "hidden lg:block" : ""} h-[65vh] overflow-hidden rounded-card-lg border border-line lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]`}
           >
             <LazyMapView origin={origin?.coords ?? null} places={results} selectedId={selectedId} onSelect={select} />
           </section>

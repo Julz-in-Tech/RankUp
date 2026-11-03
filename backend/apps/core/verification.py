@@ -16,10 +16,10 @@ class VerificationStatus(models.TextChoices):
     # The label is the exact wording passengers see.
     OFFICIAL = "official", "Official information"
     VERIFIED = "verified", "Verified by RankUp"
-    SOURCE_IMPORTED = "source_imported", "From public map data – not yet checked"
+    SOURCE_IMPORTED = "source_imported", "Public map data – not yet verified"
     COMMUNITY_REPORTED = "community_reported", "Reported by the community – not confirmed"
     UNVERIFIED = "unverified", "Not yet verified"
-    OUTDATED = "outdated", "May be out of date"
+    OUTDATED = "outdated", "Information needs review"
 
 
 def is_stale(last_verified_at, now=None):

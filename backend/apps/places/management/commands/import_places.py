@@ -6,7 +6,7 @@
 The default file (apps/places/data/johannesburg_places.json) was built from
 OpenStreetMap and checked by hand. Rules (docs/features/12-data-sources-and-verification.md):
 - OpenStreetMap places are "source_imported": shown with the label
-  "From public map data – not yet checked" until someone verifies them.
+  "Public map data – not yet verified" until someone verifies them.
 - Placeholders are real places we haven't mapped yet. They have no location,
   are "unverified", and can only be found by name.
 - Running it again updates places by external_ref instead of duplicating them.

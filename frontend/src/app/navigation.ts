@@ -1,13 +1,16 @@
 import {
   CarTaxiFront,
   CircleHelp,
+  Footprints,
   Hand,
   Home,
   MapPinned,
   Route,
   Shield,
+  Siren,
   Smartphone,
   UserRound,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,18 +21,29 @@ export interface NavItem {
   Icon: LucideIcon;
 }
 
-/** Main navigation, in the order from the product brief. */
+/** Every page in the main navigation (UI Design System, section 5). */
 export const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", short: "Home", Icon: Home },
   { to: "/nearby", label: "Nearby Transport", short: "Nearby", Icon: MapPinned },
-  { to: "/ranks", label: "Find a Taxi Rank", short: "Ranks", Icon: CarTaxiFront },
+  { to: "/ranks", label: "Taxi Ranks", short: "Ranks", Icon: CarTaxiFront },
   { to: "/routes", label: "Taxi Routes", short: "Routes", Icon: Route },
-  { to: "/signals", label: "Hand Signal Guide", short: "Stop a Taxi", Icon: Hand },
-  { to: "/safety", label: "Transport Safety", short: "Safety", Icon: Shield },
-  { to: "/e-hailing", label: "E-hailing Information", short: "E-hailing", Icon: Smartphone },
+  { to: "/signals", label: "Stop a Taxi", short: "Stop a Taxi", Icon: Hand },
+  { to: "/fares", label: "Fares", short: "Fares", Icon: Wallet },
+  { to: "/walk-trail", label: "Walk Trail", short: "Walk Trail", Icon: Footprints },
+  { to: "/e-hailing", label: "E-hailing", short: "E-hailing", Icon: Smartphone },
   { to: "/help", label: "Help & FAQ", short: "Help", Icon: CircleHelp },
+  { to: "/safety", label: "Safety Centre", short: "Safety", Icon: Shield },
+  { to: "/emergency", label: "Emergency Information", short: "Emergency", Icon: Siren },
   { to: "/account", label: "My Account", short: "Account", Icon: UserRound },
 ];
+
+/** Sections of the desktop sidebar. "My Account" sits on its own at the bottom. */
+export const NAV_GROUPS: { title: string; paths: string[] }[] = [
+  { title: "Get around", paths: ["/", "/nearby", "/ranks", "/routes"] },
+  { title: "Guides", paths: ["/signals", "/fares", "/walk-trail", "/e-hailing", "/help"] },
+  { title: "Stay safe", paths: ["/safety", "/emergency"] },
+];
+export const ACCOUNT_PATH = "/account";
 
 /** The four most important on the mobile bottom bar; the rest live under "More". */
 export const BOTTOM_NAV = ["/", "/nearby", "/ranks", "/signals"];
