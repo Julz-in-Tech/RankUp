@@ -50,6 +50,7 @@
 | I1 | **Information disclosure**: IDOR / BOLA | `GET /me/saved-places/{someone-else's id}` | Every query is scoped to the owner in the selector; returns 404; UUIDs; automated IDOR tests for every owned resource | — |
 | I2 | Disclosure: reporter exposure | Public sees who reported harassment | Reports are never public; reporter identity visible to staff only; exact location for staff only, public notices use coarsened locations | Insider leak |
 | I3 | Disclosure: user location | Coordinates in logs or analytics | Nearby coordinates are not stored or logged; request logging strips `lat`/`lng`; IPs truncated; no third-party analytics *(D11)* | The browser's own geolocation provider |
+| I4 | Disclosure: location to map/routing services | Third parties learn where a user is or is going | Walking routes go through our backend (D19): the routing service sees start/end points but not the user's IP; nothing stored or logged. Address lookups ("You're near …") go the same way to Nominatim and are not cached server-side. Tile servers (OSM, Esri, OpenTopoMap) see which map area is viewed, as with any web map. Live position is used only while turn-by-turn guidance is on | Routing and tile providers' own logging (choose production providers with suitable terms) |
 | I4 | Disclosure: error details | Stack trace shows paths or SQL | `DEBUG=False` in production; problem+json errors only; errors logged on the server | — |
 | I5 | Disclosure: secrets | API key committed to git | `.env` git-ignored, gitleaks in CI and pre-commit, no secret keys in frontend bundles | — |
 | I6 | Disclosure: account enumeration | Register or reset shows "email exists" | Identical responses and similar timing | Timing side channels (partly reduced) |
@@ -74,6 +75,8 @@ X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: geolocation=(self), camera=(), microphone=()
 ```
+
+**Service worker (PWA, features/14):** caches only RankUp's own app files. It never caches `/api/*` responses or map tiles, so no transport data or location-related answers are stored on the device by RankUp. `sw.js` is served with `Cache-Control: no-cache`.
 
 ## 6. Infrastructure controls
 

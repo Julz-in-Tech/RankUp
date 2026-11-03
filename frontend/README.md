@@ -10,9 +10,12 @@ Everything the user sees lives in this folder. **No transport data is hard-coded
 |---|---|---|
 | Home | `/` | ✅ Search, "use my location", shortcuts, nearby preview, recent searches (this device only) |
 | Nearby transport | `/nearby` | ✅ Map + list, distance and transport-type filters, from the real API |
-| Find a taxi rank | `/ranks` | ✅ Ranks near a place, or search ranks by name |
+| Taxi Ranks | `/ranks` | ✅ Ranks near a place, or search ranks by name |
 | Place details | `/places/:id` | ✅ Verification, source, last-checked date, directions |
-| Taxi routes, Hand signals, E-hailing, Safety, Account | | 🟡 Pages exist and say honestly that the feature is coming. Their backend is not built yet. |
+| Help & FAQ | `/help` | ✅ Searchable questions with topic filters |
+| Safety Centre, Emergency information | `/safety`, `/emergency` | ✅ Safety tips; emergency guidance (verified numbers come later, feature 07) |
+| Installable app + offline | | ✅ PWA (feature 14) |
+| Taxi routes, Stop a Taxi, Fares, Walk Trail, E-hailing, Account | | 🟡 Pages exist and say honestly that the feature is coming. Their backend is not built yet. |
 
 ## Layout
 ```
@@ -62,6 +65,7 @@ RankUp has **one** look: dark "glass". There is no light/dark switch, so never a
 | `.btn-primary` / `.btn-secondary` / `.chip` / `.link` | Buttons, filter chips and links |
 
 - Text colours: headings `text-white`, body `text-slate-200`, secondary `text-slate-300`, hints `text-slate-400`.
+- Newer pages also use `.surface` (same as `.glass`), `.num` (numbers that line up) and the tokens `fg` / `fg-2` / `fg-3` (heading / body / hint text), `line` (hairline border) and `rounded-btn` / `rounded-card` / `rounded-card-lg`.
 - The map tiles are darkened with a CSS filter (bottom of `src/index.css`). The tile provider itself is unchanged (decision D5).
 
 ## Design tokens

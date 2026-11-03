@@ -75,7 +75,7 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
         {label}
       </label>
       <Search
-        className={`pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 text-slate-400 ${size === "lg" ? "left-4 h-5 w-5" : "left-3 h-4 w-4"}`}
+        className={`pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 text-fg-3 ${size === "lg" ? "left-4 h-5 w-5" : "left-3 h-4 w-4"}`}
         aria-hidden="true"
       />
       <input
@@ -101,7 +101,7 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
         className={`input pr-10 ${inputSize}`}
       />
       {isFetching && (
-        <Loader2 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 animate-spin text-slate-400" aria-hidden="true" />
+        <Loader2 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 animate-spin text-fg-3" aria-hidden="true" />
       )}
 
       {showList && (
@@ -109,11 +109,11 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
           id={`${id}-list`}
           role="listbox"
           aria-label={`${label} suggestions`}
-          className="absolute z-[1000] mt-2 max-h-72 w-full overflow-auto glass-solid rounded-2xl py-1"
+          className="absolute z-[1000] mt-2 max-h-72 w-full overflow-auto glass-solid rounded-card py-1"
         >
           {isError && <li className="px-4 py-3 text-sm text-danger-300">Search isn't available right now.</li>}
           {!isError && !isFetching && areas.length === 0 && (
-            <li className="px-4 py-3 text-sm text-slate-300">No matching places yet. Try another name.</li>
+            <li className="px-4 py-3 text-sm text-fg-2">No matching places yet. Try another name.</li>
           )}
           {areas.map((area, index) => (
             <li
@@ -125,11 +125,11 @@ export function AreaSearch({ label, placeholder, onSelect, size = "md" }: AreaSe
                 e.preventDefault();
                 choose(area);
               }}
-              className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${index === active ? "bg-brand-400/15" : "hover:bg-white/5"}`}
+              className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${index === active ? "bg-white/10" : "hover:bg-white/10"}`}
             >
               <MapPin className="h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
-              <span className="flex-1 text-white">{area.name}</span>
-              <span className="text-xs text-slate-400">{KIND_LABELS[area.kind] ?? area.kind}</span>
+              <span className="flex-1 text-fg">{area.name}</span>
+              <span className="text-xs text-fg-3">{KIND_LABELS[area.kind] ?? area.kind}</span>
             </li>
           ))}
         </ul>

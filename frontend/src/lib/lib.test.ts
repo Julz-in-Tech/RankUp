@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ApiError, apiGet, buildUrl } from "../api/client";
-import { directionsUrl, formatDistance } from "./format";
+import { directionsUrl, distanceBetween, formatDistance } from "./format";
 import { addRecentSearch, clearRecentSearches, getRecentSearches } from "./recentSearches";
 
 describe("formatDistance", () => {
@@ -13,6 +13,14 @@ describe("formatDistance", () => {
     [23_400, "23 km"],
   ])("%s → %s", (metres, expected) => {
     expect(formatDistance(metres)).toBe(expected);
+  });
+});
+
+describe("distanceBetween", () => {
+  it("is zero for the same point and about 1.1 km for 0.01° of latitude", () => {
+    const cbd = { lat: -26.2041, lng: 28.0473 };
+    expect(distanceBetween(cbd, cbd)).toBe(0);
+    expect(distanceBetween(cbd, { lat: -26.1941, lng: 28.0473 })).toBeCloseTo(1112, -1);
   });
 });
 

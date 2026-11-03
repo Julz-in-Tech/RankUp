@@ -45,7 +45,7 @@ export function CategoryIcon({ iconKey, size = "md" }: { iconKey: string; size?:
   const icon = size === "sm" ? "h-4 w-4" : "h-5 w-5";
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ring-white/15 ${box}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-btn ring-1 ring-inset ring-line ${box}`}
       style={{ backgroundColor: bg, color: fg }}
       aria-hidden="true"
     >

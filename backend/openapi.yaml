@@ -49,6 +49,97 @@ paths:
                 items:
                   $ref: '#/components/schemas/Category'
           description: ''
+  /api/v1/directions/walking:
+    get:
+      operationId: v1_directions_walking_retrieve
+      description: |-
+        GET /directions/walking — a walking route between two points.
+
+        Privacy: the coordinates are passed to the routing service and then
+        forgotten. They are never saved, and the log filter removes them from
+        request logs (they are in the query string).
+      parameters:
+      - in: query
+        name: from_lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: from_lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      - in: query
+        name: to_lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: to_lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalkingRoute'
+          description: ''
+  /api/v1/geocode/reverse:
+    get:
+      operationId: v1_geocode_reverse_retrieve
+      description: |-
+        GET /geocode/reverse — the street address at a point ("you are near …").
+
+        Privacy: the point is passed to the address service and then forgotten;
+        results are not cached on the server and the log filter strips the query.
+      parameters:
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReverseGeocode'
+          description: ''
   /api/v1/health:
     get:
       operationId: v1_health_retrieve
@@ -465,6 +556,16 @@ components:
       - location
       - name
       - verification
+    ReverseGeocode:
+      type: object
+      properties:
+        label:
+          type: string
+        attribution:
+          type: string
+      required:
+      - attribution
+      - label
     StatusEnum:
       enum:
       - active
@@ -503,6 +604,54 @@ components:
       - source
       - status
       - status_label
+    WalkingRoute:
+      type: object
+      properties:
+        distance_m:
+          type: integer
+        duration_s:
+          type: integer
+        path:
+          type: array
+          items:
+            $ref: '#/components/schemas/_Point'
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/_Step'
+        attribution:
+          type: string
+      required:
+      - attribution
+      - distance_m
+      - duration_s
+      - path
+      - steps
+    _Point:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+      required:
+      - lat
+      - lng
+    _Step:
+      type: object
+      properties:
+        instruction:
+          type: string
+        distance_m:
+          type: integer
+        location:
+          $ref: '#/components/schemas/_Point'
+      required:
+      - distance_m
+      - instruction
+      - location
   securitySchemes:
     cookieAuth:
       type: apiKey

@@ -38,6 +38,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/directions/walking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /directions/walking — a walking route between two points.
+         *
+         *     Privacy: the coordinates are passed to the routing service and then
+         *     forgotten. They are never saved, and the log filter removes them from
+         *     request logs (they are in the query string).
+         */
+        get: operations["v1_directions_walking_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/geocode/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /geocode/reverse — the street address at a point ("you are near …").
+         *
+         *     Privacy: the point is passed to the address service and then forgotten;
+         *     results are not cached on the server and the log filter strips the query.
+         */
+        get: operations["v1_geocode_reverse_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -207,6 +252,10 @@ export interface components {
             contact_phone?: string;
             website?: string;
         };
+        ReverseGeocode: {
+            label: string;
+            attribution: string;
+        };
         /**
          * @description * `active` - Open
          *     * `temporarily_closed` - Temporarily closed
@@ -227,6 +276,24 @@ export interface components {
             last_verified_at: string | null;
             is_stale: boolean;
             is_dev_fixture: boolean;
+        };
+        WalkingRoute: {
+            distance_m: number;
+            duration_s: number;
+            path: components["schemas"]["_Point"][];
+            steps: components["schemas"]["_Step"][];
+            attribution: string;
+        };
+        _Point: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lng: number;
+        };
+        _Step: {
+            instruction: string;
+            distance_m: number;
+            location: components["schemas"]["_Point"];
         };
     };
     responses: never;
@@ -273,6 +340,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Category"][];
+                };
+            };
+        };
+    };
+    v1_directions_walking_retrieve: {
+        parameters: {
+            query: {
+                from_lat: number;
+                from_lng: number;
+                to_lat: number;
+                to_lng: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalkingRoute"];
+                };
+            };
+        };
+    };
+    v1_geocode_reverse_retrieve: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReverseGeocode"];
                 };
             };
         };
