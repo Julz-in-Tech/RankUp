@@ -28,6 +28,7 @@ The **backend** runs inside Docker, so you do **not** need to install Python, Po
 docker compose up --build -d                                  # PostgreSQL+PostGIS, Redis and the API
 docker compose exec backend python manage.py migrate          # create/update the database tables
 docker compose exec backend python manage.py import_places      # real Johannesburg ranks and stations (from OpenStreetMap)
+docker compose exec backend python manage.py import_routes      # owner-reported taxi routes (labelled "not confirmed")
 docker compose exec backend python manage.py load_dev_fixtures   # optional: labelled TEST DATA for the map
 ```
 The first build downloads several hundred MB, so give it a few minutes.

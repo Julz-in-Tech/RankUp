@@ -44,6 +44,8 @@
 | `GET /places/{id}` | Place detail | — |
 | `GET /places/{id}/routes` | Routes starting at this rank | — |
 | `GET /areas/search` | Autocomplete for suburbs, townships and landmarks (our own table) | `q` |
+| `POST /assistant/chat` | Assistant (features/16, D20): `{messages: [{role, content}], origin?: {lat, lng}}` → `{reply, places: [{id, name}]}`. ≤ 12 messages × 1000 chars; 30/min (no-AI mode) or 10/min (AI mode); `503 assistant_unavailable` if the AI service fails | body |
+| `GET /assistant/status` | `{mode: "basic"|"ai"}`: whether answers come from the no-AI mode or Claude (the chat's privacy note depends on it) | — |
 | `GET /geocode/reverse` | Street address at a point ("You're near …"; features/11). Point in Southern Africa; 10/min; `503 address_unavailable` if the address service is busy or down | `lat`, `lng` |
 | `GET /directions/walking` | Walking route between two points (D19, features/15). Points in Southern Africa, ≤ 20 km apart; 20/min; `503 directions_unavailable` if the routing service fails | `from_lat`, `from_lng`, `to_lat`, `to_lng` |
 | `GET /geocode` | Free-text address → coordinates (backend calls the provider) | `q` |

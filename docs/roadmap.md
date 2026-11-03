@@ -45,7 +45,7 @@ Small, reviewable pull requests: roughly one feature slice (backend + tests, the
 3. **Hand signals from published research**, with the source cited on every guide.
 4. **Walk trail + walking / in-a-car detection.** Records the walk, shows the distance and guides you back to the start. Saved to the user's account, which **changes D15 ("no live tracking")** and needs a POPIA privacy review; to be written up as a new feature doc and decision first. Works only while the app is open (web app limit).
 5. **Fares:** official published fares (Gautrain, Rea Vaya, Putco); taxi fares only with a recorded source. Needs routes (feature 04).
-6. **Mini chatbot** ("I need taxis to Rosebank" → which rank and taxi to take). Answers come **only** from verified routes and places in the database, never invented. Needs routes (feature 04) first. Approach (rule-based vs AI) to be decided; an AI provider would receive what users type (privacy review, D11).
+6. ✅ **AI assistant "Ask RankUp"** (features/16, D20): Claude answering only from RankUp's data; first owner-reported routes (Bree, Noord/MTN → Rosebank). Runs in the free no-AI mode now; AI answers switch on with `ANTHROPIC_API_KEY`.
 7. ✅ **Installable app (PWA) + offline banner** (features/14). ✅ **Collapsible desktop sidebar.**
 8. ✅ **Map views (street, satellite, hybrid, terrain), full-screen map, "find me", walking route and turn-by-turn guidance** (features/15, D19). Production routing and imagery providers: Phase 6.
 

@@ -21,6 +21,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assistant/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /assistant/chat — ask the RankUp assistant (docs/features/16-…).
+         *
+         *     Stateless: the browser sends the conversation each time; nothing is stored,
+         *     and message text is never logged.
+         */
+        post: operations["v1_assistant_chat_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /assistant/status — which mode the assistant is in, so the chat can say
+         *     truthfully whether messages go to an AI service.
+         */
+        get: operations["v1_assistant_status_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/categories": {
         parameters: {
             query?: never;
@@ -187,10 +229,28 @@ export interface components {
             readonly id: string;
             name: string;
         };
+        AssistantStatus: {
+            mode: components["schemas"]["ModeEnum"];
+        };
         Category: {
             code: string;
             name: string;
             icon_key: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        ChatInputRequest: {
+            messages: components["schemas"]["_MessageRequest"][];
+            origin?: components["schemas"]["_PointRequest"];
+        };
+        ChatReply: {
+            reply: string;
+            places: components["schemas"]["_PlaceLink"][];
         };
         DataSourceSummary: {
             name: string;
@@ -211,6 +271,12 @@ export interface components {
         Health: {
             status: string;
         };
+        /**
+         * @description * `ai` - ai
+         *     * `basic` - basic
+         * @enum {string}
+         */
+        ModeEnum: "ai" | "basic";
         /** @description Response shape of the paginated place endpoints (for the API schema). */
         PaginatedPlaceList: {
             count: number;
@@ -257,6 +323,12 @@ export interface components {
             attribution: string;
         };
         /**
+         * @description * `user` - user
+         *     * `assistant` - assistant
+         * @enum {string}
+         */
+        RoleEnum: "user" | "assistant";
+        /**
          * @description * `active` - Open
          *     * `temporarily_closed` - Temporarily closed
          *     * `closed` - Closed
@@ -284,7 +356,35 @@ export interface components {
             steps: components["schemas"]["_Step"][];
             attribution: string;
         };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        _MessageRequest: {
+            role: components["schemas"]["RoleEnum"];
+            content: string;
+        };
+        _PlaceLink: {
+            id: string;
+            name: string;
+        };
         _Point: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lng: number;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        _PointRequest: {
             /** Format: double */
             lat: number;
             /** Format: double */
@@ -321,6 +421,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Area"][];
+                };
+            };
+        };
+    };
+    v1_assistant_chat_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatReply"];
+                };
+            };
+        };
+    };
+    v1_assistant_status_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantStatus"];
                 };
             };
         };

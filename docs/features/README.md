@@ -29,6 +29,7 @@ There is one file per feature. Every file uses the same sections:
 | 13 | [Help & FAQ](13-help-faq.md) | Frontend done · Tested |
 | 14 | [Installable app (PWA) and offline](14-installable-app.md) | Frontend done · Tested |
 | 15 | [Map views and walking directions](15-maps-and-walking-directions.md) | Backend done · Frontend done · Tested |
+| 16 | [Assistant ("Ask RankUp")](16-ai-assistant.md) | No-AI mode live · AI mode ready (needs API key) · Tested |
 
 **Status values:** Planned → In progress → Backend done → Frontend done → Tested → Released.
 Update the status here **and** in the feature file whenever it changes.

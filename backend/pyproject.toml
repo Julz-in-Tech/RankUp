@@ -16,6 +16,10 @@ select = ["E", "W", "F", "I", "B", "UP", "S", "DJ"]
 "config/settings/*.py" = ["F403", "F405"]
 "config/settings/dev.py" = ["F403", "F405", "S105"]
 "config/settings/test.py" = ["F403", "F405", "S105"]
+# The assistant's system prompt and tool descriptions are prose: unwrapped lines read best.
+"apps/assistant/service.py" = ["E501"]
+"apps/assistant/tools.py" = ["E501"]
+"apps/assistant/basic.py" = ["E501"]
 
 [tool.pytest.ini_options]
 # --ds wins over the DJANGO_SETTINGS_MODULE=dev that docker compose sets.

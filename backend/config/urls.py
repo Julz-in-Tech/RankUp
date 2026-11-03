@@ -6,6 +6,7 @@ urlpatterns = [
     path("api/v1/", include("apps.core.urls")),
     path("api/v1/", include("apps.geo.urls")),
     path("api/v1/", include("apps.places.urls")),
+    path("api/v1/", include("apps.assistant.urls")),
 ]
 
 if settings.ENABLE_API_DOCS:

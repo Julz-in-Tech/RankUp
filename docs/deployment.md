@@ -50,6 +50,7 @@ After this, every push to the deploy branch redeploys both automatically.
 ## Before a real public launch
 - **Map tiles (D5):** the app still uses the public OpenStreetMap tile servers, which allow only light use. Switch to a tile provider (for example MapTiler or Stadia) and add its address to `img-src` in `vercel.json`. Satellite/Hybrid (Esri) and Terrain (OpenTopoMap) are free for light use too (features/15).
 - **Address lookups:** set `GEOCODER_URL` to a self-hosted Nominatim or a commercial geocoder; the public Nominatim allows only 1 request per second for the whole app.
+- **Assistant (D20):** "Ask RankUp" works without any key (no-AI mode). To switch on AI answers, add `ANTHROPIC_API_KEY` on Render (rankup-api → Environment).
 - **Walking directions (D19):** set `DIRECTIONS_OSRM_URL` on Render to a self-hosted OSRM or a commercial routing API before real traffic; the default public server is for development only.
 - **Security headers:** `style-src` allows `'unsafe-inline'` because the map library positions and colours markers with inline styles. Scripts stay `'self'` only, which is the part that blocks XSS.
 - **Rate limits:** `DJANGO_NUM_PROXIES=2` assumes every request comes through Vercel. Requests sent straight to the `onrender.com` address can fake their IP and dodge rate limits. Restricting direct access is a launch task (Phase 6).
