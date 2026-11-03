@@ -8,3 +8,4 @@ psycopg[binary]>=3.2,<4         # PostgreSQL driver
 argon2-cffi>=23.1               # Argon2id password hashing
 redis>=5.2,<7                   # cache + rate-limit counters
 gunicorn>=23,<24                # production WSGI server
+anthropic>=1.17,<2             # AI assistant (Claude); 2.x is too new to adopt yet (D17/D20)

@@ -29,6 +29,8 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.geo",
     "apps.places",
+    "apps.taxi_routes",
+    "apps.assistant",
 ]
 
 MIDDLEWARE = [
@@ -141,6 +143,10 @@ REST_FRAMEWORK = {
         "user": "120/min",
         "places": "60/min",
         "search": "30/min",
+        "directions": "20/min",
+        "geocode": "10/min",
+        "assistant": "10/min",
+        "assistant_basic": "30/min",
     },
     # How many reverse proxies (nginx) sit in front of us; used to find the real client IP.
     "NUM_PROXIES": env_int("DJANGO_NUM_PROXIES", 0),
@@ -192,3 +198,24 @@ ALLOW_DEV_FIXTURES = False
 ENABLE_DJANGO_ADMIN = False
 # Swagger UI + schema endpoint.
 ENABLE_API_DOCS = False
+
+# Walking directions (docs/features/15-…, decision D19). Development uses the public
+# OSRM "foot" server (FOSSGIS, OpenStreetMap data): light use only. Production must
+# set DIRECTIONS_OSRM_URL to a routing service with proper capacity.
+DIRECTIONS_OSRM_URL = env(
+    "DIRECTIONS_OSRM_URL", default="https://routing.openstreetmap.de/routed-foot"
+)
+DIRECTIONS_USER_AGENT = "RankUp/0.1 (passenger transport app; walking directions)"
+DIRECTIONS_ATTRIBUTION = "Route: OSRM, © OpenStreetMap contributors"
+
+# Address lookups (docs/features/11-…). Development uses OpenStreetMap's public
+# Nominatim: max 1 request/second for the whole app, no heavy use. Production
+# sets GEOCODER_URL to a self-hosted Nominatim or a commercial geocoder.
+GEOCODER_URL = env("GEOCODER_URL", default="https://nominatim.openstreetmap.org")
+GEOCODER_USER_AGENT = DIRECTIONS_USER_AGENT
+GEOCODER_ATTRIBUTION = "Address: © OpenStreetMap contributors"
+
+# AI assistant (docs/features/16-…, decision D20). Off unless ANTHROPIC_API_KEY is
+# set; the Anthropic SDK reads the key from the environment itself.
+ASSISTANT_ENABLED = bool(env("ANTHROPIC_API_KEY", default=""))
+ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="claude-opus-5-5")

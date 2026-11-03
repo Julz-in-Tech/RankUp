@@ -1,4 +1,4 @@
-import type { Area, Category, PaginatedPlaceList, Place } from "../api/types";
+import type { Area, Category, PaginatedPlaceList, Place, WalkingRoute } from "../api/types";
 
 // Test-only API responses (never used by the running app).
 
@@ -39,3 +39,25 @@ export function place(overrides: Partial<Place> = {}): Place {
 export function page(results: Place[], count = results.length): PaginatedPlaceList {
   return { count, page: 1, page_size: 50, results };
 }
+
+// Johannesburg CBD → a turn → Noord Taxi Rank (a test route, not real directions).
+const A = { lat: -26.2041, lng: 28.0473 };
+const B = { lat: -26.201, lng: 28.0476 };
+const C = { lat: -26.19902, lng: 28.04779 };
+
+export const walk = {
+  A,
+  B,
+  C,
+  route: {
+    distance_m: 575,
+    duration_s: 441,
+    path: [A, B, C],
+    steps: [
+      { instruction: "Head north onto Rissik Street", distance_m: 345, location: A },
+      { instruction: "Turn right onto Plein Street", distance_m: 230, location: B },
+      { instruction: "You have arrived", distance_m: 0, location: C },
+    ],
+    attribution: "Route: OSRM, © OpenStreetMap contributors",
+  } satisfies WalkingRoute,
+};

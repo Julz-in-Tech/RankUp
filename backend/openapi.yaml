@@ -31,6 +31,50 @@ paths:
                 items:
                   $ref: '#/components/schemas/Area'
           description: ''
+  /api/v1/assistant/chat:
+    post:
+      operationId: v1_assistant_chat_create
+      description: |-
+        POST /assistant/chat — ask the RankUp assistant (docs/features/16-…).
+
+        Stateless: the browser sends the conversation each time; nothing is stored,
+        and message text is never logged.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatReply'
+          description: ''
+  /api/v1/assistant/status:
+    get:
+      operationId: v1_assistant_status_retrieve
+      description: |-
+        GET /assistant/status — which mode the assistant is in, so the chat can say
+        truthfully whether messages go to an AI service.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssistantStatus'
+          description: ''
   /api/v1/categories:
     get:
       operationId: v1_categories_list
@@ -48,6 +92,97 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/directions/walking:
+    get:
+      operationId: v1_directions_walking_retrieve
+      description: |-
+        GET /directions/walking — a walking route between two points.
+
+        Privacy: the coordinates are passed to the routing service and then
+        forgotten. They are never saved, and the log filter removes them from
+        request logs (they are in the query string).
+      parameters:
+      - in: query
+        name: from_lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: from_lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      - in: query
+        name: to_lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: to_lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalkingRoute'
+          description: ''
+  /api/v1/geocode/reverse:
+    get:
+      operationId: v1_geocode_reverse_retrieve
+      description: |-
+        GET /geocode/reverse — the street address at a point ("you are near …").
+
+        Privacy: the point is passed to the address service and then forgotten;
+        results are not cached on the server and the log filter strips the query.
+      parameters:
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReverseGeocode'
           description: ''
   /api/v1/health:
     get:
@@ -274,6 +409,13 @@ components:
       required:
       - id
       - name
+    AssistantStatus:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+      required:
+      - mode
     Category:
       type: object
       properties:
@@ -291,6 +433,35 @@ components:
       - code
       - icon_key
       - name
+    ChatInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/_MessageRequest'
+        origin:
+          $ref: '#/components/schemas/_PointRequest'
+      required:
+      - messages
+    ChatReply:
+      type: object
+      properties:
+        reply:
+          type: string
+        places:
+          type: array
+          items:
+            $ref: '#/components/schemas/_PlaceLink'
+      required:
+      - places
+      - reply
     DataSourceSummary:
       type: object
       properties:
@@ -334,6 +505,14 @@ components:
           type: string
       required:
       - status
+    ModeEnum:
+      enum:
+      - ai
+      - basic
+      type: string
+      description: |-
+        * `ai` - ai
+        * `basic` - basic
     PaginatedPlaceList:
       type: object
       description: Response shape of the paginated place endpoints (for the API schema).
@@ -465,6 +644,24 @@ components:
       - location
       - name
       - verification
+    ReverseGeocode:
+      type: object
+      properties:
+        label:
+          type: string
+        attribution:
+          type: string
+      required:
+      - attribution
+      - label
+    RoleEnum:
+      enum:
+      - user
+      - assistant
+      type: string
+      description: |-
+        * `user` - user
+        * `assistant` - assistant
     StatusEnum:
       enum:
       - active
@@ -503,6 +700,104 @@ components:
       - source
       - status
       - status_label
+    WalkingRoute:
+      type: object
+      properties:
+        distance_m:
+          type: integer
+        duration_s:
+          type: integer
+        path:
+          type: array
+          items:
+            $ref: '#/components/schemas/_Point'
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/_Step'
+        attribution:
+          type: string
+      required:
+      - attribution
+      - distance_m
+      - duration_s
+      - path
+      - steps
+    _MessageRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        content:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - content
+      - role
+    _PlaceLink:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      required:
+      - id
+      - name
+    _Point:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+      required:
+      - lat
+      - lng
+    _PointRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        lat:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        lng:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      required:
+      - lat
+      - lng
+    _Step:
+      type: object
+      properties:
+        instruction:
+          type: string
+        distance_m:
+          type: integer
+        location:
+          $ref: '#/components/schemas/_Point'
+      required:
+      - distance_m
+      - instruction
+      - location
   securitySchemes:
     cookieAuth:
       type: apiKey

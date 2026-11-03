@@ -17,6 +17,13 @@ class GeocodingProvider(Protocol):
 ```
 Implementations: `NominatimProvider` (dev / light use), `FakeProvider` (tests). A commercial provider can be added later without touching other modules. The provider is chosen in settings (`GEOCODER=nominatim`).
 
+## Reverse geocoding: "You're near …" *(added 2026-11-03)*
+After the user shares their location (Nearby, Taxi Ranks, the map's "find me", the start of a walking route), the app shows the street address, e.g. **"You're near Von Weilligh Street, Newtown, Johannesburg"**, so people can check the app found the right spot.
+- `GET /geocode/reverse?lat=&lng=` → `{label, attribution}`. Backend: `apps/geo/geocoding.py` (Nominatim, `GEOCODER_URL`). Frontend: `useAddress()` in `src/api/queries.ts`, `src/components/location/AddressLine.tsx`.
+- Nominatim allows **1 request/second for the whole app**: enforced across workers with a 1-second lock in Redis; when busy, the user sees "Address not available right now". Per-IP limit 10/min (`geocode` scope).
+- **Not cached on the server** (unlike the planned forward `/geocode`): a cache keyed by location would be a record of where people were. The browser keeps answers in memory only, rounded to ~10 m.
+- Not updated continuously while walking (the service's 1/second limit); the turn instructions name the streets instead.
+
 ## Where the code lives
 | Side | Path |
 |---|---|
@@ -38,4 +45,4 @@ Implementations: `NominatimProvider` (dev / light use), `FakeProvider` (tests). 
 Alias matching; typo tolerance; provider failure → friendly 503 error with search falling back to our areas; the fake provider is used in tests (no real network calls in CI).
 
 ## Status
-🟡 Area autocomplete done (backend + frontend). External geocoder (`/geocode`) not built yet.
+🟡 Area autocomplete done (backend + frontend). Reverse geocoding ("You're near …") done and tested. Forward geocoder (`/geocode?q=`) not built yet.

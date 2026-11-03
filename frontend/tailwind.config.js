@@ -13,6 +13,14 @@ export default {
           900: "#0A0F1F",
           950: "#05070F",
         },
+        // Hairline borders of glass panels.
+        line: "rgb(255 255 255 / 0.1)",
+        // Text: headings, body/secondary, hints.
+        fg: {
+          DEFAULT: "#F1F5F9",
+          2: "#CBD5E1",
+          3: "#94A3B8",
+        },
         brand: {
           50: "#EEF3FF",
           100: "#DCE6FE",
@@ -36,8 +44,13 @@ export default {
         // background; use the 400 shade at low opacity (e.g. bg-verified-400/10) as a tint.
         verified: { 50: "#ECFDF3", 300: "#6EE7A8", 400: "#34D399", 700: "#15803D" },
         caution: { 50: "#FFF7ED", 300: "#FDBA74", 400: "#FB923C", 700: "#B45309" },
-        danger: { 50: "#FEF2F2", 300: "#FCA5A5", 400: "#F87171", 700: "#B91C1C" },
+        danger: { 50: "#FEF2F2", 300: "#FCA5A5", 400: "#F87171", 600: "#B91C1C", 700: "#991B1B" },
         info: { 50: "#F0F9FF", 300: "#7DD3FC", 400: "#38BDF8", 700: "#0369A1" },
+      },
+      borderRadius: {
+        btn: "0.75rem",
+        card: "1rem",
+        "card-lg": "1.5rem",
       },
       boxShadow: {
         // Soft drop shadow + a 1px top highlight: makes a panel look like glass.

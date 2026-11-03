@@ -21,6 +21,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assistant/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /assistant/chat — ask the RankUp assistant (docs/features/16-…).
+         *
+         *     Stateless: the browser sends the conversation each time; nothing is stored,
+         *     and message text is never logged.
+         */
+        post: operations["v1_assistant_chat_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /assistant/status — which mode the assistant is in, so the chat can say
+         *     truthfully whether messages go to an AI service.
+         */
+        get: operations["v1_assistant_status_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/categories": {
         parameters: {
             query?: never;
@@ -30,6 +72,51 @@ export interface paths {
         };
         /** @description GET /categories — transport types and their icons. */
         get: operations["v1_categories_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directions/walking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /directions/walking — a walking route between two points.
+         *
+         *     Privacy: the coordinates are passed to the routing service and then
+         *     forgotten. They are never saved, and the log filter removes them from
+         *     request logs (they are in the query string).
+         */
+        get: operations["v1_directions_walking_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/geocode/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /geocode/reverse — the street address at a point ("you are near …").
+         *
+         *     Privacy: the point is passed to the address service and then forgotten;
+         *     results are not cached on the server and the log filter strips the query.
+         */
+        get: operations["v1_geocode_reverse_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -142,10 +229,28 @@ export interface components {
             readonly id: string;
             name: string;
         };
+        AssistantStatus: {
+            mode: components["schemas"]["ModeEnum"];
+        };
         Category: {
             code: string;
             name: string;
             icon_key: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        ChatInputRequest: {
+            messages: components["schemas"]["_MessageRequest"][];
+            origin?: components["schemas"]["_PointRequest"];
+        };
+        ChatReply: {
+            reply: string;
+            places: components["schemas"]["_PlaceLink"][];
         };
         DataSourceSummary: {
             name: string;
@@ -166,6 +271,12 @@ export interface components {
         Health: {
             status: string;
         };
+        /**
+         * @description * `ai` - ai
+         *     * `basic` - basic
+         * @enum {string}
+         */
+        ModeEnum: "ai" | "basic";
         /** @description Response shape of the paginated place endpoints (for the API schema). */
         PaginatedPlaceList: {
             count: number;
@@ -207,6 +318,16 @@ export interface components {
             contact_phone?: string;
             website?: string;
         };
+        ReverseGeocode: {
+            label: string;
+            attribution: string;
+        };
+        /**
+         * @description * `user` - user
+         *     * `assistant` - assistant
+         * @enum {string}
+         */
+        RoleEnum: "user" | "assistant";
         /**
          * @description * `active` - Open
          *     * `temporarily_closed` - Temporarily closed
@@ -227,6 +348,52 @@ export interface components {
             last_verified_at: string | null;
             is_stale: boolean;
             is_dev_fixture: boolean;
+        };
+        WalkingRoute: {
+            distance_m: number;
+            duration_s: number;
+            path: components["schemas"]["_Point"][];
+            steps: components["schemas"]["_Step"][];
+            attribution: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        _MessageRequest: {
+            role: components["schemas"]["RoleEnum"];
+            content: string;
+        };
+        _PlaceLink: {
+            id: string;
+            name: string;
+        };
+        _Point: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lng: number;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        _PointRequest: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lng: number;
+        };
+        _Step: {
+            instruction: string;
+            distance_m: number;
+            location: components["schemas"]["_Point"];
         };
     };
     responses: never;
@@ -258,6 +425,48 @@ export interface operations {
             };
         };
     };
+    v1_assistant_chat_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatReply"];
+                };
+            };
+        };
+    };
+    v1_assistant_status_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantStatus"];
+                };
+            };
+        };
+    };
     v1_categories_list: {
         parameters: {
             query?: never;
@@ -273,6 +482,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Category"][];
+                };
+            };
+        };
+    };
+    v1_directions_walking_retrieve: {
+        parameters: {
+            query: {
+                from_lat: number;
+                from_lng: number;
+                to_lat: number;
+                to_lng: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalkingRoute"];
+                };
+            };
+        };
+    };
+    v1_geocode_reverse_retrieve: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReverseGeocode"];
                 };
             };
         };

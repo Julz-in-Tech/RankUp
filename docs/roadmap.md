@@ -41,9 +41,13 @@ Small, reviewable pull requests: roughly one feature slice (backend + tests, the
 ## Requested on 2026-11-02 (in this order, each with a review checkpoint)
 1. ✅ **Real places:** Johannesburg ranks, Park Station, Rosebank Gautrain and Rea Vaya stations from OpenStreetMap, plus 3 unmapped placeholders (see features/12).
 2. **Accounts + access rules + first-login tour.** Sign up, log in, log out, password reset (D2 sessions). Without an account, only *finding the nearest rank* and *searching places* work; Emergency and the safety centre stay open to everyone. Other features need sign-in. After the first login, a short tour of pop-ups with **Next** and a small **×** to exit.
+   **Testing stage:** a backend setting (for example `SIGN_IN_REQUIRED`, **off by default**) keeps every feature open without signing in while the app is being tested. It is switched on at launch. The rule is enforced in the backend, never only hidden in the frontend (AGENTS.md).
 3. **Hand signals from published research**, with the source cited on every guide.
 4. **Walk trail + walking / in-a-car detection.** Records the walk, shows the distance and guides you back to the start. Saved to the user's account, which **changes D15 ("no live tracking")** and needs a POPIA privacy review; to be written up as a new feature doc and decision first. Works only while the app is open (web app limit).
 5. **Fares:** official published fares (Gautrain, Rea Vaya, Putco); taxi fares only with a recorded source. Needs routes (feature 04).
+6. ✅ **AI assistant "Ask RankUp"** (features/16, D20): Claude answering only from RankUp's data; first owner-reported routes (Bree, Noord/MTN → Rosebank). Runs in the free no-AI mode now; AI answers switch on with `ANTHROPIC_API_KEY`.
+7. ✅ **Installable app (PWA) + offline banner** (features/14). ✅ **Collapsible desktop sidebar.**
+8. ✅ **Map views (street, satellite, hybrid, terrain), full-screen map, "find me", walking route and turn-by-turn guidance** (features/15, D19). Production routing and imagery providers: Phase 6.
 
 ## Phase 4 — Administration dashboard
 Report queue, content management (places, routes, guides, notices), verification actions, user and role management, audit-log viewer, stats.
@@ -55,4 +59,4 @@ End-to-end user journeys against the real backend in Docker: location allowed / 
 ZAP scan, fix critical and high findings, dependency review, backup and restore test, privacy review (POPIA checklist), accessibility audit (axe + manual screen reader check), deployment guide, `SECURITY.md`, `PRIVACY.md`.
 
 ## Later (after v1)
-Trip sharing (D15) · evidence uploads (D9) · offline / PWA support · other provinces · Afrikaans, isiZulu, Sesotho and other languages.
+Trip sharing (D15) · evidence uploads (D9) · offline place details (PWA basics done, see features/14) · other provinces · Afrikaans, isiZulu, Sesotho and other languages.

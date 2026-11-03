@@ -5,7 +5,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { apiGet } from "./client";
-import type { Area, Category, LatLng, PaginatedPlaceList, PlaceDetail } from "./types";
+import type { Area, Category, LatLng, PaginatedPlaceList, PlaceDetail, ReverseGeocode, WalkingRoute } from "./types";
 
 /** The server never returns more than 50 per page. */
 export const MAX_PAGE_SIZE = 50;
@@ -77,5 +77,36 @@ export function useAreaSearch(text: string) {
     queryFn: ({ signal }) => apiGet<Area[]>("/areas/search", { q }, signal),
     enabled: q.length >= 2,
     staleTime: 5 * 60 * 1000,
+  });
+}
+
+/**
+ * A walking route between two points (calculated by our backend, which asks a
+ * routing service). Called when the user asks for it, not as a query: the start
+ * point is the user's location, which we don't keep in any cache longer than needed.
+ */
+export function fetchWalkingRoute(from: LatLng, to: LatLng, signal?: AbortSignal) {
+  return apiGet<WalkingRoute>(
+    "/directions/walking",
+    { from_lat: from.lat, from_lng: from.lng, to_lat: to.lat, to_lng: to.lng },
+    signal,
+  );
+}
+
+/**
+ * The street address at a point ("you are near …"), looked up by our backend.
+ * Rounded to ~10 m so tiny GPS jitter doesn't cause new lookups (the address
+ * service allows only one request per second). Kept in memory only.
+ */
+export function useAddress(point: LatLng | null) {
+  const lat = point ? Math.round(point.lat * 10_000) / 10_000 : null;
+  const lng = point ? Math.round(point.lng * 10_000) / 10_000 : null;
+  return useQuery({
+    queryKey: ["address", lat, lng],
+    queryFn: ({ signal }) => apiGet<ReverseGeocode>("/geocode/reverse", { lat, lng }, signal),
+    enabled: lat !== null && lng !== null,
+    staleTime: Infinity,
+    gcTime: 10 * 60 * 1000,
+    retry: false,
   });
 }

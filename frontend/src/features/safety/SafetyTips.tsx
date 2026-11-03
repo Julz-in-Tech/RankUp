@@ -53,24 +53,27 @@ const GROUPS: { title: string; Icon: ComponentType<{ className?: string }>; tips
 
 export function SafetyTips() {
   return (
-    <section id="tips" className="card space-y-4" aria-labelledby="tips-title">
-      <h2 id="tips-title" className="text-lg font-semibold text-white">
+    <section id="tips" className="space-y-3" aria-labelledby="tips-title">
+      <h2 id="tips-title" className="text-xl font-semibold text-fg">
         Safety tips
       </h2>
-      <div className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-2">
         {GROUPS.map(({ title, Icon, tips }) => (
-          <div key={title} className="space-y-2">
-            <h3 className="flex items-center gap-2 font-semibold text-slate-100">
-              <Icon className="h-4 w-4 text-brand-300" aria-hidden="true" /> {title}
+          <li key={title} className="card space-y-3">
+            <h3 className="flex items-center gap-3 font-semibold text-fg">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-white/10 text-brand-300">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              {title}
             </h3>
-            <ul className="list-disc space-y-1 pl-5 text-slate-200 marker:text-slate-500">
+            <ul className="list-disc space-y-1.5 pl-5 text-fg-2 marker:text-fg-3">
               {tips.map((tip) => (
                 <li key={tip}>{tip}</li>
               ))}
             </ul>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

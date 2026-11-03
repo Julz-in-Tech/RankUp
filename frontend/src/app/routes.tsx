@@ -5,10 +5,13 @@ import { HomePage } from "../features/home/HomePage";
 import {
   AccountPage,
   EhailingPage,
+  EmergencyPage,
+  FaresPage,
   NotFoundPage,
   RoutesPage,
   SafetyPage,
   SignalGuidePage,
+  WalkTrailPage,
 } from "../features/info/InfoPages";
 import { NearbyPage } from "../features/nearby/NearbyPage";
 import { PlaceDetailPage } from "../features/places/PlaceDetailPage";
@@ -25,7 +28,10 @@ export const routes: RouteObject[] = [
       { path: "places/:placeId", element: <PlaceDetailPage /> },
       { path: "routes", element: <RoutesPage /> },
       { path: "signals", element: <SignalGuidePage /> },
+      { path: "fares", element: <FaresPage /> },
+      { path: "walk-trail", element: <WalkTrailPage /> },
       { path: "safety", element: <SafetyPage /> },
+      { path: "emergency", element: <EmergencyPage /> },
       { path: "e-hailing", element: <EhailingPage /> },
       { path: "help", element: <HelpPage /> },
       { path: "account", element: <AccountPage /> },

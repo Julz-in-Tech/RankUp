@@ -1,0 +1,25 @@
+{
+  "about": "Taxi routes for RankUp. Load with: python manage.py import_routes. Routes are matched to ranks by the rank's external_ref (load places first with import_places). Re-running updates routes by external_ref and never touches a route staff have reviewed or deleted.",
+  "sources": {
+    "owner": {
+      "name": "RankUp team – routes reported by the project owner (not yet confirmed)",
+      "notes": "Provided by the project owner on 2026-11-03. Shown labelled 'not confirmed' until checked at the rank (decision D20)."
+    }
+  },
+  "routes": [
+    {
+      "external_ref": "rankup:owner:bree-to-rosebank",
+      "origin_place_ref": "osm:node/7886257586",
+      "destination_label": "Rosebank",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Rosebank, and confirm the destination with the driver before you get in.",
+      "source": "owner"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-rosebank",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Rosebank",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Rosebank, and confirm the destination with the driver before you get in.",
+      "source": "owner"
+    }
+  ]
+}
