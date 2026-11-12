@@ -12,7 +12,7 @@ export type GeolocationState =
  * Asks for the device's location ONLY when `request()` is called (after the
  * user taps a button). Never on page load, never in the background.
  */
-export function useGeolocation() {
+export function useGeolocation({ highAccuracy = false }: { highAccuracy?: boolean } = {}) {
   const [state, setState] = useState<GeolocationState>({ status: "idle" });
 
   const request = useCallback(() => {
@@ -30,9 +30,13 @@ export function useGeolocation() {
         }),
       (error) =>
         setState({ status: error.code === error.PERMISSION_DENIED ? "denied" : "unavailable" }),
-      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 60_000 },
+      // High accuracy (GPS) takes longer and uses more battery, so pages opt in; it also
+      // refuses a cached position, so the pin is where you are NOW.
+      highAccuracy
+        ? { enableHighAccuracy: true, timeout: 20_000, maximumAge: 0 }
+        : { enableHighAccuracy: false, timeout: 15_000, maximumAge: 60_000 },
     );
-  }, []);
+  }, [highAccuracy]);
 
   return { state, request };
 }

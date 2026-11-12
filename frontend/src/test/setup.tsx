@@ -22,4 +22,7 @@ window.scrollTo = () => undefined;
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  // A fake geolocation set by one test must not leak into the next (the home map
+  // now asks for the position as soon as it opens, so leakage would change results).
+  delete (navigator as { geolocation?: unknown }).geolocation;
 });

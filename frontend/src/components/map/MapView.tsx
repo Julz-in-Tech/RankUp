@@ -9,19 +9,17 @@
 import "leaflet/dist/leaflet.css";
 
 import L from "leaflet";
-import { Crosshair, Layers, LocateFixed, Maximize2, Minimize2, Navigation } from "lucide-react";
+import { Crosshair, Layers, LocateFixed, MapPin, Maximize2, Minimize2, Navigation } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet";
 
 import type { LatLng, Place, WalkingRoute } from "../../api/types";
 import { useGeolocation } from "../../hooks/useGeolocation";
 import { AddressLine } from "../location/AddressLine";
 import { categoryStyle } from "./categoryStyle";
+import { DEFAULT_CENTRE } from "./defaults";
 import { MAP_LAYERS, saveMapLayer, savedMapLayer, type MapLayerId } from "./mapLayers";
-
-// Johannesburg CBD: only used to centre an empty map before a location is chosen.
-const DEFAULT_CENTRE: [number, number] = [-26.2041, 28.0473];
 
 export interface MapViewProps {
   origin: LatLng | null;
@@ -32,6 +30,17 @@ export interface MapViewProps {
   route?: WalkingRoute | null;
   /** Live position while walking guidance is on: shown as a dot the map follows. */
   livePosition?: LatLng | null;
+  /**
+   * When given, the "Find me" button calls this instead of locating by itself, so the
+   * page owns the location (e.g. Home reloads nearby ranks). `locating` shows the spinner.
+   */
+  onFindMe?: () => void;
+  locating?: boolean;
+  /** The device's own position: drawn as a "You are here" pin with its accuracy ring. */
+  userPosition?: LatLng | null;
+  userAccuracyM?: number | null;
+  /** For maps that already fill the screen (home): no full-screen button. */
+  hideFullScreen?: boolean;
 }
 
 /** Places that haven't been mapped yet have no location, so they get no marker. */
@@ -42,6 +51,20 @@ function isMapped(place: Place): place is Place & { location: LatLng } {
 const iconCache = new Map<string, L.DivIcon>();
 
 /** Marker icons are built from OUR static SVG only, never from API text (no XSS). */
+let youAreHereIcon: L.DivIcon | null = null;
+
+/** A pin whose tip sits exactly on the user's position (our own SVG, no API text). */
+function userPinIcon(): L.DivIcon {
+  if (youAreHereIcon) return youAreHereIcon;
+  const html = renderToStaticMarkup(
+    <span style={{ display: "block", filter: "drop-shadow(0 3px 6px rgba(0,0,0,.6))" }}>
+      <MapPin width={40} height={40} color="#FFFFFF" fill="#0EA5E9" strokeWidth={1.5} />
+    </span>,
+  );
+  youAreHereIcon = L.divIcon({ html, className: "", iconSize: [40, 40], iconAnchor: [20, 38] });
+  return youAreHereIcon;
+}
+
 function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
   const cacheKey = `${iconKey}:${selected}`;
   const cached = iconCache.get(cacheKey);
@@ -117,7 +140,19 @@ function FollowPosition({
 const controlButton =
   "flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-ink-900/85 text-fg shadow-glass backdrop-blur-xl transition hover:bg-ink-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:opacity-60";
 
-export default function MapView({ origin, places, selectedId, onSelect, route = null, livePosition = null }: MapViewProps) {
+export default function MapView({
+  origin,
+  places,
+  selectedId,
+  onSelect,
+  route = null,
+  livePosition = null,
+  onFindMe,
+  locating = false,
+  userPosition = null,
+  userAccuracyM = null,
+  hideFullScreen = false,
+}: MapViewProps) {
   const [map, setMap] = useState<L.Map | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [layerId, setLayerId] = useState<MapLayerId>(savedMapLayer);
@@ -181,7 +216,8 @@ export default function MapView({ origin, places, selectedId, onSelect, route = 
   );
 
   const routeLine = useMemo(() => route?.path.map((p): [number, number] => [p.lat, p.lng]) ?? [], [route]);
-  const youAreHere = livePosition ?? me;
+  // While a page supplies the user's position as a pin, the extra "find me" dot would only duplicate it.
+  const youAreHere = livePosition ?? (userPosition ? null : me);
   const locationProblem = findMe.status === "denied" || findMe.status === "unavailable" || findMe.status === "unsupported";
 
   return (
@@ -193,7 +229,7 @@ export default function MapView({ origin, places, selectedId, onSelect, route = 
     >
       <MapContainer
         ref={setMap}
-        center={origin ? [origin.lat, origin.lng] : DEFAULT_CENTRE}
+        center={origin ? [origin.lat, origin.lng] : [DEFAULT_CENTRE.lat, DEFAULT_CENTRE.lng]}
         zoom={13}
         maxZoom={layer.tiles[0]!.maxZoom}
         className="h-full w-full"
@@ -220,7 +256,26 @@ export default function MapView({ origin, places, selectedId, onSelect, route = 
             )}
           </>
         )}
-        {origin && !livePosition && (
+        {userPosition && !livePosition && (
+          <>
+            {/* How sure the device is: the ring shows the area you are somewhere inside. */}
+            {userAccuracyM !== null && userAccuracyM > 15 && (
+              <Circle
+                center={[userPosition.lat, userPosition.lng]}
+                radius={userAccuracyM}
+                pathOptions={{ color: "#0EA5E9", weight: 1, fillColor: "#38BDF8", fillOpacity: 0.15 }}
+              />
+            )}
+            <Marker
+              position={[userPosition.lat, userPosition.lng]}
+              icon={userPinIcon()}
+              title={userAccuracyM ? `You are here (accurate to about ${Math.round(userAccuracyM)} m)` : "You are here"}
+              alt="You are here"
+              zIndexOffset={2000}
+            />
+          </>
+        )}
+        {origin && !livePosition && !userPosition && (
           <CircleMarker
             center={[origin.lat, origin.lng]}
             radius={9}
@@ -286,24 +341,26 @@ export default function MapView({ origin, places, selectedId, onSelect, route = 
             </fieldset>
           )}
         </div>
-        <button
-          type="button"
-          className={controlButton}
-          aria-label={fullScreen ? "Exit full screen" : "Full screen"}
-          title={fullScreen ? "Exit full screen (Esc)" : "Full screen"}
-          onClick={() => setFullScreen((on) => !on)}
-        >
-          {fullScreen ? <Minimize2 className="h-5 w-5" aria-hidden="true" /> : <Maximize2 className="h-5 w-5" aria-hidden="true" />}
-        </button>
+        {!hideFullScreen && (
+          <button
+            type="button"
+            className={controlButton}
+            aria-label={fullScreen ? "Exit full screen" : "Full screen"}
+            title={fullScreen ? "Exit full screen (Esc)" : "Full screen"}
+            onClick={() => setFullScreen((on) => !on)}
+          >
+            {fullScreen ? <Minimize2 className="h-5 w-5" aria-hidden="true" /> : <Maximize2 className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        )}
         <button
           type="button"
           className={controlButton}
           aria-label="Find me"
           title="Find me"
-          disabled={findMe.status === "locating"}
-          onClick={requestFindMe}
+          disabled={onFindMe ? locating : findMe.status === "locating"}
+          onClick={onFindMe ?? requestFindMe}
         >
-          {findMe.status === "locating" ? (
+          {(onFindMe ? locating : findMe.status === "locating") ? (
             <Crosshair className="h-5 w-5 animate-pulse" aria-hidden="true" />
           ) : (
             <LocateFixed className="h-5 w-5" aria-hidden="true" />

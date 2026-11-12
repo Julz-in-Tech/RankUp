@@ -1,201 +1,216 @@
-import { CarTaxiFront, ChevronRight, Crosshair, Hand, History, Loader2, MapPinned, Shield, X } from "lucide-react";
-import { useEffect, useState, type ComponentType } from "react";
-import { Link, useNavigate } from "react-router-dom";
+/**
+ * Home: a full-screen map with your location and the taxi ranks around you
+ * (docs/features/01-home.md). Options to the rest of the app sit along the bottom;
+ * the map view switcher (street, satellite, hybrid, terrain) is in the top-right corner.
+ *
+ * Location (decision D22, owner's request): the map asks for your position as soon as it
+ * opens, with high accuracy, and drops a pin exactly where you are. If you say no, or it
+ * can't be found, the map shows the ranks around Johannesburg CBD and you can search instead.
+ * Your position stays in memory only and is never stored or sent anywhere but the nearby query.
+ */
+import { ArrowRight, Crosshair, History, Loader2, MapPin, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { apiGet } from "../../api/client";
 import { usePlaces } from "../../api/queries";
 import type { Area } from "../../api/types";
 import { useOrigin } from "../../app/OriginContext";
-import { LogoMark } from "../../components/brand/Logo";
+import { NAV_ITEMS } from "../../app/navigation";
+import { DEFAULT_CENTRE, DEFAULT_CENTRE_LABEL } from "../../components/map/defaults";
+import { LazyMapView } from "../../components/map/LazyMapView";
 import { AreaSearch } from "../../components/search/AreaSearch";
-import { EmptyState } from "../../components/ui/States";
 import { GEOLOCATION_MESSAGES, useGeolocation } from "../../hooks/useGeolocation";
-import {
-  addRecentSearch,
-  clearRecentSearches,
-  getRecentSearches,
-  type RecentSearch,
-} from "../../lib/recentSearches";
-import { PlaceCard } from "../nearby/PlaceCard";
+import { formatDistance } from "../../lib/format";
+import { addRecentSearch, clearRecentSearches, getRecentSearches, type RecentSearch } from "../../lib/recentSearches";
 
-const QUICK_ACCESS: { to: string; title: string; text: string; Icon: ComponentType<{ className?: string }> }[] = [
-  { to: "/nearby", title: "Nearby Transport", text: "Buses, trains and more around you", Icon: MapPinned },
-  { to: "/ranks", title: "Taxi Ranks", text: "Find a rank near you or anywhere", Icon: CarTaxiFront },
-  { to: "/signals", title: "Stop a Taxi", text: "Local hand signals", Icon: Hand },
-  { to: "/safety", title: "Safety Centre", text: "Travel tips and emergency help", Icon: Shield },
-];
+/** Taxi ranks within this distance are shown on the map. */
+const RANK_RADIUS_M = 10_000;
+const TAXI_RANKS = ["taxi_rank"];
+
+/** The options along the bottom of the map, most used first. */
+const OPTION_PATHS = ["/ranks", "/nearby", "/routes", "/walk-trail", "/alerts", "/e-hailing", "/signals", "/fares", "/safety"];
+const OPTIONS = OPTION_PATHS.map((path) => NAV_ITEMS.find((item) => item.to === path)!);
 
 export function HomePage() {
-  const navigate = useNavigate();
   const { origin, setOrigin } = useOrigin();
-  const { state, request } = useGeolocation();
+  const { state, request } = useGeolocation({ highAccuracy: true });
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [recent, setRecent] = useState<RecentSearch[]>(() => getRecentSearches());
+
+  // Find the user as soon as the map opens (unless they already chose an area to look at).
+  useEffect(() => {
+    if (!origin) request();
+    // Only when the page opens: afterwards the user decides with the buttons.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (state.status === "success") {
       setOrigin({ coords: state.coords, label: "Your current location", kind: "device" });
-      navigate("/nearby");
     }
-  }, [state, setOrigin, navigate]);
+  }, [state, setOrigin]);
 
-  function goToArea(area: Area) {
+  const centre = origin?.coords ?? DEFAULT_CENTRE;
+  const ranks = usePlaces({ origin: centre, radiusM: RANK_RADIUS_M, categories: TAXI_RANKS });
+  const places = ranks.data?.results ?? [];
+  const selected = places.find((p) => p.id === selectedId) ?? null;
+
+  function chooseArea(area: Area) {
     setRecent(addRecentSearch({ id: area.id, name: area.name }));
+    setSelectedId(null);
     setOrigin({ coords: area.centroid, label: area.name, kind: "area" });
-    navigate("/nearby");
   }
 
   async function reopen(search: RecentSearch) {
-    // We stored only the name and id, so look the area up again.
+    // Only the name and id are stored (D10), so the area is looked up again.
     try {
       const matches = await apiGet<Area[]>("/areas/search", { q: search.name });
       const area = matches.find((a) => a.id === search.id) ?? matches[0];
-      if (area) goToArea(area);
+      if (area) chooseArea(area);
     } catch {
-      navigate("/nearby");
+      // Offline or the area is gone: the map simply stays where it is.
     }
   }
 
+  const where = origin ? (origin.kind === "device" ? "you" : origin.label) : DEFAULT_CENTRE_LABEL;
   const problem =
     state.status === "denied" || state.status === "unavailable" || state.status === "unsupported"
       ? GEOLOCATION_MESSAGES[state.status]
       : null;
+  const usingDevice = origin?.kind === "device";
+  const accuracyM = state.status === "success" ? Math.round(state.accuracyM) : null;
 
   return (
-    <div className="space-y-10">
-      {/* Hero: welcome + search, the most important thing on the screen. */}
-      <section className="glass relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500/30 via-white/[0.03] to-accent-500/10 px-5 py-10 sm:px-10 sm:py-14">
-        <div className="absolute -right-10 -top-10 opacity-[0.06] mix-blend-luminosity" aria-hidden="true">
-          <LogoMark className="h-64 w-64" />
+    <div className="map-home relative w-full overflow-hidden">
+      <h1 className="sr-only">Taxi ranks near {where}</h1>
+
+      {/* The map fills the whole screen behind everything else. */}
+      <div className="absolute inset-0">
+        <LazyMapView
+          origin={origin?.coords ?? null}
+          places={places}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          onFindMe={request}
+          locating={state.status === "locating"}
+          userPosition={usingDevice ? origin.coords : null}
+          userAccuracyM={accuracyM}
+          hideFullScreen
+        />
+      </div>
+
+      {/* Top: search and what the map is showing. Leaves room for the map controls on the right. */}
+      <div className="pointer-events-none absolute left-3 right-16 top-3 z-[1000] space-y-2 sm:max-w-md">
+        <div className="pointer-events-auto glass-solid rounded-2xl p-1.5">
+          <AreaSearch label="Search for a suburb, township or landmark" placeholder="Where are you? Search an area…" onSelect={chooseArea} />
         </div>
-        <div className="relative max-w-2xl space-y-5">
-          <div className="space-y-2">
-            <p className="text-sm font-semibold text-accent-300">Welcome to RankUp</p>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">Where are you heading?</h1>
-            <p className="text-lg text-fg-2">Find transport, explore nearby ranks and plan your journey.</p>
-          </div>
-          <AreaSearch
-            size="lg"
-            label="Search for a suburb, township or landmark"
-            placeholder="Suburb, township or landmark…"
-            onSelect={goToArea}
-          />
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div
+          className="pointer-events-auto glass-solid flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-fg sm:text-sm"
+          role="status"
+          aria-label="Map status"
+        >
+          {state.status === "locating" && !origin ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin text-fg-3" aria-hidden="true" /> Finding where you are…
+            </>
+          ) : ranks.isPending ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin text-fg-3" aria-hidden="true" /> Finding taxi ranks…
+            </>
+          ) : ranks.isError ? (
+            <span className="text-danger-300">{ranks.error.message}</span>
+          ) : (
+            <span>
+              <strong>{places.length}</strong> {places.length === 1 ? "taxi rank" : "taxi ranks"} within{" "}
+              {RANK_RADIUS_M / 1000} km of <strong>{where}</strong>
+            </span>
+          )}
+          {!usingDevice && (
             <button
               type="button"
               onClick={request}
               disabled={state.status === "locating"}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-5 py-3 font-semibold text-ink-950 shadow-[0_8px_30px_-8px_rgba(245,158,11,0.6)] hover:bg-accent-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400/50 disabled:opacity-70"
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-3 py-1 font-semibold text-ink-950 hover:bg-accent-300 disabled:opacity-70"
             >
               {state.status === "locating" ? (
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
-                <Crosshair className="h-5 w-5" aria-hidden="true" />
+                <Crosshair className="h-4 w-4" aria-hidden="true" />
               )}
-              Use my current location
+              {state.status === "denied" || state.status === "unavailable" ? "Try again" : "Show my location"}
             </button>
-            <p className="text-xs text-fg-2">We only use your location to find what's near you. It is never saved.</p>
-          </div>
-          {problem && (
-            <p role="status" className="rounded-xl bg-white/10 px-3 py-2 text-sm text-fg">
-              {problem}
-            </p>
           )}
+          {problem && <p className="w-full text-fg-2">{problem}</p>}
         </div>
-      </section>
-
-      {/* Quick access */}
-      <section aria-labelledby="quick-title">
-        <h2 id="quick-title" className="sr-only">
-          Quick access
-        </h2>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {QUICK_ACCESS.map(({ to, title, text, Icon }) => (
-            <li key={to}>
-              <Link
-                to={to}
-                className="glass group flex h-full flex-col gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-brand-300/40 hover:bg-white/[0.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400/30 to-brand-600/20 text-brand-200 ring-1 ring-inset ring-brand-300/20">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block font-semibold text-fg">{title}</span>
-                  <span className="hidden text-sm text-fg-2 sm:block">{text}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {origin && <NearbyPreview />}
-
-      {recent.length > 0 && (
-        <section aria-labelledby="recent-title" className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 id="recent-title" className="flex items-center gap-2 text-xl font-semibold text-fg">
-              <History className="h-5 w-5 text-fg-3" aria-hidden="true" /> Recent searches
-            </h2>
+        {!origin && recent.length > 0 && (
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5" aria-label="Recent searches">
+            <History className="h-4 w-4 text-fg-3" aria-hidden="true" />
+            {recent.map((search) => (
+              <button key={search.id} type="button" className="chip glass-solid py-1 text-xs" onClick={() => void reopen(search)}>
+                {search.name}
+              </button>
+            ))}
             <button
               type="button"
-              className="link inline-flex items-center gap-1 text-sm"
+              className="text-xs text-fg-3 underline-offset-2 hover:underline"
               onClick={() => {
                 clearRecentSearches();
                 setRecent([]);
               }}
             >
-              <X className="h-4 w-4" aria-hidden="true" /> Clear
+              Clear
             </button>
           </div>
-          <ul className="flex flex-wrap gap-2">
-            {recent.map((search) => (
-              <li key={search.id}>
-                <button type="button" className="chip" onClick={() => reopen(search)}>
-                  {search.name}
-                </button>
+        )}
+      </div>
+
+      {/* Bottom: the rank you tapped (if any), then the options (tablet and desktop only:
+          on phones the bottom bar itself holds the options, see AppShell). */}
+      <div className="pointer-events-none absolute inset-x-3 bottom-[8.5rem] z-[1000] space-y-2 md:bottom-6 md:right-48">
+        {selected && (
+          <section
+            className="pointer-events-auto glass-solid flex items-start gap-3 rounded-2xl p-3 sm:max-w-md"
+            aria-label={`Selected: ${selected.name}`}
+          >
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-300" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-semibold text-fg">{selected.name}</p>
+              <p className="text-sm text-fg-2">
+                {[selected.address_text, formatDistance(selected.distance_m)].filter(Boolean).join(" · ")}
+              </p>
+              <Link to={`/places/${selected.id}`} className="link mt-1 inline-flex items-center gap-1 text-sm">
+                Details and walking directions <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedId(null)}
+              aria-label="Close"
+              className="rounded-full p-1 text-fg-3 hover:bg-white/10"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </section>
+        )}
+
+        <nav aria-label="Options" className="pointer-events-auto hidden md:block">
+          <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+            {OPTIONS.map(({ to, label, short, Icon }) => (
+              <li key={to} className="shrink-0">
+                <Link
+                  to={to}
+                  aria-label={label}
+                  className="glass-solid flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-fg transition hover:border-brand-300/50 hover:text-white"
+                >
+                  <Icon className="h-4 w-4 text-brand-300" aria-hidden="true" />
+                  {short === "Walk Trail" ? "Walking Trails" : label}
+                </Link>
               </li>
             ))}
           </ul>
-          <p className="text-xs text-fg-3">Saved only on this device.</p>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function NearbyPreview() {
-  const { origin } = useOrigin();
-  const { data, isSuccess } = usePlaces({ origin: origin!.coords, radiusM: 5_000, categories: [] });
-  const closest = data?.results.slice(0, 3) ?? [];
-  const where = origin!.label === "Your current location" ? "you" : origin!.label;
-
-  return (
-    <section aria-labelledby="preview-title" className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 id="preview-title" className="text-xl font-semibold text-fg">
-          Nearby {where}
-        </h2>
-        {closest.length > 0 && (
-          <Link to="/nearby" className="link inline-flex items-center gap-1 text-sm">
-            See all <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        )}
+        </nav>
       </div>
-      {closest.length > 0 ? (
-        <ul className="grid gap-3 md:grid-cols-3">
-          {closest.map((place) => (
-            <li key={place.id}>
-              <PlaceCard place={place} compact />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        isSuccess && (
-          <EmptyState title="Nothing mapped within 5 km yet">
-            Try <Link to="/nearby" className="link">a bigger distance</Link>, or search another area.
-          </EmptyState>
-        )
-      )}
-    </section>
+    </div>
   );
 }

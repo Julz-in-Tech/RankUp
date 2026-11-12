@@ -37,7 +37,10 @@ export function mockApi(...handlers: Handler[]) {
 
 /** Fake browser geolocation. */
 export function mockGeolocation(result: { lat: number; lng: number } | "denied") {
-  const getCurrentPosition = vi.fn((success: PositionCallback, failure?: PositionErrorCallback) => {
+  // Typed like the real API, so tests can also inspect the options a page asked for.
+  const getCurrentPosition = vi.fn<
+    (success: PositionCallback, failure?: PositionErrorCallback, options?: PositionOptions) => void
+  >((success, failure) => {
     if (result === "denied") {
       failure?.({ code: 1, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: "denied" } as GeolocationPositionError);
     } else {

@@ -5,7 +5,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Logo } from "../components/brand/Logo";
 import { AssistantChat } from "../features/assistant/AssistantChat";
 import { useIsOffline } from "../pwa";
-import { ACCOUNT_PATH, BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, type NavItem } from "./navigation";
+import { ACCOUNT_PATH, BOTTOM_NAV, HOME_BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, type NavItem } from "./navigation";
 
 const byPath = new Map(NAV_ITEMS.map((item) => [item.to, item]));
 
@@ -73,8 +73,12 @@ export function AppShell() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  const bottomItems = NAV_ITEMS.filter((item) => BOTTOM_NAV.includes(item.to));
-  const moreItems = NAV_ITEMS.filter((item) => !BOTTOM_NAV.includes(item.to));
+  // Home is a full-screen map: no page padding, width limit or footer, and the phone
+  // bottom bar shows destinations instead of a "Home" tab for the page you're on.
+  const isMapHome = location.pathname === "/";
+  const bottomPaths = isMapHome ? HOME_BOTTOM_NAV : BOTTOM_NAV;
+  const bottomItems = bottomPaths.map((path) => byPath.get(path)!);
+  const moreItems = NAV_ITEMS.filter((item) => !bottomPaths.includes(item.to));
   const account = byPath.get(ACCOUNT_PATH)!;
 
   return (
@@ -166,13 +170,16 @@ export function AppShell() {
         </p>
       )}
 
-      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-6 md:pb-12 lg:px-8">
+      <main
+        id="main"
+        className={isMapHome ? "relative w-full flex-1" : "mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-6 md:pb-12 lg:px-8"}
+      >
         <Outlet />
       </main>
 
       <AssistantChat />
 
-      <footer className="hidden border-t border-line py-6 text-center text-sm text-fg-3 md:block">
+      <footer className={`hidden border-t border-line py-6 text-center text-sm text-fg-3 ${isMapHome ? "" : "md:block"}`}>
         RankUp · Information is labelled with its source and when it was last checked. · Map data ©
         OpenStreetMap contributors
       </footer>

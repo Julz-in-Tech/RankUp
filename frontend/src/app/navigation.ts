@@ -49,3 +49,5 @@ export const ACCOUNT_PATH = "/account";
 
 /** The four most important on the mobile bottom bar; the rest live under "More". */
 export const BOTTOM_NAV = ["/", "/nearby", "/ranks", "/signals"];
+/** On the home map the bottom bar IS the options row, so "Home" gives way to more destinations. */
+export const HOME_BOTTOM_NAV = ["/ranks", "/nearby", "/walk-trail", "/alerts"];
