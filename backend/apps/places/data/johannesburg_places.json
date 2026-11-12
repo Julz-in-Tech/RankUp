@@ -103,6 +103,20 @@
       "source": "openstreetmap"
     },
     {
+      "external_ref": "osm:way/787960880",
+      "lat": -26.107895,
+      "lng": 28.056856,
+      "description": "",
+      "address_text": "West Street, Sandown, Sandton",
+      "aliases": [
+        "Sandton station",
+        "Sandton Gautrain"
+      ],
+      "name": "Sandton Gautrain Station",
+      "category": "gautrain_station",
+      "source": "openstreetmap"
+    },
+    {
       "external_ref": "osm:way/1558084337",
       "name": "Arthol Square Bus Station (Rea Vaya)",
       "category": "bus_station",

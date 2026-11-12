@@ -22,3 +22,15 @@ export type ChatInput = Schemas["ChatInputRequest"];
 export type AssistantStatus = Schemas["AssistantStatus"];
 // A place's location is null while it hasn't been mapped yet; LatLng itself is always a real point.
 export type LatLng = NonNullable<Place["location"]>;
+export type Route = Schemas["Route"];
+export type PickupNotice = Schemas["PickupNotice"];
+export type EhailingService = Schemas["EhailingService"];
+export type SafetyNotice = Schemas["SafetyNotice"];
+export type EmergencyContact = Schemas["EmergencyContact"];
+export type Alert = Schemas["Alert"];
+export type AlertTypeOption = Schemas["AlertType"];
+export type AlertReported = Schemas["AlertReported"];
+export type AlertInput = Schemas["AlertInputRequest"];
+export type AlertVote = Schemas["AlertVoteInputRequest"]["vote"];
+export type ReportInput = Schemas["ReportInputRequest"];
+export type ReportCreated = Schemas["ReportCreated"];

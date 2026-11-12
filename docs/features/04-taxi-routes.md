@@ -45,4 +45,4 @@ Standard input validation; From/To coordinates are not stored. Write endpoints a
 - Frontend: "no verified route" state; the result card shows the source and date; links to the signal guide and directions.
 
 ## Status
-🟡 First slice built (2026-11-03): `taxi_routes` table, `routes_to()` selector, `import_routes` command with two owner-reported Rosebank routes; used by the AI assistant (features/16). Route finder page, operators, variations and stops: planned.
+✅ Route finder done and tested (2026-11-12): `GET /routes/search`, `GET /routes/{id}`, `GET /places/{id}/routes` (`search_routes`, `routes_from_place` in `selectors.py`); page at `frontend/src/features/routes/RouteFinderPage.tsx` (one file: card and "no route" state included). Searches by destination text (`to_q`); `to_area_id`/`from_area_id` are not built, because the area table holds only test areas. Data: the two owner-reported Rosebank routes. Operators, variations and stops: planned (no sourced data for them yet).

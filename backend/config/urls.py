@@ -7,6 +7,11 @@ urlpatterns = [
     path("api/v1/", include("apps.geo.urls")),
     path("api/v1/", include("apps.places.urls")),
     path("api/v1/", include("apps.assistant.urls")),
+    path("api/v1/", include("apps.taxi_routes.urls")),
+    path("api/v1/", include("apps.pickup_notices.urls")),
+    path("api/v1/", include("apps.safety.urls")),
+    path("api/v1/", include("apps.reports.urls")),
+    path("api/v1/", include("apps.alerts.urls")),
 ]
 
 if settings.ENABLE_API_DOCS:

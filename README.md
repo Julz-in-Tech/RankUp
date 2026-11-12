@@ -4,7 +4,7 @@
 
 RankUp is a location-aware public-transport discovery and passenger-safety platform. It helps people understand which transport options are available around them, how to identify the correct taxi for their destination, and where pickup restrictions or safety concerns have been reported.
 
-> **Status: early development.** Working end to end: home page, nearby transport map and list, taxi rank finder, place details, area search — frontend connected to the real backend and PostGIS. Shown places are clearly labelled **TEST DATA**. Not built yet: accounts, routes, hand signals, e-hailing notices, safety notices, reports, admin dashboard. See [docs/roadmap.md](docs/roadmap.md).
+> **Status: early development.** Working end to end: home page, nearby transport map and list, taxi rank finder, place details, area search, taxi route finder, e-hailing pickup information, safety centre with emergency numbers, private reports, and **live alerts** (strikes, closures… reported by passengers, like Waze) — frontend connected to the real backend and PostGIS. Every record shows its source and how sure we are; development-only places are labelled **TEST DATA**. Not built yet: accounts, hand signals, fares, walk trail, admin dashboard. See [docs/roadmap.md](docs/roadmap.md).
 
 ## Running the project
 
@@ -29,6 +29,8 @@ docker compose up --build -d                                  # PostgreSQL+PostG
 docker compose exec backend python manage.py migrate          # create/update the database tables
 docker compose exec backend python manage.py import_places      # real Johannesburg ranks and stations (from OpenStreetMap)
 docker compose exec backend python manage.py import_routes      # owner-reported taxi routes (labelled "not confirmed")
+docker compose exec backend python manage.py import_pickup_notices   # e-hailing pickup notices from a cited news report
+docker compose exec backend python manage.py import_emergency_contacts  # national emergency numbers from a government page
 docker compose exec backend python manage.py load_dev_fixtures   # optional: labelled TEST DATA for the map
 ```
 The first build downloads several hundred MB, so give it a few minutes.

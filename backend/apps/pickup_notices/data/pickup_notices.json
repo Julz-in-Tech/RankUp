@@ -1,0 +1,42 @@
+{
+  "about": "E-hailing pickup notices for RankUp. Load with: python manage.py import_pickup_notices (after import_places). Every notice cites a published source. News reports are never labelled 'official' (features/06). Re-running updates notices by external_ref and never touches a notice staff have reviewed or deleted.",
+  "sources": {
+    "dm_2025_12_18": {
+      "name": "Daily Maverick – \"Still no solution to restrictive zones for e-hailing at Gautrain stations\" (Bheki C. Simelane, 18 Dec 2025)",
+      "kind": "news",
+      "url": "https://www.dailymaverick.co.za/article/2025-12-18-still-no-solution-to-restrictive-zones-for-ehailing-at-gautrain-stations/"
+    }
+  },
+  "notices": [
+    {
+      "external_ref": "dm-2025-12-18:park-station",
+      "place_ref": "osm:node/6983463551",
+      "notice_type": "reported_dispute",
+      "title": "E-hailing pickups discouraged at Park Station",
+      "description": "A December 2025 news report says e-hailing pickups at Johannesburg Park Station are discouraged under an informal arrangement among transport operators at the station. Drop-offs were reported to be allowed. Arrangements like this can change, so check before you go.",
+      "alternative_pickup": "209 Smit Street, two streets from the station (as named in the report)",
+      "reported_at": "2025-12-18T00:00:00Z",
+      "source": "dm_2025_12_18"
+    },
+    {
+      "external_ref": "dm-2025-12-18:sandton",
+      "place_ref": "osm:way/787960880",
+      "notice_type": "reported_dispute",
+      "title": "Pickups reported at 115 West Street, not at Sandton station",
+      "description": "A December 2025 news report says dropping off at Sandton Gautrain Station is relatively safe, but e-hailing pickups take place at 115 West Street, less than 1 km from the station.",
+      "alternative_pickup": "115 West Street, less than 1 km from the station (as named in the report)",
+      "reported_at": "2025-12-18T00:00:00Z",
+      "source": "dm_2025_12_18"
+    },
+    {
+      "external_ref": "dm-2025-12-18:rosebank",
+      "place_ref": "osm:node/6983544367",
+      "notice_type": "unverified_report",
+      "title": "Drop-off zones at Rosebank station; no parking",
+      "description": "Station security told a news reporter in December 2025 that e-hailing cars may drop passengers off in the station's drop-off zones, but may not park there. The report does not say where pickups happen.",
+      "alternative_pickup": "",
+      "reported_at": "2025-12-18T00:00:00Z",
+      "source": "dm_2025_12_18"
+    }
+  ]
+}

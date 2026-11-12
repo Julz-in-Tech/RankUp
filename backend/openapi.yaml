@@ -4,6 +4,125 @@ info:
   version: 1.0.0
   description: See docs/api-contracts.md for conventions.
 paths:
+  /api/v1/alerts:
+    get:
+      operationId: v1_alerts_list
+      description: GET /alerts — live alerts near a point. POST /alerts — report one
+        (no account needed).
+      parameters:
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 500
+          default: 10000
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Alert'
+          description: ''
+    post:
+      operationId: v1_alerts_create
+      description: GET /alerts — live alerts near a point. POST /alerts — report one
+        (no account needed).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertReported'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertReported'
+          description: ''
+  /api/v1/alerts/{alert_id}/votes:
+    post:
+      operationId: v1_alerts_votes_create
+      description: POST /alerts/{id}/votes — "still there" or "gone".
+      parameters:
+      - in: path
+        name: alert_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertVoteInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+  /api/v1/alerts/types:
+    get:
+      operationId: v1_alerts_types_list
+      description: GET /alerts/types — what can be reported, with the wording passengers
+        see.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertType'
+          description: ''
   /api/v1/areas/search:
     get:
       operationId: v1_areas_search_list
@@ -147,6 +266,24 @@ paths:
               schema:
                 $ref: '#/components/schemas/WalkingRoute'
           description: ''
+  /api/v1/ehailing-services:
+    get:
+      operationId: v1_ehailing_services_list
+      description: GET /ehailing-services — for the service filter.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EhailingService'
+          description: ''
   /api/v1/geocode/reverse:
     get:
       operationId: v1_geocode_reverse_retrieve
@@ -201,6 +338,98 @@ paths:
               schema:
                 $ref: '#/components/schemas/Health'
           description: ''
+  /api/v1/pickup-notices:
+    get:
+      operationId: v1_pickup_notices_list
+      description: GET /pickup-notices — near a point (closest first), in an area,
+        or all (newest first).
+      parameters:
+      - in: query
+        name: area_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 100
+          default: 10000
+      - in: query
+        name: service
+        schema:
+          type: string
+          minLength: 1
+          pattern: ^[a-z_]{1,20}$
+      - in: query
+        name: type
+        schema:
+          enum:
+          - official_restriction
+          - verified_access_rule
+          - temporary_disruption
+          - reported_dispute
+          - unverified_report
+          type: string
+          minLength: 1
+        description: |-
+          * `official_restriction` - Official restriction
+          * `verified_access_rule` - Access rule (verified)
+          * `temporary_disruption` - Temporary disruption
+          * `reported_dispute` - Reported issue – check before you go
+          * `unverified_report` - Unconfirmed report
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PickupNotice'
+          description: ''
+  /api/v1/pickup-notices/{notice_id}:
+    get:
+      operationId: v1_pickup_notices_retrieve
+      description: GET /pickup-notices/{id}
+      parameters:
+      - in: path
+        name: notice_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PickupNotice'
+          description: ''
   /api/v1/places/{place_id}:
     get:
       operationId: v1_places_retrieve
@@ -223,6 +452,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PlaceDetail'
+          description: ''
+  /api/v1/places/{place_id}/routes:
+    get:
+      operationId: v1_places_routes_list
+      description: GET /places/{id}/routes — routes that start at this rank.
+      parameters:
+      - in: path
+        name: place_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Route'
           description: ''
   /api/v1/places/nearby:
     get:
@@ -344,8 +598,293 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedPlaceList'
           description: ''
+  /api/v1/reports:
+    post:
+      operationId: v1_reports_create
+      description: POST /reports — a private report for moderators. It is never published
+        as is.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCreated'
+          description: ''
+  /api/v1/routes/{route_id}:
+    get:
+      operationId: v1_routes_retrieve
+      description: GET /routes/{id}
+      parameters:
+      - in: path
+        name: route_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Route'
+          description: ''
+  /api/v1/routes/search:
+    get:
+      operationId: v1_routes_search_list
+      description: |-
+        GET /routes/search?to_q=Rosebank[&from_lat=&from_lng=] — the route finder.
+
+        The start point is used for this query only and never stored.
+      parameters:
+      - in: query
+        name: from_lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: from_lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 20000
+          minimum: 500
+          default: 3000
+      - in: query
+        name: to_q
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Route'
+          description: ''
+  /api/v1/safety/emergency-contacts:
+    get:
+      operationId: v1_safety_emergency_contacts_list
+      description: GET /safety/emergency-contacts — numbers with their source; the
+        user taps to call.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+  /api/v1/safety/notices:
+    get:
+      operationId: v1_safety_notices_list
+      description: GET /safety/notices — current moderated notices, warnings first.
+      parameters:
+      - in: query
+        name: area_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 100
+          default: 20000
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SafetyNotice'
+          description: ''
 components:
   schemas:
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        alert_type:
+          $ref: '#/components/schemas/AlertTypeEnum'
+        alert_type_label:
+          type: string
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+        reported_at:
+          type: string
+          format: date-time
+        last_confirmed_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        still_there_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        gone_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        status_label:
+          type: string
+          readOnly: true
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+      required:
+      - alert_type
+      - alert_type_label
+      - distance_m
+      - expires_at
+      - id
+      - last_confirmed_at
+      - location
+      - reported_at
+      - status_label
+    AlertInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        alert_type:
+          $ref: '#/components/schemas/AlertTypeEnum'
+        location:
+          $ref: '#/components/schemas/LatLngInputRequest'
+      required:
+      - alert_type
+      - location
+    AlertReported:
+      type: object
+      description: 'created=false means the same thing was already reported nearby:
+        your report confirmed it.'
+      properties:
+        created:
+          type: boolean
+        alert:
+          $ref: '#/components/schemas/Alert'
+      required:
+      - alert
+      - created
+    AlertType:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+      required:
+      - code
+      - label
+    AlertTypeEnum:
+      enum:
+      - taxi_strike
+      - protest
+      - road_closed
+      - rank_closed
+      - no_taxis
+      - crash
+      - flooding
+      type: string
+      description: |-
+        * `taxi_strike` - Taxi strike or shutdown
+        * `protest` - Protest or blockade
+        * `road_closed` - Road closed
+        * `rank_closed` - Taxi rank closed
+        * `no_taxis` - Long wait – few or no taxis
+        * `crash` - Crash
+        * `flooding` - Flooding
+    AlertVoteInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        vote:
+          $ref: '#/components/schemas/VoteEnum'
+      required:
+      - vote
     Area:
       type: object
       properties:
@@ -488,6 +1027,7 @@ components:
       - field_survey
       - community
       - research
+      - news
       - dev_fixture
       type: string
       description: |-
@@ -497,7 +1037,50 @@ components:
         * `field_survey` - Field survey
         * `community` - Community report
         * `research` - Published research
+        * `news` - News report
         * `dev_fixture` - Development test data
+    EhailingService:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 60
+      required:
+      - code
+      - name
+    EmergencyContact:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        description:
+          type: string
+          maxLength: 300
+        region:
+          type: string
+          maxLength: 100
+        source:
+          $ref: '#/components/schemas/DataSourceSummary'
+        last_verified_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - last_verified_at
+      - name
+      - phone
+      - source
     Health:
       type: object
       properties:
@@ -505,6 +1088,28 @@ components:
           type: string
       required:
       - status
+    LatLngInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        lat:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        lng:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      required:
+      - lat
+      - lng
     ModeEnum:
       enum:
       - ai
@@ -532,6 +1137,86 @@ components:
       - page
       - page_size
       - results
+    PickupNotice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        notice_type:
+          $ref: '#/components/schemas/PickupNoticeNoticeTypeEnum'
+        notice_type_label:
+          type: string
+        title:
+          type: string
+          maxLength: 140
+        description:
+          type: string
+        alternative_pickup:
+          type: string
+          maxLength: 200
+        place:
+          allOf:
+          - $ref: '#/components/schemas/PlaceRef'
+          nullable: true
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/EhailingService'
+        reported_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - description
+      - distance_m
+      - id
+      - location
+      - notice_type
+      - notice_type_label
+      - place
+      - reported_at
+      - services
+      - title
+      - verification
+    PickupNoticeNoticeTypeEnum:
+      enum:
+      - official_restriction
+      - verified_access_rule
+      - temporary_disruption
+      - reported_dispute
+      - unverified_report
+      type: string
+      description: |-
+        * `official_restriction` - Official restriction
+        * `verified_access_rule` - Access rule (verified)
+        * `temporary_disruption` - Temporary disruption
+        * `reported_dispute` - Reported issue – check before you go
+        * `unverified_report` - Unconfirmed report
     Place:
       type: object
       properties:
@@ -644,6 +1329,73 @@ components:
       - location
       - name
       - verification
+    PlaceRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - id
+      - name
+    ReportCreated:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+      required:
+      - id
+      - status
+    ReportInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        report_type:
+          $ref: '#/components/schemas/ReportTypeEnum'
+        target_type:
+          $ref: '#/components/schemas/TargetTypeEnum'
+        target_id:
+          type: string
+          format: uuid
+        description:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        location:
+          $ref: '#/components/schemas/LatLngInputRequest'
+      required:
+      - description
+      - report_type
+    ReportTypeEnum:
+      enum:
+      - wrong_rank_info
+      - wrong_route_info
+      - wrong_signal_info
+      - pickup_dispute
+      - unsafe_location
+      - suspicious_activity
+      - harassment
+      - other
+      type: string
+      description: |-
+        * `wrong_rank_info` - Wrong taxi rank information
+        * `wrong_route_info` - Wrong route information
+        * `wrong_signal_info` - Wrong hand-signal information
+        * `pickup_dispute` - E-hailing pickup problem
+        * `unsafe_location` - Unsafe location
+        * `suspicious_activity` - Suspicious activity
+        * `harassment` - Harassment
+        * `other` - Something else
     ReverseGeocode:
       type: object
       properties:
@@ -662,6 +1414,151 @@ components:
       description: |-
         * `user` - user
         * `assistant` - assistant
+    Route:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        origin:
+          $ref: '#/components/schemas/RouteOrigin'
+        destination_label:
+          type: string
+          maxLength: 120
+        destination_area:
+          type: string
+          nullable: true
+        direction_notes:
+          type: string
+        passenger_instructions:
+          type: string
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: From the start point to the rank.
+        note:
+          type: string
+          readOnly: true
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - destination_label
+      - distance_m
+      - id
+      - note
+      - origin
+      - verification
+    RouteOrigin:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        address_text:
+          type: string
+          maxLength: 300
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+      required:
+      - id
+      - location
+      - name
+    SafetyNotice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        notice_type:
+          $ref: '#/components/schemas/SafetyNoticeNoticeTypeEnum'
+        notice_type_label:
+          type: string
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        severity_label:
+          type: string
+        title:
+          type: string
+          maxLength: 140
+        body:
+          type: string
+        area:
+          type: string
+          nullable: true
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+        valid_from:
+          type: string
+          format: date-time
+        valid_until:
+          type: string
+          format: date-time
+          nullable: true
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - body
+      - id
+      - location
+      - notice_type
+      - notice_type_label
+      - severity_label
+      - title
+      - valid_from
+      - verification
+    SafetyNoticeNoticeTypeEnum:
+      enum:
+      - safety_notice
+      - unsafe_pickup
+      - disruption
+      - guidance
+      type: string
+      description: |-
+        * `safety_notice` - Safety notice
+        * `unsafe_pickup` - Unsafe pickup point
+        * `disruption` - Disruption
+        * `guidance` - Guidance
+    SeverityEnum:
+      enum:
+      - info
+      - caution
+      - warning
+      type: string
+      description: |-
+        * `info` - Info
+        * `caution` - Caution
+        * `warning` - Warning
     StatusEnum:
       enum:
       - active
@@ -672,6 +1569,20 @@ components:
         * `active` - Open
         * `temporarily_closed` - Temporarily closed
         * `closed` - Closed
+    TargetTypeEnum:
+      enum:
+      - place
+      - route
+      - pickup_notice
+      - safety_notice
+      - alert
+      type: string
+      description: |-
+        * `place` - Place
+        * `route` - Route
+        * `pickup_notice` - Pickup notice
+        * `safety_notice` - Safety notice
+        * `alert` - Live alert
     Verification:
       type: object
       description: |-
@@ -700,6 +1611,14 @@ components:
       - source
       - status
       - status_label
+    VoteEnum:
+      enum:
+      - still_there
+      - gone
+      type: string
+      description: |-
+        * `still_there` - Still there
+        * `gone` - Gone
     WalkingRoute:
       type: object
       properties:

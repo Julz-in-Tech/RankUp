@@ -7,8 +7,10 @@ import {
   ArrowLeft,
   ArrowRight,
   Footprints,
+  Flag,
   Hand,
   MapPin,
+  Megaphone,
   MessageCircleQuestion,
   Navigation,
   ShieldAlert,
@@ -20,6 +22,8 @@ import type { ComponentType } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { ComingSoon, PageHeader } from "../../components/ui/States";
+import { EmergencyContacts } from "../safety/EmergencyContacts";
+import { SafetyNoticeList } from "../safety/SafetyNoticeList";
 import { SafetyTips } from "../safety/SafetyTips";
 
 /** The reminder shown wherever we talk about choosing a taxi. */
@@ -29,26 +33,6 @@ function ConfirmReminder() {
       <Hand className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" aria-hidden="true" />
       Always confirm your destination with the driver or rank representative before boarding.
     </p>
-  );
-}
-
-export function RoutesPage() {
-  return (
-    <>
-      <PageHeader title="Taxi routes" intro="Soon: enter where you are and where you're going to see verified taxi routes." />
-      <div className="space-y-4">
-        <ComingSoon
-          title="Routes are being verified"
-          message="Taxi route information is still being verified. We're working to make your journey guidance reliable."
-        >
-          <p className="text-fg-2">
-            Until then, <Link to="/ranks" className="link">find the nearest taxi rank</Link> and ask a rank marshal which
-            queue goes to your destination.
-          </p>
-        </ComingSoon>
-        <ConfirmReminder />
-      </div>
-    </>
   );
 }
 
@@ -134,24 +118,6 @@ export function WalkTrailPage() {
   );
 }
 
-export function EhailingPage() {
-  return (
-    <>
-      <PageHeader
-        title="E-hailing pickup information"
-        intro="Places where Uber, Bolt and other e-hailing drivers may have pickup restrictions or access rules."
-      />
-      <ComingSoon title="Pickup information is coming soon">
-        <p className="text-fg-2">
-          Each notice will clearly say whether it is an <strong className="text-fg">official restriction</strong>, a{" "}
-          <strong className="text-fg">verified access rule</strong> or an{" "}
-          <strong className="text-fg">unconfirmed report</strong>, with its source and date.
-        </p>
-      </ComingSoon>
-    </>
-  );
-}
-
 export function SafetyPage() {
   return (
     <>
@@ -174,15 +140,36 @@ export function SafetyPage() {
           <ArrowRight className="h-5 w-5 text-fg-3" aria-hidden="true" />
         </Link>
 
+        <Link
+          to="/alerts"
+          className="surface flex items-center gap-4 rounded-card p-4 transition hover:border-caution-300/60"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-btn bg-caution-400/15 text-caution-300">
+            <Megaphone className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-semibold text-fg">Live alerts</span>
+            <span className="block text-sm text-fg-2">Strikes, closed roads and closed ranks reported by passengers near you.</span>
+          </span>
+          <ArrowRight className="h-5 w-5 text-fg-3" aria-hidden="true" />
+        </Link>
+
+        <SafetyNoticeList />
+
         <SafetyTips />
 
-        <ComingSoon title="Safety notices and reporting are coming soon" />
-        <section className="card flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-verified-300" aria-hidden="true" />
-          <p className="text-fg-2">
-            Reports will be private and reviewed by our team before anything is published. We never publish
-            unconfirmed reports as facts.
+        <section className="card flex flex-col items-start gap-3" aria-labelledby="report-concern-title">
+          <h2 id="report-concern-title" className="flex items-center gap-2 text-lg font-semibold text-fg">
+            <Flag className="h-5 w-5 text-brand-300" aria-hidden="true" /> Report a concern
+          </h2>
+          <p className="flex items-start gap-2 text-fg-2">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-verified-300" aria-hidden="true" />
+            Reports are private and reviewed by our team before anything is published. We never publish unconfirmed
+            reports as facts.
           </p>
+          <Link to="/report" className="btn-secondary">
+            Report a problem <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </section>
       </div>
     </>
@@ -221,10 +208,7 @@ export function EmergencyPage() {
         <h2 id="contacts-title" className="flex items-center gap-2 text-lg font-semibold text-fg">
           <ShieldAlert className="h-5 w-5 text-danger-300" aria-hidden="true" /> Emergency contacts
         </h2>
-        <p className="text-fg-2">
-          Verified emergency numbers will appear here, each with a button you tap yourself to call. We only publish
-          numbers after checking them, and the app never calls anyone without you tapping.
-        </p>
+        <EmergencyContacts />
       </section>
 
       <Link to="/safety" className="btn-secondary">

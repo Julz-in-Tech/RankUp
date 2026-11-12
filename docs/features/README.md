@@ -16,12 +16,12 @@ There is one file per feature. Every file uses the same sections:
 |---|---|---|
 | 01 | [Home page](01-home.md) | ✅ Done |
 | 02 | [Nearby transport and map](02-nearby-transport-map.md) | ✅ Done |
-| 03 | [Taxi rank finder](03-taxi-rank-finder.md) | ✅ Done (routes pending) |
-| 04 | [Taxi route finder](04-taxi-routes.md) | Planned |
+| 03 | [Taxi rank finder](03-taxi-rank-finder.md) | ✅ Done |
+| 04 | [Taxi route finder](04-taxi-routes.md) | ✅ Route finder done · Tested (variations, stops, operators planned) |
 | 05 | [How to stop a taxi (hand signals)](05-hand-signal-guide.md) | Planned |
-| 06 | [E-hailing pickup information](06-ehailing-pickup-info.md) | Planned |
-| 07 | [Passenger safety centre](07-safety-centre.md) | 🟡 Partly done (safety tips) |
-| 08 | [Reports and moderation](08-reports-moderation.md) | Planned |
+| 06 | [E-hailing pickup information](06-ehailing-pickup-info.md) | ✅ Backend done · Frontend done · Tested |
+| 07 | [Passenger safety centre](07-safety-centre.md) | ✅ Notices, emergency numbers, reporting done · Tested (trip sharing later) |
+| 08 | [Reports and moderation](08-reports-moderation.md) | 🟡 Submission + moderation state machine done · Tested (staff API and "My reports" wait for accounts) |
 | 09 | [Accounts and login](09-accounts.md) | Planned |
 | 10 | [Admin dashboard](10-admin-dashboard.md) | Planned |
 | 11 | [Search and geocoding](11-search-and-geocoding.md) | 🟡 Partly done |
@@ -30,6 +30,7 @@ There is one file per feature. Every file uses the same sections:
 | 14 | [Installable app (PWA) and offline](14-installable-app.md) | Frontend done · Tested |
 | 15 | [Map views and walking directions](15-maps-and-walking-directions.md) | Backend done · Frontend done · Tested |
 | 16 | [Assistant ("Ask RankUp")](16-ai-assistant.md) | No-AI mode live · AI mode ready (needs API key) · Tested |
+| 17 | [Live alerts ("like Waze")](17-live-alerts.md) | ✅ Backend done · Frontend done · Tested |
 
 **Status values:** Planned → In progress → Backend done → Frontend done → Tested → Released.
 Update the status here **and** in the feature file whenever it changes.

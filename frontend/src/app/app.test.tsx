@@ -27,6 +27,7 @@ describe("navigation", () => {
       "E-hailing",
       "Help & FAQ",
       "Safety Centre",
+      "Live Alerts",
       "Emergency Information",
       "My Account",
     ]) {

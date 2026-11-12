@@ -49,16 +49,21 @@
 | `GET /geocode/reverse` | Street address at a point ("You're near …"; features/11). Point in Southern Africa; 10/min; `503 address_unavailable` if the address service is busy or down | `lat`, `lng` |
 | `GET /directions/walking` | Walking route between two points (D19, features/15). Points in Southern Africa, ≤ 20 km apart; 20/min; `503 directions_unavailable` if the routing service fails | `from_lat`, `from_lng`, `to_lat`, `to_lng` |
 | `GET /geocode` | Free-text address → coordinates (backend calls the provider) | `q` |
-| `GET /routes/search` | Find verified taxi routes | `from_area_id` **or** `from_lat`+`from_lng`; `to_area_id` **or** `to_q` |
+| `GET /routes/search` | Taxi routes to a destination, verified first, then closest rank (features/04). Each route has `origin` (rank), `destination_label`, `passenger_instructions`, `distance_m` (to the rank, if a start point was sent), `note` ("Routes can change…") and `verification`. Max 50 | `to_q` (2–100 chars, required); optional `from_lat`+`from_lng` and `radius_m` (500–20000, default 3000). *Built 2026-11-12; `from_area_id`/`to_area_id` not built yet* |
 | `GET /routes/{id}` | Route detail including variations and stops | — |
 | `GET /signals/gestures` | All gesture shapes (for the visual guide) | — |
 | `GET /signals/guides` | Signal guides for a journey | `from_area_id`, `to_area_id`, or `route_id` |
 | `GET /signals/guides/{id}` | Guide detail | — |
-| `GET /pickup-notices` | E-hailing pickup information | `lat`+`lng`+`radius_m` **or** `area_id`; `service`; `type` |
+| `GET /pickup-notices` | E-hailing pickup information: `notice_type` + `notice_type_label` (badge text), `title`, `description`, `alternative_pickup`, `place {id,name}`, `location`, `services`, `reported_at`, `expires_at`, `distance_m`, `verification`. Expired notices are never returned. Max 50 | `lat`+`lng`+`radius_m` (default 10000) **or** `area_id`; `service`; `type` |
+| `GET /ehailing-services` | `[{code, name}]` for the service filter *(added 2026-11-12)* | — |
 | `GET /pickup-notices/{id}` | Notice detail | — |
-| `GET /safety/notices` | Current safety notices | `area_id` or `lat`/`lng`/`radius_m` |
-| `GET /safety/emergency-contacts` | Verified emergency numbers | — |
-| `POST /reports` | Submit a report (see D8 for anonymous reports) | body below |
+| `GET /safety/notices` | Current safety notices, warnings first; `location` is coarsened (~200 m) | `area_id` or `lat`/`lng`/`radius_m` (default 20000) |
+| `GET /safety/emergency-contacts` | Emergency numbers with `source` and `last_verified_at` | — |
+| `POST /reports` | Submit a report (see D8 for anonymous reports). Safety types without an account → `401` with `type: "sign_in_required"` | body below |
+| `GET /alerts` | Live community alerts (features/17, D21), closest first, max 100: `alert_type`, `alert_type_label`, `location` (rounded ~200 m), `reported_at`, `last_confirmed_at`, `expires_at`, `still_there_count`, `gone_count`, `status_label`, `distance_m` | `lat`, `lng` (required), `radius_m` (500–50000, default 10000) |
+| `POST /alerts` | Report a live alert `{alert_type, location: {lat, lng}}`. No free text. `201 {created: true, alert}`, or `200 {created: false, alert}` when it confirmed the same type within 500 m | body |
+| `POST /alerts/{id}/votes` | `{vote: "still_there"|"gone"}`, one per person per alert (changeable) → the updated alert | body |
+| `GET /alerts/types` | `[{code, label}]`: the fixed list of alert types | — |
 | `GET /share/{token}` | View a trip share *(later phase)* | — |
 
 ### Example: `GET /places/nearby?lat=-26.2041&lng=28.0473&radius_m=5000&categories=taxi_rank`
@@ -154,6 +159,8 @@ All of these need a logged-in **moderator or admin with MFA completed in this se
 | `POST /reports` | 10 per day per user; 3 per day per IP if anonymous |
 | `GET /places/*`, `/routes/*`, `/signals/*` | 60 per minute per IP |
 | `GET /geocode` | 10 per minute per IP (protects the external provider) |
+| `POST /alerts` | 5 per hour per IP |
+| `POST /alerts/{id}/votes` | 30 per hour per IP |
 | Everything else | 120 per minute per IP |
 
 Maximum request body: **64 KB** (no file uploads in v1; see D9).

@@ -4,6 +4,58 @@
  */
 
 export interface paths {
+    "/api/v1/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /alerts — live alerts near a point. POST /alerts — report one (no account needed). */
+        get: operations["v1_alerts_list"];
+        put?: never;
+        /** @description GET /alerts — live alerts near a point. POST /alerts — report one (no account needed). */
+        post: operations["v1_alerts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_id}/votes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /alerts/{id}/votes — "still there" or "gone". */
+        post: operations["v1_alerts_votes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /alerts/types — what can be reported, with the wording passengers see. */
+        get: operations["v1_alerts_types_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/areas/search": {
         parameters: {
             query?: never;
@@ -103,6 +155,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ehailing-services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /ehailing-services — for the service filter. */
+        get: operations["v1_ehailing_services_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/geocode/reverse": {
         parameters: {
             query?: never;
@@ -142,6 +211,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pickup-notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /pickup-notices — near a point (closest first), in an area, or all (newest first). */
+        get: operations["v1_pickup_notices_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pickup-notices/{notice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /pickup-notices/{id} */
+        get: operations["v1_pickup_notices_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/places/{place_id}": {
         parameters: {
             query?: never;
@@ -151,6 +254,23 @@ export interface paths {
         };
         /** @description GET /places/{id} — unpublished or deleted places return 404. */
         get: operations["v1_places_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/places/{place_id}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /places/{id}/routes — routes that start at this rank. */
+        get: operations["v1_places_routes_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -198,10 +318,160 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /reports — a private report for moderators. It is never published as is. */
+        post: operations["v1_reports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/routes/{route_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /routes/{id} */
+        get: operations["v1_routes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/routes/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /routes/search?to_q=Rosebank[&from_lat=&from_lng=] — the route finder.
+         *
+         *     The start point is used for this query only and never stored.
+         */
+        get: operations["v1_routes_search_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/safety/emergency-contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /safety/emergency-contacts — numbers with their source; the user taps to call. */
+        get: operations["v1_safety_emergency_contacts_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/safety/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /safety/notices — current moderated notices, warnings first. */
+        get: operations["v1_safety_notices_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Alert: {
+            /** Format: uuid */
+            readonly id: string;
+            alert_type: components["schemas"]["AlertTypeEnum"];
+            alert_type_label: string;
+            readonly location: {
+                lat: number;
+                lng: number;
+            };
+            /** Format: date-time */
+            reported_at: string;
+            /** Format: date-time */
+            last_confirmed_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            still_there_count?: number;
+            gone_count?: number;
+            readonly status_label: string;
+            readonly distance_m: number | null;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        AlertInputRequest: {
+            alert_type: components["schemas"]["AlertTypeEnum"];
+            location: components["schemas"]["LatLngInputRequest"];
+        };
+        /** @description created=false means the same thing was already reported nearby: your report confirmed it. */
+        AlertReported: {
+            created: boolean;
+            alert: components["schemas"]["Alert"];
+        };
+        AlertType: {
+            code: string;
+            label: string;
+        };
+        /**
+         * @description * `taxi_strike` - Taxi strike or shutdown
+         *     * `protest` - Protest or blockade
+         *     * `road_closed` - Road closed
+         *     * `rank_closed` - Taxi rank closed
+         *     * `no_taxis` - Long wait – few or no taxis
+         *     * `crash` - Crash
+         *     * `flooding` - Flooding
+         * @enum {string}
+         */
+        AlertTypeEnum: "taxi_strike" | "protest" | "road_closed" | "rank_closed" | "no_taxis" | "crash" | "flooding";
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        AlertVoteInputRequest: {
+            vote: components["schemas"]["VoteEnum"];
+        };
         Area: {
             /** Format: uuid */
             readonly id: string;
@@ -264,12 +534,41 @@ export interface components {
          *     * `field_survey` - Field survey
          *     * `community` - Community report
          *     * `research` - Published research
+         *     * `news` - News report
          *     * `dev_fixture` - Development test data
          * @enum {string}
          */
-        DataSourceSummaryKindEnum: "official" | "operator" | "openstreetmap" | "field_survey" | "community" | "research" | "dev_fixture";
+        DataSourceSummaryKindEnum: "official" | "operator" | "openstreetmap" | "field_survey" | "community" | "research" | "news" | "dev_fixture";
+        EhailingService: {
+            code: string;
+            name: string;
+        };
+        EmergencyContact: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            phone: string;
+            description?: string;
+            region?: string;
+            source: components["schemas"]["DataSourceSummary"];
+            /** Format: date-time */
+            last_verified_at: string;
+        };
         Health: {
             status: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        LatLngInputRequest: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lng: number;
         };
         /**
          * @description * `ai` - ai
@@ -284,6 +583,36 @@ export interface components {
             page_size: number;
             results: components["schemas"]["Place"][];
         };
+        PickupNotice: {
+            /** Format: uuid */
+            readonly id: string;
+            notice_type: components["schemas"]["PickupNoticeNoticeTypeEnum"];
+            notice_type_label: string;
+            title: string;
+            description: string;
+            alternative_pickup?: string;
+            place: components["schemas"]["PlaceRef"] | null;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+            services: components["schemas"]["EhailingService"][];
+            /** Format: date-time */
+            reported_at: string;
+            /** Format: date-time */
+            expires_at?: string | null;
+            readonly distance_m: number | null;
+            readonly verification: components["schemas"]["Verification"];
+        };
+        /**
+         * @description * `official_restriction` - Official restriction
+         *     * `verified_access_rule` - Access rule (verified)
+         *     * `temporary_disruption` - Temporary disruption
+         *     * `reported_dispute` - Reported issue – check before you go
+         *     * `unverified_report` - Unconfirmed report
+         * @enum {string}
+         */
+        PickupNoticeNoticeTypeEnum: "official_restriction" | "verified_access_rule" | "temporary_disruption" | "reported_dispute" | "unverified_report";
         Place: {
             /** Format: uuid */
             readonly id: string;
@@ -318,6 +647,43 @@ export interface components {
             contact_phone?: string;
             website?: string;
         };
+        PlaceRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        ReportCreated: {
+            /** Format: uuid */
+            id: string;
+            status: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        ReportInputRequest: {
+            report_type: components["schemas"]["ReportTypeEnum"];
+            target_type?: components["schemas"]["TargetTypeEnum"];
+            /** Format: uuid */
+            target_id?: string;
+            description: string;
+            location?: components["schemas"]["LatLngInputRequest"];
+        };
+        /**
+         * @description * `wrong_rank_info` - Wrong taxi rank information
+         *     * `wrong_route_info` - Wrong route information
+         *     * `wrong_signal_info` - Wrong hand-signal information
+         *     * `pickup_dispute` - E-hailing pickup problem
+         *     * `unsafe_location` - Unsafe location
+         *     * `suspicious_activity` - Suspicious activity
+         *     * `harassment` - Harassment
+         *     * `other` - Something else
+         * @enum {string}
+         */
+        ReportTypeEnum: "wrong_rank_info" | "wrong_route_info" | "wrong_signal_info" | "pickup_dispute" | "unsafe_location" | "suspicious_activity" | "harassment" | "other";
         ReverseGeocode: {
             label: string;
             attribution: string;
@@ -328,6 +694,64 @@ export interface components {
          * @enum {string}
          */
         RoleEnum: "user" | "assistant";
+        Route: {
+            /** Format: uuid */
+            readonly id: string;
+            origin: components["schemas"]["RouteOrigin"];
+            destination_label: string;
+            destination_area?: string | null;
+            direction_notes?: string;
+            passenger_instructions?: string;
+            /** @description From the start point to the rank. */
+            readonly distance_m: number | null;
+            readonly note: string;
+            readonly verification: components["schemas"]["Verification"];
+        };
+        RouteOrigin: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            address_text?: string;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+        };
+        SafetyNotice: {
+            /** Format: uuid */
+            readonly id: string;
+            notice_type: components["schemas"]["SafetyNoticeNoticeTypeEnum"];
+            notice_type_label: string;
+            severity?: components["schemas"]["SeverityEnum"];
+            severity_label: string;
+            title: string;
+            body: string;
+            area?: string | null;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+            /** Format: date-time */
+            valid_from: string;
+            /** Format: date-time */
+            valid_until?: string | null;
+            readonly verification: components["schemas"]["Verification"];
+        };
+        /**
+         * @description * `safety_notice` - Safety notice
+         *     * `unsafe_pickup` - Unsafe pickup point
+         *     * `disruption` - Disruption
+         *     * `guidance` - Guidance
+         * @enum {string}
+         */
+        SafetyNoticeNoticeTypeEnum: "safety_notice" | "unsafe_pickup" | "disruption" | "guidance";
+        /**
+         * @description * `info` - Info
+         *     * `caution` - Caution
+         *     * `warning` - Warning
+         * @enum {string}
+         */
+        SeverityEnum: "info" | "caution" | "warning";
         /**
          * @description * `active` - Open
          *     * `temporarily_closed` - Temporarily closed
@@ -335,6 +759,15 @@ export interface components {
          * @enum {string}
          */
         StatusEnum: "active" | "temporarily_closed" | "closed";
+        /**
+         * @description * `place` - Place
+         *     * `route` - Route
+         *     * `pickup_notice` - Pickup notice
+         *     * `safety_notice` - Safety notice
+         *     * `alert` - Live alert
+         * @enum {string}
+         */
+        TargetTypeEnum: "place" | "route" | "pickup_notice" | "safety_notice" | "alert";
         /**
          * @description The `verification` object included in every transport record.
          *
@@ -349,6 +782,12 @@ export interface components {
             is_stale: boolean;
             is_dev_fixture: boolean;
         };
+        /**
+         * @description * `still_there` - Still there
+         *     * `gone` - Gone
+         * @enum {string}
+         */
+        VoteEnum: "still_there" | "gone";
         WalkingRoute: {
             distance_m: number;
             duration_s: number;
@@ -404,6 +843,104 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    v1_alerts_list: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+                radius_m?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"][];
+                };
+            };
+        };
+    };
+    v1_alerts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertReported"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertReported"];
+                };
+            };
+        };
+    };
+    v1_alerts_votes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertVoteInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"];
+                };
+            };
+        };
+    };
+    v1_alerts_types_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertType"][];
+                };
+            };
+        };
+    };
     v1_areas_search_list: {
         parameters: {
             query: {
@@ -510,6 +1047,25 @@ export interface operations {
             };
         };
     };
+    v1_ehailing_services_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EhailingService"][];
+                };
+            };
+        };
+    };
     v1_geocode_reverse_retrieve: {
         parameters: {
             query: {
@@ -551,6 +1107,60 @@ export interface operations {
             };
         };
     };
+    v1_pickup_notices_list: {
+        parameters: {
+            query?: {
+                area_id?: string;
+                lat?: number;
+                lng?: number;
+                radius_m?: number;
+                service?: string;
+                /**
+                 * @description * `official_restriction` - Official restriction
+                 *     * `verified_access_rule` - Access rule (verified)
+                 *     * `temporary_disruption` - Temporary disruption
+                 *     * `reported_dispute` - Reported issue – check before you go
+                 *     * `unverified_report` - Unconfirmed report
+                 */
+                type?: "official_restriction" | "verified_access_rule" | "temporary_disruption" | "reported_dispute" | "unverified_report";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PickupNotice"][];
+                };
+            };
+        };
+    };
+    v1_pickup_notices_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PickupNotice"];
+                };
+            };
+        };
+    };
     v1_places_retrieve: {
         parameters: {
             query?: never;
@@ -568,6 +1178,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlaceDetail"];
+                };
+            };
+        };
+    };
+    v1_places_routes_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Route"][];
                 };
             };
         };
@@ -621,6 +1252,117 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedPlaceList"];
+                };
+            };
+        };
+    };
+    v1_reports_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportCreated"];
+                };
+            };
+        };
+    };
+    v1_routes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                route_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Route"];
+                };
+            };
+        };
+    };
+    v1_routes_search_list: {
+        parameters: {
+            query: {
+                from_lat?: number;
+                from_lng?: number;
+                radius_m?: number;
+                to_q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Route"][];
+                };
+            };
+        };
+    };
+    v1_safety_emergency_contacts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmergencyContact"][];
+                };
+            };
+        };
+    };
+    v1_safety_notices_list: {
+        parameters: {
+            query?: {
+                area_id?: string;
+                lat?: number;
+                lng?: number;
+                radius_m?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SafetyNotice"][];
                 };
             };
         };

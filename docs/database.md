@@ -51,7 +51,7 @@ The API also returns a computed `is_stale` flag when `last_verified_at` is older
 ### core
 | Table | Key columns |
 |---|---|
-| `data_sources` | id, name, kind (`official`, `operator`, `openstreetmap`, `field_survey`, `community`, `research`, `dev_fixture`), url, licence, attribution_text, notes |
+| `data_sources` | id, name, kind (`official`, `operator`, `openstreetmap`, `field_survey`, `community`, `research`, `news` *(added 2026-11-12: journalism, never enough for "official")*, `dev_fixture`), url, licence, attribution_text, notes |
 
 ### geo
 | Table | Key columns |
@@ -86,7 +86,7 @@ The API also returns a computed `is_stale` flag when `last_verified_at` is older
 | Table | Key columns |
 |---|---|
 | `ehailing_services` | id, code (`uber`, `bolt`, `indrive`, `other`), name |
-| `pickup_notices` | id, place_id (nullable), area_id (nullable), location (nullable), notice_type (`official_restriction`, `verified_access_rule`, `reported_dispute`, `temporary_disruption`, `unverified_report`), title, description, reported_at, expires_at (nullable), **verification block** |
+| `pickup_notices` | id, place_id (nullable), area_id (nullable), location (nullable), notice_type (`official_restriction`, `verified_access_rule`, `reported_dispute`, `temporary_disruption`, `unverified_report`), title, description, alternative_pickup *(added 2026-11-12)*, reported_at, expires_at (nullable), external_ref *(repeatable imports)*, deleted_at, **verification block**. location is copied from the place when empty |
 | `pickup_notice_services` | notice_id, service_id (many-to-many) |
 
 Rule: `official_restriction` is only allowed when the source kind is `official` or `operator`. This is enforced in `services.py` and tested.
@@ -102,10 +102,18 @@ Rule: `official_restriction` is only allowed when the source kind is `official` 
 ### reports
 | Table | Key columns |
 |---|---|
-| `reports` | id, reporter_id (nullable, set to null when an account is deleted), report_type (`wrong_rank_info`, `wrong_route_info`, `wrong_signal_info`, `pickup_dispute`, `unsafe_location`, `suspicious_activity`, `harassment`, `other`), target_type + target_id (nullable), description, location (exact, **moderators only**), status (`submitted`, `in_review`, `accepted`, `rejected`, `duplicate`), assigned_to_id, resolution_note, resolved_at |
+| `reports` | id, reporter_id (nullable, set to null when an account is deleted), report_type (`wrong_rank_info`, `wrong_route_info`, `wrong_signal_info`, `pickup_dispute`, `unsafe_location`, `suspicious_activity`, `harassment`, `other`), target_type (`place`, `route`, `pickup_notice`, `safety_notice`, `alert`) + target_id (nullable), description, location (exact, **moderators only**), status (`submitted`, `in_review`, `accepted`, `rejected`, `duplicate`), assigned_to_id, duplicate_of_id *(added 2026-11-12)*, resolution_note, resolved_at |
 | `report_events` | id, report_id, actor_id, from_status, to_status, note, created_at (moderation history) |
 
 A report is **never** shown publicly. Accepting a report may lead a moderator to create or edit a notice, which is a separate, audited action.
+
+### alerts *(added 2026-11-12, decision D21, features/17)*
+| Table | Key columns |
+|---|---|
+| `community_alerts` | id, alert_type (`taxi_strike`, `protest`, `road_closed`, `rank_closed`, `no_taxis`, `crash`, `flooding`), location (**rounded to ~200 m before saving**), expires_at (indexed), last_confirmed_at, still_there_count, gone_count, reporter_key (daily-rotating HMAC, **not an IP**), hidden_at, hidden_reason |
+| `community_alert_votes` | id, alert_id, voter_key (daily-rotating HMAC), vote (`still_there`, `gone`), created_at; unique (alert_id, voter_key) |
+
+No free text is stored. Expired alerts can be deleted after 30 days (retention job not built yet).
 
 ### audit
 | Table | Key columns |

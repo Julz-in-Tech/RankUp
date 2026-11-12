@@ -49,5 +49,8 @@ It tells passengers about places where **Uber, Bolt and other e-hailing services
 - Backend: type rules; expired notices hidden; service filter; moderator cannot create `official_restriction`.
 - Frontend: each type renders the correct badge text (not only a colour); dates displayed; "report incorrect" link pre-fills the target.
 
+## Data loaded (2026-11-12)
+`python manage.py import_pickup_notices` loads `backend/apps/pickup_notices/data/pickup_notices.json`: three notices from a **Daily Maverick** report of 18 Dec 2025 (Park Station, Sandton and Rosebank Gautrain stations), stored with source kind `news`, status "Not yet verified" and the report date. They are `reported_dispute` / `unverified_report`, **never** `official_restriction`. Sandton Gautrain Station was added to the places file from OpenStreetMap for this. Wording follows the guidelines above (no group is blamed).
+
 ## Status
-Planned
+✅ Backend done · ✅ Frontend done · ✅ Tested (2026-11-12). Public API, rules, import and page (`frontend/src/features/ehailing/PickupInfoPage.tsx`, one file). Staff editing: developer admin (dev only, saves audited) until the admin dashboard (Phase 4). Added `GET /ehailing-services` for the filter, and `alternative_pickup` for the tip box.

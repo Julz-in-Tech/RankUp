@@ -9,6 +9,7 @@ import {
   Shield,
   Siren,
   Smartphone,
+  TriangleAlert,
   UserRound,
   Wallet,
   type LucideIcon,
@@ -33,6 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/e-hailing", label: "E-hailing", short: "E-hailing", Icon: Smartphone },
   { to: "/help", label: "Help & FAQ", short: "Help", Icon: CircleHelp },
   { to: "/safety", label: "Safety Centre", short: "Safety", Icon: Shield },
+  { to: "/alerts", label: "Live Alerts", short: "Alerts", Icon: TriangleAlert },
   { to: "/emergency", label: "Emergency Information", short: "Emergency", Icon: Siren },
   { to: "/account", label: "My Account", short: "Account", Icon: UserRound },
 ];
@@ -41,7 +43,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const NAV_GROUPS: { title: string; paths: string[] }[] = [
   { title: "Get around", paths: ["/", "/nearby", "/ranks", "/routes"] },
   { title: "Guides", paths: ["/signals", "/fares", "/walk-trail", "/e-hailing", "/help"] },
-  { title: "Stay safe", paths: ["/safety", "/emergency"] },
+  { title: "Stay safe", paths: ["/safety", "/alerts", "/emergency"] },
 ];
 export const ACCOUNT_PATH = "/account";
 

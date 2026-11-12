@@ -51,4 +51,4 @@ submitted ──► in_review ──► accepted   (moderator then fixes data / 
 - Frontend: validation messages; pre-filled target; success state; error state on 429.
 
 ## Status
-Planned
+🟡 2026-11-12: `POST /reports` (D8 enforced: safety types return `401 sign_in_required` without an account), state machine, `report_events`, audit rows and rate limits done and tested. Form: `frontend/src/features/reports/ReportPage.tsx` (at `/report`; `reportLink.ts` builds pre-filled links). Until accounts (feature 09) and the admin dashboard exist, moderators use the developer admin (`/django-admin/`, dev only): **Reports → select → Start review / Accept / Reject**, which call `transition_report` (audited). `GET /me/reports` and the `/admin/reports` API wait for accounts and MFA. The "Is this wrong?" link on e-hailing notices uses type `other`, so it needs an account (D8).

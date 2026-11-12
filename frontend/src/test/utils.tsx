@@ -17,7 +17,8 @@ type Handler = (url: URL) => { status?: number; body: unknown } | undefined;
 
 /** Fake the backend: each handler gets the request URL and may return a response. */
 export function mockApi(...handlers: Handler[]) {
-  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+  // Typed like fetch (input, init) so tests can inspect a request's method and body.
+  const fetchMock = vi.fn<(input: RequestInfo | URL, init?: RequestInit) => Promise<Response>>(async (input) => {
     const url = new URL(String(input), "http://localhost");
     for (const handler of handlers) {
       const result = handler(url);

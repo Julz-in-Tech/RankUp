@@ -16,12 +16,13 @@ Small, reviewable pull requests: roughly one feature slice (backend + tests, the
 1. ✅ Scaffolding: Django project, settings per environment, Docker Compose (PostGIS, Redis), GitHub Actions (lint, tests, schema, deploy check, Bandit, pip-audit, gitleaks, Semgrep), pre-commit hooks. *Mailpit is added with step 3, when emails are first sent.*
 2. ✅ `core`: verification model, data sources, problem+json errors, pagination, default rate limits, log redaction, production fixture guard. *Custom user model created early because Django requires it before the first migration.*
 3. `accounts`: register, verify email, login, logout, password reset, sessions, MFA, roles
-4. `audit`: audit log + service helper
+4. ✅ `audit`: audit log + `record_action` helper *(2026-11-12; the INSERT/SELECT-only database grant is not set up yet)*
 5. ✅ `geo` + `places`: categories, areas, places, **nearby search with PostGIS**, text search, labelled test-data loader *(built early, together with the frontend, on request)*
-6. `taxi_routes`: routes, variations, stops, route search
+6. 🟡 `taxi_routes`: ✅ route search *(2026-11-12)*; variations, stops, operators planned
 7. `hand_signals`: gestures, guides, publish rules
-8. `pickup_notices`, `safety`: notices, emergency contacts
-9. `reports`: submission + moderation state machine
+8. ✅ `pickup_notices`, `safety`: notices, emergency contacts *(2026-11-12, sourced data)*
+9. ✅ `reports`: submission + moderation state machine *(2026-11-12; staff API waits for accounts + MFA)*
+9b. ✅ `alerts`: live community alerts, "like Waze" *(2026-11-12, D21, features/17)*
 10. Labelled dev fixtures + OSM import command (`manage.py import_osm --region gauteng`)
 11. OpenAPI export checked into the repo
 

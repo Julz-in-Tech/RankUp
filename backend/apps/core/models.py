@@ -41,6 +41,8 @@ class DataSource(UUIDModel, TimeStampedModel):
         FIELD_SURVEY = "field_survey", "Field survey"
         COMMUNITY = "community", "Community report"
         RESEARCH = "research", "Published research"
+        # Journalism (e.g. a Daily Maverick report). Never enough for an "official" label.
+        NEWS = "news", "News report"
         DEV_FIXTURE = "dev_fixture", "Development test data"
 
     name = models.CharField(max_length=200)

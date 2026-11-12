@@ -31,6 +31,11 @@ INSTALLED_APPS = [
     "apps.places",
     "apps.taxi_routes",
     "apps.assistant",
+    "apps.audit",
+    "apps.pickup_notices",
+    "apps.safety",
+    "apps.reports",
+    "apps.alerts",
 ]
 
 MIDDLEWARE = [
@@ -147,6 +152,10 @@ REST_FRAMEWORK = {
         "geocode": "10/min",
         "assistant": "10/min",
         "assistant_basic": "30/min",
+        "reports_anon": "3/day",
+        "reports_user": "10/day",
+        "alerts_report": "5/hour",
+        "alerts_vote": "30/hour",
     },
     # How many reverse proxies (nginx) sit in front of us; used to find the real client IP.
     "NUM_PROXIES": env_int("DJANGO_NUM_PROXIES", 0),
