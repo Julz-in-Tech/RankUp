@@ -20,8 +20,7 @@ def no_ai(settings):
 
 @pytest.fixture
 def rosebank_routes():
-    f.place("Bree Street Taxi Rank", external_ref="osm:node/7886257586", address_text="Bree Street")
-    f.place("Noord Taxi Rank", external_ref="osm:way/235100008", at=f.ONE_KM_NORTH)
+    f.route_origin_places()
     call_command("import_routes")
 
 

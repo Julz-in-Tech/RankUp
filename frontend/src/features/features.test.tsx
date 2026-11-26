@@ -2,9 +2,9 @@
  * Route finder, e-hailing notices, safety centre, emergency numbers, reports and
  * live alerts, rendered in the real app with a fake backend.
  */
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { Alert, EmergencyContact, PickupNotice, Route } from "../api/types";
 import { mockApi, mockGeolocation, renderApp } from "../test/utils";
@@ -27,6 +27,7 @@ const route: Route = {
   passenger_instructions: "Ask a rank marshal which queue goes to Rosebank.",
   distance_m: 640,
   note: "Routes can change. Always confirm the destination with the driver before you get in.",
+  fare: { amount: 19, reported_on: "2026-11-26", source: "RankUp team", status_label: "Reported by the community – not confirmed" },
   verification,
 };
 
@@ -87,6 +88,8 @@ describe("route finder", () => {
 
     const card = await screen.findByRole("article", { name: /bree street taxi rank to rosebank/i });
     expect(within(card).getByText(/always confirm the destination with the driver/i)).toBeInTheDocument();
+    expect(within(card).getByText("R19")).toBeInTheDocument();
+    expect(within(card).getByText(/fare reported 26 Nov 2026 · not confirmed/i)).toBeInTheDocument();
     expect(within(card).getByText("Reported by the community – not confirmed")).toBeInTheDocument();
     expect(within(card).getByText("Owner report")).toBeInTheDocument();
     expect(within(card).getByRole("link", { name: /directions to the rank/i })).toHaveAttribute("href", "/places/p1");
@@ -236,5 +239,183 @@ describe("live alerts", () => {
     mockApi();
     renderApp("/alerts");
     expect(screen.getByText(/choose where you are to see alerts nearby/i)).toBeInTheDocument();
+  });
+});
+
+describe("walk trail", () => {
+  it("records a walk on this phone only, shows distance, and forgets it when you start again", async () => {
+    let send: ((p: GeolocationPosition) => void) | null = null;
+    const clearWatch = vi.fn();
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: {
+        getCurrentPosition: vi.fn(),
+        watchPosition: vi.fn((success: (p: GeolocationPosition) => void) => {
+          send = success;
+          return 7;
+        }),
+        clearWatch,
+      },
+    });
+    const fix = (north100m: number, t: number) =>
+      ({ coords: { latitude: -26.2 + north100m * 0.0009, longitude: 28.04, accuracy: 8 }, timestamp: t }) as GeolocationPosition;
+    const fetchMock = mockApi();
+    renderApp("/walk-trail");
+
+    await userEvent.click(screen.getByRole("button", { name: /start walk/i }));
+    act(() => {
+      send!(fix(0, 1_000));
+      send!(fix(0.5, 31_000));
+      send!(fix(1, 61_000));
+    });
+    const stats = screen.getByLabelText("Your walk");
+    // A straight 100 m walk: distance walked and distance from the start are both ~100 m.
+    expect(within(stats).getAllByText(/^(9\d|10\d) m$/)).toHaveLength(2);
+    expect(screen.getByText("Walking")).toBeInTheDocument();
+    // Your positions are never sent anywhere while recording (no request carries a coordinate).
+    const sent = fetchMock.mock.calls.map(([u, init]) => `${String(u)} ${String(init?.body ?? "")}`);
+    expect(sent.filter((r) => r.includes("-26.") || r.includes("28.04"))).toEqual([]);
+
+    await userEvent.click(screen.getByRole("button", { name: /^stop$/i }));
+    expect(clearWatch).toHaveBeenCalledWith(7);
+    expect(screen.getByText(/nothing was saved/i)).toBeInTheDocument();
+  });
+});
+
+const sessionUser = {
+  id: "u1",
+  email: "thabo@example.com",
+  display_name: "Thabo",
+  role: "user",
+  email_verified: true,
+  mfa_enabled: false,
+  mfa_verified: false,
+};
+
+describe("accounts", () => {
+  it("signs in and shows the account sections", async () => {
+    let signedIn = false;
+    const fetchMock = mockApi(
+      (url) => (url.pathname === "/api/v1/auth/session" ? (signedIn ? { body: sessionUser } : { status: 401, body: { type: "not_authenticated" } }) : undefined),
+      (url) => {
+        if (url.pathname !== "/api/v1/auth/login") return undefined;
+        signedIn = true;
+        return { body: { mfa_required: false, mfa_setup_required: false, user: sessionUser } };
+      },
+      json("/me/saved-places", []),
+      json("/me/reports", []),
+      json("/me/sessions", [{ id: "s1", created_at: "2026-11-26T08:00:00Z", last_seen_at: new Date().toISOString(), user_agent_summary: "Chrome on Android", ip_prefix: "196.21.x.x", current: true }]),
+    );
+    renderApp("/account");
+    await userEvent.type(await screen.findByLabelText("Email"), "thabo@example.com");
+    await userEvent.type(screen.getByLabelText("Password"), "a-long-taxi-ride-home-42");
+    await userEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Hello, Thabo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Saved places" })).toBeInTheDocument();
+    expect(await screen.findByText(/Chrome on Android/)).toBeInTheDocument();
+    // The CSRF cookie is fetched before the first change, and no token is put in localStorage.
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes("/api/v1/auth/csrf"))).toBe(true);
+    expect(Object.keys(localStorage).filter((k) => /token|session/i.test(k))).toEqual([]);
+  });
+
+  it("shows the server's message when sign-in fails", async () => {
+    mockApi(
+      json("/auth/session", { type: "not_authenticated" }, 401),
+      json("/auth/login", { type: "authentication_failed", status: 401, detail: "Invalid email or password." }, 401),
+    );
+    renderApp("/account");
+    await userEvent.type(await screen.findByLabelText("Email"), "thabo@example.com");
+    await userEvent.type(screen.getByLabelText("Password"), "wrong-password-1");
+    await userEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Invalid email or password.");
+  });
+
+  it("lets a signed-in, confirmed user send a safety report", async () => {
+    mockApi(json("/auth/session", sessionUser), json("/reports", { id: "r9", status: "submitted" }, 201));
+    renderApp("/report?type=harassment");
+    await waitFor(() => expect(screen.queryByText(/safety reports need an account/i)).not.toBeInTheDocument());
+    await userEvent.type(screen.getByLabelText("Describe it"), "A driver shouted at passengers near the rank.");
+    expect(screen.getByRole("button", { name: /send report/i })).toBeEnabled();
+  });
+
+  it("keeps the moderation dashboard closed to passengers", async () => {
+    mockApi(json("/auth/session", sessionUser));
+    renderApp("/admin");
+    expect(await screen.findByText(/for rankup moderators and admins/i)).toBeInTheDocument();
+  });
+});
+
+describe("fares", () => {
+  it("shows official Gautrain fares with peak, off-peak and the source", async () => {
+    mockApi(
+      json("/fares", [
+        {
+          id: "t1",
+          operator: "Gautrain",
+          product: "Pay-As-You-Go single train trip (Gautrain Card)",
+          effective_from: "2026-09-01",
+          rules: ["Your Gautrain Card needs at least R38 on it to travel."],
+          source: { name: "Gautrain official fares sheet", kind: "operator", url: "https://example.org/fares.pdf" },
+          stations: ["Sandton", "Rosebank", "Park"],
+          fares: [
+            { from_label: "Sandton", to_label: "Rosebank", peak: 38, off_peak: 30 },
+            { from_label: "Sandton", to_label: "Park", peak: 42, off_peak: 34 },
+            { from_label: "Rosebank", to_label: "Park", peak: 38, off_peak: 30 },
+          ],
+        },
+      ]),
+    );
+    renderApp("/fares");
+    expect(await screen.findByRole("heading", { name: "Gautrain" })).toBeInTheDocument();
+    // Default trip Park -> Sandton.
+    expect(screen.getByText("R42")).toBeInTheDocument();
+    expect(screen.getByText("R34")).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText("To"), "Rosebank");
+    expect(screen.getAllByText("R38")[0]).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /gautrain official fares sheet/i })).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByRole("heading", { name: /minibus taxi fares/i })).toBeInTheDocument();
+  });
+});
+
+describe("taxi fares", () => {
+  const taxiFare = {
+    id: "f1",
+    origin: { id: "noord", name: "Noord Taxi Rank" },
+    destination_label: "Sandton",
+    amount: 22,
+    reported_on: "2026-11-26",
+    source: "RankUp team",
+    status_label: "Reported – not confirmed. Check with the driver.",
+  };
+
+  it("lists reported taxi fares and searches by destination", async () => {
+    const fetchMock = mockApi(json("/fares", []), json("/fares/taxi", [taxiFare]));
+    renderApp("/fares");
+    const list = await screen.findByRole("list", { name: "Taxi fares" });
+    expect(within(list).getByText("R22")).toBeInTheDocument();
+    expect(within(list).getByRole("link", { name: "Noord Taxi Rank" })).toHaveAttribute("href", "/places/noord");
+    await userEvent.type(screen.getByLabelText("Where are you going?"), "Sandton");
+    await userEvent.click(screen.getByRole("button", { name: /search fares/i }));
+    await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).includes("/fares/taxi?q=Sandton"))).toBe(true));
+  });
+
+  it("sends a fare you paid for review", async () => {
+    mockApi(
+      json("/fares", []),
+      json("/fares/taxi", []),
+      (url) => (url.pathname === "/api/v1/places/search" ? { body: { count: 1, page: 1, page_size: 50, results: [{ id: "bree", name: "Bree Street Taxi Rank" }] } } : undefined),
+    );
+    renderApp("/fares");
+    await userEvent.click(await screen.findByRole("button", { name: /add a fare you paid/i }));
+    await userEvent.type(screen.getByLabelText("From which rank?"), "Bree");
+    await userEvent.click(await screen.findByRole("button", { name: "Bree Street Taxi Rank" }));
+    await userEvent.type(screen.getByLabelText("To"), "Honeydew");
+    await userEvent.type(screen.getByLabelText("Fare (R)"), "23");
+
+    // The POST answer: saved for review.
+    mockApi(json("/fares/taxi", { id: "x", review_status: "pending", detail: "Thanks! Our team will check this fare before it's shown to other passengers." }, 201));
+    await userEvent.click(screen.getByRole("button", { name: /send fare/i }));
+    expect(await screen.findByText(/our team will check this fare/i)).toBeInTheDocument();
   });
 });

@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 
 from apps.places.selectors import make_point
 from apps.reports.serializers import ReportCreatedSerializer, ReportInputSerializer
-from apps.reports.services import submit_report
+from apps.reports.services import EmailNotVerified, submit_report
 
 
 class SignInRequired(APIException):
@@ -18,6 +18,12 @@ class SignInRequired(APIException):
     status_code = 401
     default_code = "sign_in_required"
     default_detail = "Please sign in to report this kind of problem."
+
+
+class EmailNotVerifiedError(APIException):
+    status_code = 403
+    default_code = "email_not_verified"
+    default_detail = "Confirm your email address first."
 
 
 class ReportAnonThrottle(AnonRateThrottle):
@@ -56,6 +62,8 @@ class ReportCreateView(APIView):
             )
         except PermissionError as exc:
             raise SignInRequired(str(exc)) from exc
+        except EmailNotVerified as exc:
+            raise EmailNotVerifiedError(str(exc)) from exc
         except DjangoValidationError as exc:
             raise ValidationError({"non_field_errors": exc.messages}) from exc
         return Response(

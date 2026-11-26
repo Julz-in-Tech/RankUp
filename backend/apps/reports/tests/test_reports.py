@@ -53,7 +53,9 @@ def test_safety_allegations_need_an_account(api_client, report_type):
 
 
 def test_signed_in_user_can_report_a_safety_problem(api_client):
-    user = User.objects.create_user("p@example.com", "x" * 12)
+    from django.utils import timezone
+
+    user = User.objects.create_user("p@example.com", "x" * 12, email_verified_at=timezone.now())
     api_client.force_authenticate(user)
     # force_authenticate skips the CSRF check that a real session would need.
     response = api_client.post(URL, correction(report_type="harassment"), format="json")

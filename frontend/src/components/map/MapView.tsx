@@ -14,9 +14,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet";
 
-import type { LatLng, Place, WalkingRoute } from "../../api/types";
+import type { Alert, LatLng, Place, WalkingRoute } from "../../api/types";
 import { useGeolocation } from "../../hooks/useGeolocation";
 import { AddressLine } from "../location/AddressLine";
+import { alertStyle } from "./alertStyle";
 import { categoryStyle } from "./categoryStyle";
 import { DEFAULT_CENTRE } from "./defaults";
 import { MAP_LAYERS, saveMapLayer, savedMapLayer, type MapLayerId } from "./mapLayers";
@@ -39,6 +40,12 @@ export interface MapViewProps {
   /** The device's own position: drawn as a "You are here" pin with its accuracy ring. */
   userPosition?: LatLng | null;
   userAccuracyM?: number | null;
+  /** A recorded walk (features/18): the path you've walked, drawn as a sand line. */
+  trail?: LatLng[];
+  /** Live community alerts (features/17), drawn as round warning pins. */
+  alerts?: Alert[];
+  selectedAlertId?: string | null;
+  onSelectAlert?: (id: string) => void;
   /** For maps that already fill the screen (home): no full-screen button. */
   hideFullScreen?: boolean;
 }
@@ -58,11 +65,43 @@ function userPinIcon(): L.DivIcon {
   if (youAreHereIcon) return youAreHereIcon;
   const html = renderToStaticMarkup(
     <span style={{ display: "block", filter: "drop-shadow(0 3px 6px rgba(0,0,0,.6))" }}>
-      <MapPin width={40} height={40} color="#FFFFFF" fill="#0EA5E9" strokeWidth={1.5} />
+      <MapPin width={40} height={40} color="#19151B" fill="#ECE4DA" strokeWidth={1.75} />
     </span>,
   );
   youAreHereIcon = L.divIcon({ html, className: "", iconSize: [40, 40], iconAnchor: [20, 38] });
   return youAreHereIcon;
+}
+
+const alertIconCache = new Map<string, L.DivIcon>();
+
+/** Round pin for a live alert: our own SVG and colours only, never API text (no XSS). */
+function alertIcon(alertType: string, selected: boolean): L.DivIcon {
+  const cacheKey = `${alertType}:${selected}`;
+  const cached = alertIconCache.get(cacheKey);
+  if (cached) return cached;
+  const { Icon, bg } = alertStyle(alertType);
+  const size = selected ? 42 : 34;
+  const html = renderToStaticMarkup(
+    <span
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        background: bg,
+        color: "#19151B",
+        border: `3px solid ${selected ? "#ECE4DA" : "#19151B"}`,
+        boxShadow: "0 2px 10px rgba(5,3,6,.6)",
+      }}
+    >
+      <Icon width={selected ? 20 : 17} height={selected ? 20 : 17} strokeWidth={2.25} />
+    </span>,
+  );
+  const icon = L.divIcon({ html, className: "", iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+  alertIconCache.set(cacheKey, icon);
+  return icon;
 }
 
 function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
@@ -83,9 +122,9 @@ function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
         borderRadius: 12,
         background: bg,
         color: fg,
-        // On the dark map the selected marker gets an amber ring and glow.
-        border: `3px solid ${selected ? "#FBBF24" : "#FFFFFF"}`,
-        boxShadow: selected ? "0 0 0 4px rgba(251,191,36,.25), 0 4px 14px rgba(0,0,0,.6)" : "0 2px 8px rgba(0,0,0,.55)",
+        // On the dark map the selected marker gets a sand ring.
+        border: `3px solid ${selected ? "#ECE4DA" : "#19151B"}`,
+        boxShadow: selected ? "0 0 0 4px rgba(236,228,218,.22), 0 4px 14px rgba(5,3,6,.6)" : "0 2px 8px rgba(5,3,6,.55)",
       }}
     >
       <Icon width={selected ? 22 : 18} height={selected ? 22 : 18} />
@@ -152,6 +191,10 @@ export default function MapView({
   userPosition = null,
   userAccuracyM = null,
   hideFullScreen = false,
+  trail = [],
+  alerts = [],
+  selectedAlertId = null,
+  onSelectAlert,
 }: MapViewProps) {
   const [map, setMap] = useState<L.Map | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -215,6 +258,24 @@ export default function MapView({
     [places, selectedId, onSelect],
   );
 
+  const alertMarkers = useMemo(
+    () =>
+      alerts.map((alert) => (
+        <Marker
+          key={alert.id}
+          position={[alert.location.lat, alert.location.lng]}
+          icon={alertIcon(alert.alert_type, alert.id === selectedAlertId)}
+          title={alert.alert_type_label}
+          alt={`Live alert: ${alert.alert_type_label}`}
+          keyboard
+          zIndexOffset={alert.id === selectedAlertId ? 1500 : 500}
+          eventHandlers={onSelectAlert ? { click: () => onSelectAlert(alert.id) } : undefined}
+        />
+      )),
+    [alerts, selectedAlertId, onSelectAlert],
+  );
+
+  const trailLine = useMemo(() => trail.map((p): [number, number] => [p.lat, p.lng]), [trail]);
   const routeLine = useMemo(() => route?.path.map((p): [number, number] => [p.lat, p.lng]) ?? [], [route]);
   // While a page supplies the user's position as a pin, the extra "find me" dot would only duplicate it.
   const youAreHere = livePosition ?? (userPosition ? null : me);
@@ -245,14 +306,17 @@ export default function MapView({
             className={tiles.className}
           />
         ))}
+        {trailLine.length > 1 && (
+          <Polyline positions={trailLine} pathOptions={{ color: "#E0B48F", weight: 5, opacity: 0.9, lineCap: "round", lineJoin: "round" }} />
+        )}
         {routeLine.length > 1 && (
           <>
-            {/* A white edge under the blue line keeps the route visible on every map view. */}
-            <Polyline positions={routeLine} pathOptions={{ color: "#FFFFFF", weight: 9, opacity: 0.85 }} />
-            <Polyline positions={routeLine} pathOptions={{ color: "#4466E0", weight: 5, opacity: 1 }} />
+            {/* A dark edge under the mauve line keeps the route visible on every map view. */}
+            <Polyline positions={routeLine} pathOptions={{ color: "#19151B", weight: 9, opacity: 0.85 }} />
+            <Polyline positions={routeLine} pathOptions={{ color: "#D3A2BD", weight: 5, opacity: 1 }} />
             {/* Where the walk starts (hidden while walking: the live dot shows where you are). */}
             {!livePosition && (
-              <CircleMarker center={routeLine[0]!} radius={7} pathOptions={{ color: "#4466E0", weight: 3, fillColor: "#FFFFFF", fillOpacity: 1 }} />
+              <CircleMarker center={routeLine[0]!} radius={7} pathOptions={{ color: "#D3A2BD", weight: 3, fillColor: "#19151B", fillOpacity: 1 }} />
             )}
           </>
         )}
@@ -263,7 +327,7 @@ export default function MapView({
               <Circle
                 center={[userPosition.lat, userPosition.lng]}
                 radius={userAccuracyM}
-                pathOptions={{ color: "#0EA5E9", weight: 1, fillColor: "#38BDF8", fillOpacity: 0.15 }}
+                pathOptions={{ color: "#ECE4DA", weight: 1, fillColor: "#ECE4DA", fillOpacity: 0.12 }}
               />
             )}
             <Marker
@@ -279,21 +343,22 @@ export default function MapView({
           <CircleMarker
             center={[origin.lat, origin.lng]}
             radius={9}
-            pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#4466E0", fillOpacity: 1 }}
+            pathOptions={{ color: "#19151B", weight: 3, fillColor: "#D3A2BD", fillOpacity: 1 }}
           />
         )}
         {markers}
+        {alertMarkers}
         {youAreHere && (
           <>
             <CircleMarker
               center={[youAreHere.lat, youAreHere.lng]}
               radius={18}
-              pathOptions={{ stroke: false, fillColor: "#38BDF8", fillOpacity: 0.2 }}
+              pathOptions={{ stroke: false, fillColor: "#ECE4DA", fillOpacity: 0.18 }}
             />
             <CircleMarker
               center={[youAreHere.lat, youAreHere.lng]}
               radius={8}
-              pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#0EA5E9", fillOpacity: 1 }}
+              pathOptions={{ color: "#19151B", weight: 3, fillColor: "#ECE4DA", fillOpacity: 1 }}
             />
           </>
         )}

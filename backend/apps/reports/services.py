@@ -15,6 +15,10 @@ T = Report.ReportType
 ANONYMOUS_ALLOWED = {T.WRONG_RANK_INFO, T.WRONG_ROUTE_INFO, T.WRONG_SIGNAL_INFO}
 
 
+class EmailNotVerified(Exception):
+    pass
+
+
 def _target_exists(target_type, target_id):
     from apps.alerts.models import CommunityAlert
     from apps.pickup_notices.models import PickupNotice
@@ -36,6 +40,9 @@ def submit_report(*, user, report_type, description, target_type="", target_id=N
     signed_in = getattr(user, "is_authenticated", False)
     if not signed_in and report_type not in ANONYMOUS_ALLOWED:
         raise PermissionError("Please sign in to report this kind of problem.")
+    if signed_in and report_type not in ANONYMOUS_ALLOWED and user.email_verified_at is None:
+        # A confirmed email makes throw-away accounts for false accusations less useful.
+        raise EmailNotVerified("Confirm your email address first: open the link we emailed you.")
     if bool(target_type) != bool(target_id):
         raise ValidationError("Send both target_type and target_id, or neither.")
     if target_type and not _target_exists(target_type, target_id):

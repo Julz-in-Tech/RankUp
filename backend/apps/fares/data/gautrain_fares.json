@@ -1,0 +1,289 @@
+{
+  "about": "Gautrain Pay-As-You-Go single train fares, copied from the operator's official fares sheet. Fares are the same in both directions. Load with: python manage.py import_fares.",
+  "operator": "Gautrain",
+  "product": "Pay-As-You-Go single train trip (Gautrain Card)",
+  "effective_from": "2026-09-01",
+  "source": {
+    "name": "Gautrain – \"Fares Effective 1 September 2026\" (official fares sheet)",
+    "url": "https://bombelacontent.s3.eu-west-1.amazonaws.com/Fares+Effective+01+September+2026.pdf",
+    "kind": "operator"
+  },
+  "rules": [
+    "Peak fares apply when you enter the Gautrain system between 06:00 and 08:30 and between 15:00 and 18:30 on weekdays, and all day on weekends and public holidays.",
+    "Off-peak fares apply before 06:00, between 08:30 and 15:00, and after 18:30 on weekdays.",
+    "Your Gautrain Card needs at least R38 on it to travel.",
+    "Trips to and from OR Tambo cost the same at all times."
+  ],
+  "fares": [
+    {
+      "from": "Hatfield",
+      "to": "Pretoria",
+      "peak_rand": 38,
+      "off_peak_rand": 30
+    },
+    {
+      "from": "Hatfield",
+      "to": "Centurion",
+      "peak_rand": 49,
+      "off_peak_rand": 39
+    },
+    {
+      "from": "Hatfield",
+      "to": "Midrand",
+      "peak_rand": 77,
+      "off_peak_rand": 62
+    },
+    {
+      "from": "Hatfield",
+      "to": "Marlboro",
+      "peak_rand": 91,
+      "off_peak_rand": 73
+    },
+    {
+      "from": "Hatfield",
+      "to": "Sandton",
+      "peak_rand": 96,
+      "off_peak_rand": 77
+    },
+    {
+      "from": "Hatfield",
+      "to": "Rosebank",
+      "peak_rand": 103,
+      "off_peak_rand": 82
+    },
+    {
+      "from": "Hatfield",
+      "to": "Park",
+      "peak_rand": 110,
+      "off_peak_rand": 88
+    },
+    {
+      "from": "Hatfield",
+      "to": "Rhodesfield",
+      "peak_rand": 103,
+      "off_peak_rand": 82
+    },
+    {
+      "from": "Hatfield",
+      "to": "OR Tambo",
+      "peak_rand": 258,
+      "off_peak_rand": 258
+    },
+    {
+      "from": "Pretoria",
+      "to": "Centurion",
+      "peak_rand": 43,
+      "off_peak_rand": 34
+    },
+    {
+      "from": "Pretoria",
+      "to": "Midrand",
+      "peak_rand": 61,
+      "off_peak_rand": 49
+    },
+    {
+      "from": "Pretoria",
+      "to": "Marlboro",
+      "peak_rand": 84,
+      "off_peak_rand": 67
+    },
+    {
+      "from": "Pretoria",
+      "to": "Sandton",
+      "peak_rand": 91,
+      "off_peak_rand": 73
+    },
+    {
+      "from": "Pretoria",
+      "to": "Rosebank",
+      "peak_rand": 96,
+      "off_peak_rand": 77
+    },
+    {
+      "from": "Pretoria",
+      "to": "Park",
+      "peak_rand": 103,
+      "off_peak_rand": 82
+    },
+    {
+      "from": "Pretoria",
+      "to": "Rhodesfield",
+      "peak_rand": 96,
+      "off_peak_rand": 77
+    },
+    {
+      "from": "Pretoria",
+      "to": "OR Tambo",
+      "peak_rand": 258,
+      "off_peak_rand": 258
+    },
+    {
+      "from": "Centurion",
+      "to": "Midrand",
+      "peak_rand": 50,
+      "off_peak_rand": 40
+    },
+    {
+      "from": "Centurion",
+      "to": "Marlboro",
+      "peak_rand": 61,
+      "off_peak_rand": 49
+    },
+    {
+      "from": "Centurion",
+      "to": "Sandton",
+      "peak_rand": 79,
+      "off_peak_rand": 63
+    },
+    {
+      "from": "Centurion",
+      "to": "Rosebank",
+      "peak_rand": 83,
+      "off_peak_rand": 66
+    },
+    {
+      "from": "Centurion",
+      "to": "Park",
+      "peak_rand": 91,
+      "off_peak_rand": 73
+    },
+    {
+      "from": "Centurion",
+      "to": "Rhodesfield",
+      "peak_rand": 89,
+      "off_peak_rand": 71
+    },
+    {
+      "from": "Centurion",
+      "to": "OR Tambo",
+      "peak_rand": 258,
+      "off_peak_rand": 258
+    },
+    {
+      "from": "Midrand",
+      "to": "Marlboro",
+      "peak_rand": 43,
+      "off_peak_rand": 34
+    },
+    {
+      "from": "Midrand",
+      "to": "Sandton",
+      "peak_rand": 50,
+      "off_peak_rand": 40
+    },
+    {
+      "from": "Midrand",
+      "to": "Rosebank",
+      "peak_rand": 57,
+      "off_peak_rand": 46
+    },
+    {
+      "from": "Midrand",
+      "to": "Park",
+      "peak_rand": 61,
+      "off_peak_rand": 49
+    },
+    {
+      "from": "Midrand",
+      "to": "Rhodesfield",
+      "peak_rand": 58,
+      "off_peak_rand": 46
+    },
+    {
+      "from": "Midrand",
+      "to": "OR Tambo",
+      "peak_rand": 240,
+      "off_peak_rand": 240
+    },
+    {
+      "from": "Marlboro",
+      "to": "Sandton",
+      "peak_rand": 38,
+      "off_peak_rand": 30
+    },
+    {
+      "from": "Marlboro",
+      "to": "Rosebank",
+      "peak_rand": 42,
+      "off_peak_rand": 34
+    },
+    {
+      "from": "Marlboro",
+      "to": "Park",
+      "peak_rand": 50,
+      "off_peak_rand": 40
+    },
+    {
+      "from": "Marlboro",
+      "to": "Rhodesfield",
+      "peak_rand": 43,
+      "off_peak_rand": 34
+    },
+    {
+      "from": "Marlboro",
+      "to": "OR Tambo",
+      "peak_rand": 228,
+      "off_peak_rand": 228
+    },
+    {
+      "from": "Sandton",
+      "to": "Rosebank",
+      "peak_rand": 38,
+      "off_peak_rand": 30
+    },
+    {
+      "from": "Sandton",
+      "to": "Park",
+      "peak_rand": 42,
+      "off_peak_rand": 34
+    },
+    {
+      "from": "Sandton",
+      "to": "Rhodesfield",
+      "peak_rand": 55,
+      "off_peak_rand": 44
+    },
+    {
+      "from": "Sandton",
+      "to": "OR Tambo",
+      "peak_rand": 228,
+      "off_peak_rand": 228
+    },
+    {
+      "from": "Rosebank",
+      "to": "Park",
+      "peak_rand": 38,
+      "off_peak_rand": 30
+    },
+    {
+      "from": "Rosebank",
+      "to": "Rhodesfield",
+      "peak_rand": 58,
+      "off_peak_rand": 46
+    },
+    {
+      "from": "Rosebank",
+      "to": "OR Tambo",
+      "peak_rand": 240,
+      "off_peak_rand": 240
+    },
+    {
+      "from": "Park",
+      "to": "Rhodesfield",
+      "peak_rand": 61,
+      "off_peak_rand": 49
+    },
+    {
+      "from": "Park",
+      "to": "OR Tambo",
+      "peak_rand": 240,
+      "off_peak_rand": 240
+    },
+    {
+      "from": "Rhodesfield",
+      "to": "OR Tambo",
+      "peak_rand": 228,
+      "off_peak_rand": 228
+    }
+  ]
+}

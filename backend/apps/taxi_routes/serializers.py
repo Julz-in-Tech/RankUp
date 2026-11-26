@@ -2,8 +2,9 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.core.serializers import LatLngField, VerificationSerializer
+from apps.core.verification import VerificationStatus
 from apps.places.models import TransportPlace
-from apps.taxi_routes.models import TaxiRoute
+from apps.taxi_routes.models import TaxiFare, TaxiRoute
 
 # Shown with every route (features/04 "Rules and safeguards").
 ROUTE_NOTE = "Routes can change. Always confirm the destination with the driver before you get in."
@@ -29,6 +30,19 @@ class RouteOriginSerializer(serializers.ModelSerializer):
         fields = ["id", "name", "address_text", "location"]
 
 
+class RouteFareSerializer(serializers.ModelSerializer):
+    amount = serializers.DecimalField(max_digits=7, decimal_places=2, coerce_to_string=False)
+    source = serializers.CharField(source="source.name")
+    status_label = serializers.SerializerMethodField()
+
+    class Meta:
+        model = TaxiFare
+        fields = ["amount", "reported_on", "source", "status_label"]
+
+    def get_status_label(self, obj) -> str:
+        return VerificationStatus.COMMUNITY_REPORTED.label
+
+
 class RouteSerializer(serializers.ModelSerializer):
     origin = RouteOriginSerializer(source="origin_place")
     destination_area = serializers.CharField(
@@ -36,6 +50,7 @@ class RouteSerializer(serializers.ModelSerializer):
     )
     distance_m = serializers.SerializerMethodField(help_text="From the start point to the rank.")
     note = serializers.SerializerMethodField()
+    fare = serializers.SerializerMethodField()
     verification = VerificationSerializer(source="*", read_only=True)
 
     class Meta:
@@ -49,6 +64,7 @@ class RouteSerializer(serializers.ModelSerializer):
             "passenger_instructions",
             "distance_m",
             "note",
+            "fare",
             "verification",
         ]
 
@@ -59,3 +75,12 @@ class RouteSerializer(serializers.ModelSerializer):
 
     def get_note(self, obj) -> str:
         return ROUTE_NOTE
+
+    @extend_schema_field(RouteFareSerializer(allow_null=True))
+    def get_fare(self, obj):
+        """The newest approved fare for this route, or null."""
+        fares = [f for f in obj.fares.all() if f.review_status == TaxiFare.Review.APPROVED]
+        if not fares:
+            return None
+        newest = max(fares, key=lambda f: (f.reported_on, f.created_at))
+        return RouteFareSerializer(newest).data

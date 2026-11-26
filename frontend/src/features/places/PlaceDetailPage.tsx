@@ -1,7 +1,8 @@
-import { ArrowLeft, Building2, Clock, Flag, Globe, MapPin, MapPinOff, Navigation, Phone } from "lucide-react";
+import { ArrowLeft, Bookmark, BookmarkCheck, Building2, Clock, Flag, Globe, MapPin, MapPinOff, Navigation, Phone } from "lucide-react";
 import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import { useSavedPlaces, useSavePlace, useSession } from "../../api/auth";
 import { ApiError } from "../../api/client";
 import { usePlace } from "../../api/queries";
 import { useOrigin } from "../../app/OriginContext";
@@ -59,6 +60,7 @@ export function PlaceDetailPage() {
             {place.category.name}
             {where && ` · ${where}`}
           </p>
+          <SaveButton placeId={place.id} name={place.name} />
         </div>
       </header>
 
@@ -163,5 +165,27 @@ export function PlaceDetailPage() {
         Something wrong here? Reporting incorrect information will be available soon.
       </p>
     </article>
+  );
+}
+
+/** Signed-in passengers can keep a place in "My account → Saved places" (D10). */
+function SaveButton({ placeId, name }: { placeId: string; name: string }) {
+  const session = useSession();
+  const signedIn = Boolean(session.data);
+  const saved = useSavedPlaces(signedIn);
+  const save = useSavePlace();
+  if (!signedIn) return null;
+  const already = saved.data?.some((p) => p.place?.id === placeId) || save.isSuccess;
+  return (
+    <button
+      type="button"
+      className="chip mt-2 inline-flex items-center gap-1.5"
+      aria-pressed={already}
+      disabled={already || save.isPending}
+      onClick={() => save.mutate({ label: name.slice(0, 60), place_id: placeId })}
+    >
+      {already ? <BookmarkCheck className="h-4 w-4" aria-hidden="true" /> : <Bookmark className="h-4 w-4" aria-hidden="true" />}
+      {already ? "Saved" : "Save"}
+    </button>
   );
 }

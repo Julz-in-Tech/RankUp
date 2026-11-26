@@ -51,7 +51,7 @@ def test_free_text_and_unknown_types_are_rejected():
         .status_code
         == 400
     )
-    assert report(phone("10.0.0.1"), alert_type="police_roadblock").status_code == 400
+    assert report(phone("10.0.0.1"), alert_type="made_up_type").status_code == 400
 
 
 def test_same_event_nearby_confirms_instead_of_duplicating():
@@ -122,4 +122,21 @@ def test_moderator_can_hide_an_alert_and_it_is_audited():
 
 def test_alert_types_endpoint_lists_the_fixed_choices():
     codes = [t["code"] for t in phone("10.0.0.1").get(f"{URL}/types").json()]
-    assert "taxi_strike" in codes and "police_roadblock" not in codes
+    assert {"taxi_strike", "police", "unsafe", "heavy_traffic"} <= set(codes)
+    assert "made_up_type" not in codes
+
+
+@pytest.mark.parametrize(
+    ("alert_type", "label", "hours"),
+    [
+        ("police", "Police or roadblock ahead", 1),
+        ("unsafe", "Unsafe here – be alert", 2),
+        ("heavy_traffic", "Heavy traffic", 1),
+    ],
+)
+def test_new_alert_types_are_short_lived(alert_type, label, hours):
+    response = report(phone("10.0.0.1"), alert_type=alert_type)
+    assert response.status_code == 201
+    assert response.json()["alert"]["alert_type_label"] == label
+    alert = CommunityAlert.objects.get()
+    assert alert.expires_at - alert.created_at <= timedelta(hours=hours, seconds=1)

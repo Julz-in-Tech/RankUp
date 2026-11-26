@@ -1,9 +1,9 @@
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
-from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import OpenUnlessSignInRequired
 from apps.pickup_notices.models import EhailingService
 from apps.pickup_notices.selectors import find_notices, public_notices
 from apps.pickup_notices.serializers import (
@@ -18,7 +18,7 @@ MAX_RESULTS = 50
 class PickupNoticeListView(APIView):
     """GET /pickup-notices — near a point (closest first), in an area, or all (newest first)."""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "places"
 
     @extend_schema(parameters=[NoticeQuerySerializer], responses=PickupNoticeSerializer(many=True))
@@ -40,7 +40,7 @@ class PickupNoticeListView(APIView):
 class PickupNoticeDetailView(APIView):
     """GET /pickup-notices/{id}"""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "places"
 
     @extend_schema(responses=PickupNoticeSerializer)
@@ -52,7 +52,7 @@ class PickupNoticeDetailView(APIView):
 class EhailingServiceListView(APIView):
     """GET /ehailing-services — for the service filter."""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
 
     @extend_schema(responses=EhailingServiceSerializer(many=True))
     def get(self, request):

@@ -26,6 +26,11 @@ class AlertType(models.TextChoices):
     NO_TAXIS = "no_taxis", "Long wait – few or no taxis"
     CRASH = "crash", "Crash"
     FLOODING = "flooding", "Flooding"
+    # Added 2026-11-26 on the owner's request (D21 updated). "Unsafe here" is a live,
+    # expiring alert about right now, never a permanent "high-crime area" label.
+    POLICE = "police", "Police or roadblock ahead"
+    UNSAFE = "unsafe", "Unsafe here – be alert"
+    HEAVY_TRAFFIC = "heavy_traffic", "Heavy traffic"
 
 
 # How long an alert stays up after the last person said it's still happening.
@@ -37,6 +42,10 @@ LIFETIME = {
     AlertType.NO_TAXIS: timedelta(hours=1),
     AlertType.CRASH: timedelta(hours=2),
     AlertType.FLOODING: timedelta(hours=3),
+    # Roadblocks move and traffic clears quickly, so these end soonest.
+    AlertType.POLICE: timedelta(hours=1),
+    AlertType.UNSAFE: timedelta(hours=2),
+    AlertType.HEAVY_TRAFFIC: timedelta(hours=1),
 }
 # No alert lives longer than this, however many votes it gets. Longer events
 # (e.g. a week-long strike) belong in a moderated safety notice.

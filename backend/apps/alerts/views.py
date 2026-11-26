@@ -3,10 +3,10 @@ from django.contrib.gis.measure import D
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import OpenUnlessSignInRequired
 from apps.alerts.models import AlertType
 from apps.alerts.serializers import (
     AlertInputSerializer,
@@ -25,7 +25,7 @@ MAX_RESULTS = 100
 class AlertListCreateView(APIView):
     """GET /alerts — live alerts near a point. POST /alerts — report one (no account needed)."""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
 
     @property
     def throttle_scope(self):
@@ -67,7 +67,7 @@ class AlertListCreateView(APIView):
 class AlertVoteView(APIView):
     """POST /alerts/{id}/votes — "still there" or "gone"."""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "alerts_vote"
 
     @extend_schema(request=AlertVoteInputSerializer, responses=AlertSerializer)
@@ -82,7 +82,7 @@ class AlertVoteView(APIView):
 class AlertTypeListView(APIView):
     """GET /alerts/types — what can be reported, with the wording passengers see."""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
 
     @extend_schema(responses=AlertTypeSerializer(many=True))
     def get(self, request):

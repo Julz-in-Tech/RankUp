@@ -10,6 +10,7 @@ import {
   Siren,
   Smartphone,
   TriangleAlert,
+  ShieldCheck,
   UserRound,
   Wallet,
   type LucideIcon,
@@ -46,6 +47,9 @@ export const NAV_GROUPS: { title: string; paths: string[] }[] = [
   { title: "Stay safe", paths: ["/safety", "/alerts", "/emergency"] },
 ];
 export const ACCOUNT_PATH = "/account";
+
+/** Shown in the menu only to moderators and admins (the backend checks again). */
+export const ADMIN_ITEM: NavItem = { to: "/admin", label: "Moderation", short: "Moderation", Icon: ShieldCheck };
 
 /** The four most important on the mobile bottom bar; the rest live under "More". */
 export const BOTTOM_NAV = ["/", "/nearby", "/ranks", "/signals"];

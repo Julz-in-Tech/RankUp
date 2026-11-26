@@ -4,7 +4,7 @@
 
 RankUp is a location-aware public-transport discovery and passenger-safety platform. It helps people understand which transport options are available around them, how to identify the correct taxi for their destination, and where pickup restrictions or safety concerns have been reported.
 
-> **Status: early development.** Working end to end: home page, nearby transport map and list, taxi rank finder, place details, area search, taxi route finder, e-hailing pickup information, safety centre with emergency numbers, private reports, and **live alerts** (strikes, closures… reported by passengers, like Waze) — frontend connected to the real backend and PostGIS. Every record shows its source and how sure we are; development-only places are labelled **TEST DATA**. Not built yet: accounts, hand signals, fares, walk trail, admin dashboard. See [docs/roadmap.md](docs/roadmap.md).
+> **Status: early development.** Working end to end: a full-screen map home with your location, nearby ranks and live alerts (strikes, police, closures, unsafe spots… reported by passengers, like Waze); taxi rank finder, route finder, e-hailing pickup information, official Gautrain fares, walk trail, safety centre with emergency numbers, private reports, accounts (with two-step verification for staff) and a moderation dashboard. Every record shows its source and how sure we are; development-only places are labelled **TEST DATA**. Not built yet: hand signals (needs a sourced, verified guide). See [docs/roadmap.md](docs/roadmap.md).
 
 ## Running the project
 
@@ -31,6 +31,7 @@ docker compose exec backend python manage.py import_places      # real Johannesb
 docker compose exec backend python manage.py import_routes      # owner-reported taxi routes (labelled "not confirmed")
 docker compose exec backend python manage.py import_pickup_notices   # e-hailing pickup notices from a cited news report
 docker compose exec backend python manage.py import_emergency_contacts  # national emergency numbers from a government page
+docker compose exec backend python manage.py import_fares       # official Gautrain fares (effective 1 Sept 2026)
 docker compose exec backend python manage.py load_dev_fixtures   # optional: labelled TEST DATA for the map
 ```
 The first build downloads several hundred MB, so give it a few minutes.
@@ -53,7 +54,9 @@ Replace `8000` with your `BACKEND_PORT` if you changed it.
 | http://localhost:5173 | **The RankUp app** (frontend). Search "Johannesburg CBD" or tap *Use my current location*. |
 | http://localhost:8000/api/v1/health | `{"status":"ok"}` |
 | http://localhost:8000/api/docs/ | Interactive API documentation (Swagger) |
+| http://localhost:8025 | **Mailpit**: every email the app sends in development (sign-up and password-reset links). Nothing is really sent. |
 | http://localhost:8000/django-admin/ | Developer admin (dev only). Create a login with `docker compose exec backend python manage.py createsuperuser` |
+| http://localhost:5173/admin | **Moderation dashboard.** Sign in at `/account` with a moderator or admin account (the `createsuperuser` account is an admin). The first time, you set up two-step verification with an authenticator app; after that you enter its 6-digit code at every sign-in. |
 
 ### 5. Everyday commands
 | Task | Command |

@@ -15,6 +15,8 @@ import type {
   Category,
   EhailingService,
   EmergencyContact,
+  FareSubmitted,
+  FareTable,
   LatLng,
   PaginatedPlaceList,
   PickupNotice,
@@ -24,6 +26,7 @@ import type {
   ReverseGeocode,
   Route,
   SafetyNotice,
+  TaxiFare,
   WalkingRoute,
 } from "./types";
 
@@ -226,5 +229,31 @@ export function useVoteOnAlert() {
   return useMutation({
     mutationFn: ({ id, vote }: { id: string; vote: AlertVote }) => apiPost<Alert>(`/alerts/${id}/votes`, { vote }),
     onSuccess: () => client.invalidateQueries({ queryKey: ["alerts"] }),
+  });
+}
+
+// --- Fares (features/19) ----------------------------------------------------------------
+
+export function useFares() {
+  return useQuery({
+    queryKey: ["fares"],
+    queryFn: ({ signal }) => apiGet<FareTable[]>("/fares", undefined, signal),
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+/** Approved minibus-taxi fares (D25), optionally filtered by destination. */
+export function useTaxiFares(destination: string) {
+  const q = destination.trim();
+  return useQuery({
+    queryKey: ["taxi-fares", q],
+    queryFn: ({ signal }) => apiGet<TaxiFare[]>("/fares/taxi", { q: q || undefined }, signal),
+  });
+}
+
+export function useSubmitTaxiFare() {
+  return useMutation({
+    mutationFn: (body: { origin_place_id: string; destination: string; amount: string }) =>
+      apiPost<FareSubmitted>("/fares/taxi", body),
   });
 }

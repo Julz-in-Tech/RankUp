@@ -41,3 +41,22 @@ def place(name="Rank", at=CBD, category="taxi_rank", aliases=(), **overrides):
     for alias in aliases:
         PlaceAlias.objects.create(place=p, alias=alias)
     return p
+
+
+def route_origin_places():
+    """The ranks that apps/taxi_routes/data/routes.json starts from, so import_routes can run."""
+    return {
+        "bree": place(
+            "Bree Street Taxi Rank", external_ref="osm:node/7886257586", address_text="Bree Street"
+        ),
+        "noord": place("Noord Taxi Rank", external_ref="osm:way/235100008", at=ONE_KM_NORTH),
+        "wanderers": place(
+            "Wanderers Taxi Rank", external_ref="osm:way/1566814304", at=FOUR_KM_NORTH
+        ),
+        "terminal": place(
+            "Wanderers Bus Terminal",
+            external_ref="rankup:placeholder:wanderers-bus-terminal",
+            category="long_distance_bus_terminal",
+            location=None,
+        ),
+    }

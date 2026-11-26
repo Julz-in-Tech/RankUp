@@ -65,4 +65,4 @@ Write access is staff only, MFA protected and audited. Guide text is plain text 
 - Frontend: found state shows the illustration, meaning and confirmation reminder; not-found state shows the help; gallery filter by area; the illustration has alt text.
 
 ## Status
-Planned — **needs real, sourced signal data before it is useful to passengers.**
+Planned — **needs real, sourced signal data before it is useful to passengers.** *2026-11-26:* not built on purpose. D7 shows only `verified` or `official` guides; published research alone is not verification (and the best-known research and illustrations are copyrighted). Needs an owner decision: a field check of research-sourced signals, or permission from a published source.

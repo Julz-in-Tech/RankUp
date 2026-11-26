@@ -15,7 +15,7 @@ Small, reviewable pull requests: roughly one feature slice (backend + tests, the
 ## Phase 2 — Backend foundation and features
 1. ✅ Scaffolding: Django project, settings per environment, Docker Compose (PostGIS, Redis), GitHub Actions (lint, tests, schema, deploy check, Bandit, pip-audit, gitleaks, Semgrep), pre-commit hooks. *Mailpit is added with step 3, when emails are first sent.*
 2. ✅ `core`: verification model, data sources, problem+json errors, pagination, default rate limits, log redaction, production fixture guard. *Custom user model created early because Django requires it before the first migration.*
-3. `accounts`: register, verify email, login, logout, password reset, sessions, MFA, roles
+3. ✅ `accounts`: register, verify email, login, logout, password reset, sessions, MFA, roles *(2026-11-26, D24)*
 4. ✅ `audit`: audit log + `record_action` helper *(2026-11-12; the INSERT/SELECT-only database grant is not set up yet)*
 5. ✅ `geo` + `places`: categories, areas, places, **nearby search with PostGIS**, text search, labelled test-data loader *(built early, together with the frontend, on request)*
 6. 🟡 `taxi_routes`: ✅ route search *(2026-11-12)*; variations, stops, operators planned
@@ -41,11 +41,11 @@ Small, reviewable pull requests: roughly one feature slice (backend + tests, the
 
 ## Requested on 2026-11-02 (in this order, each with a review checkpoint)
 1. ✅ **Real places:** Johannesburg ranks, Park Station, Rosebank Gautrain and Rea Vaya stations from OpenStreetMap, plus 3 unmapped placeholders (see features/12).
-2. **Accounts + access rules + first-login tour.** Sign up, log in, log out, password reset (D2 sessions). Without an account, only *finding the nearest rank* and *searching places* work; Emergency and the safety centre stay open to everyone. Other features need sign-in. After the first login, a short tour of pop-ups with **Next** and a small **×** to exit.
+2. ✅ *(2026-11-26)* **Accounts + access rules + first-login tour.** Sign up, log in, log out, password reset (D2 sessions). Without an account, only *finding the nearest rank* and *searching places* work; Emergency and the safety centre stay open to everyone. Other features need sign-in. After the first login, a short tour of pop-ups with **Next** and a small **×** to exit.
    **Testing stage:** a backend setting (for example `SIGN_IN_REQUIRED`, **off by default**) keeps every feature open without signing in while the app is being tested. It is switched on at launch. The rule is enforced in the backend, never only hidden in the frontend (AGENTS.md).
 3. **Hand signals from published research**, with the source cited on every guide.
-4. **Walk trail + walking / in-a-car detection.** Records the walk, shows the distance and guides you back to the start. Saved to the user's account, which **changes D15 ("no live tracking")** and needs a POPIA privacy review; to be written up as a new feature doc and decision first. Works only while the app is open (web app limit).
-5. **Fares:** official published fares (Gautrain, Rea Vaya, Putco); taxi fares only with a recorded source. Needs routes (feature 04).
+4. ✅ *(on-device version, 2026-11-26; saving to an account still needs D15/POPIA)* **Walk trail + walking / in-a-car detection.** Records the walk, shows the distance and guides you back to the start. Saved to the user's account, which **changes D15 ("no live tracking")** and needs a POPIA privacy review; to be written up as a new feature doc and decision first. Works only while the app is open (web app limit).
+5. 🟡 *(Gautrain loaded 2026-11-26; Rea Vaya site unreachable; taxis need a source)* **Fares:** official published fares (Gautrain, Rea Vaya, Putco); taxi fares only with a recorded source. Needs routes (feature 04).
 6. ✅ **AI assistant "Ask RankUp"** (features/16, D20): Claude answering only from RankUp's data; first owner-reported routes (Bree, Noord/MTN → Rosebank). Runs in the free no-AI mode now; AI answers switch on with `ANTHROPIC_API_KEY`.
 7. ✅ **Installable app (PWA) + offline banner** (features/14). ✅ **Collapsible desktop sidebar.**
 8. ✅ **Map views (street, satellite, hybrid, terrain), full-screen map, "find me", walking route and turn-by-turn guidance** (features/15, D19). Production routing and imagery providers: Phase 6.

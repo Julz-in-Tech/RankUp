@@ -6,7 +6,7 @@
  * to ~200 m by the server, alerts expire by themselves, and other people confirm
  * ("still there") or close them ("gone").
  */
-import { CheckCircle2, Crosshair, Loader2, MapPin, Megaphone, ThumbsDown, ThumbsUp, TriangleAlert, Users } from "lucide-react";
+import { CheckCircle2, Crosshair, Loader2, MapPin, Megaphone, ThumbsDown, ThumbsUp, Users } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -17,6 +17,7 @@ import type { Alert, AlertInput, LatLng } from "../../api/types";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "../../components/ui/States";
 import { formatDistance, formatTimeAgo } from "../../lib/format";
 import { LocationPicker } from "../nearby/LocationPicker";
+import { alertStyle } from "../../components/map/alertStyle";
 import { LazyAlertsMap } from "./LazyAlertsMap";
 
 const ALERT_RADIUS_KM = ALERTS_RADIUS_M / 1000;
@@ -129,7 +130,7 @@ function AlertCard({ alert }: { alert: Alert }) {
         {alert.distance_m !== null && <span className="text-sm text-fg-2">{formatDistance(alert.distance_m)} away</span>}
       </div>
       <h3 id={`alert-${alert.id}`} className="flex items-center gap-2 text-lg font-semibold text-fg">
-        <TriangleAlert className="h-5 w-5 text-caution-300" aria-hidden="true" /> {alert.alert_type_label}
+        <AlertTypeIcon alertType={alert.alert_type} /> {alert.alert_type_label}
       </h3>
       <p className="text-sm text-fg-2">
         Reported {formatTimeAgo(alert.reported_at)} · last confirmed {formatTimeAgo(alert.last_confirmed_at)} ·{" "}
@@ -212,5 +213,14 @@ function ReportAlertPanel({ picked, atOwnLocation }: { picked: LatLng | null; at
         harassment or crime, use <Link to="/emergency" className="link">emergency numbers</Link>.
       </p>
     </section>
+  );
+}
+
+function AlertTypeIcon({ alertType }: { alertType: string }) {
+  const { Icon, bg } = alertStyle(alertType);
+  return (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-950" style={{ background: bg }}>
+      <Icon className="h-4 w-4" aria-hidden="true" />
+    </span>
   );
 }

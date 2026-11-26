@@ -8,20 +8,21 @@
  * can't be found, the map shows the ranks around Johannesburg CBD and you can search instead.
  * Your position stays in memory only and is never stored or sent anywhere but the nearby query.
  */
-import { ArrowRight, Crosshair, History, Loader2, MapPin, X } from "lucide-react";
+import { ArrowRight, Crosshair, History, Loader2, MapPin, Megaphone, ThumbsDown, ThumbsUp, Users, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { apiGet } from "../../api/client";
-import { usePlaces } from "../../api/queries";
-import type { Area } from "../../api/types";
+import { useAlerts, usePlaces, useVoteOnAlert } from "../../api/queries";
+import type { Alert, Area } from "../../api/types";
 import { useOrigin } from "../../app/OriginContext";
 import { NAV_ITEMS } from "../../app/navigation";
+import { alertStyle } from "../../components/map/alertStyle";
 import { DEFAULT_CENTRE, DEFAULT_CENTRE_LABEL } from "../../components/map/defaults";
 import { LazyMapView } from "../../components/map/LazyMapView";
 import { AreaSearch } from "../../components/search/AreaSearch";
 import { GEOLOCATION_MESSAGES, useGeolocation } from "../../hooks/useGeolocation";
-import { formatDistance } from "../../lib/format";
+import { formatDistance, formatTimeAgo } from "../../lib/format";
 import { addRecentSearch, clearRecentSearches, getRecentSearches, type RecentSearch } from "../../lib/recentSearches";
 
 /** Taxi ranks within this distance are shown on the map. */
@@ -36,6 +37,7 @@ export function HomePage() {
   const { origin, setOrigin } = useOrigin();
   const { state, request } = useGeolocation({ highAccuracy: true });
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedAlertId, setSelectedAlertId] = useState<string | null>(null);
   const [recent, setRecent] = useState<RecentSearch[]>(() => getRecentSearches());
 
   // Find the user as soon as the map opens (unless they already chose an area to look at).
@@ -55,6 +57,18 @@ export function HomePage() {
   const ranks = usePlaces({ origin: centre, radiusM: RANK_RADIUS_M, categories: TAXI_RANKS });
   const places = ranks.data?.results ?? [];
   const selected = places.find((p) => p.id === selectedId) ?? null;
+  // Live alerts around the same point, like reports on Waze (refreshed every minute).
+  const alerts = useAlerts(centre);
+  const selectedAlert = alerts.data?.find((a) => a.id === selectedAlertId) ?? null;
+
+  function selectRank(id: string) {
+    setSelectedAlertId(null);
+    setSelectedId(id);
+  }
+  function selectAlert(id: string) {
+    setSelectedId(null);
+    setSelectedAlertId(id);
+  }
 
   function chooseArea(area: Area) {
     setRecent(addRecentSearch({ id: area.id, name: area.name }));
@@ -91,7 +105,10 @@ export function HomePage() {
           origin={origin?.coords ?? null}
           places={places}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={selectRank}
+          alerts={alerts.data ?? []}
+          selectedAlertId={selectedAlertId}
+          onSelectAlert={selectAlert}
           onFindMe={request}
           locating={state.status === "locating"}
           userPosition={usingDevice ? origin.coords : null}
@@ -124,6 +141,11 @@ export function HomePage() {
             <span>
               <strong>{places.length}</strong> {places.length === 1 ? "taxi rank" : "taxi ranks"} within{" "}
               {RANK_RADIUS_M / 1000} km of <strong>{where}</strong>
+              {(alerts.data?.length ?? 0) > 0 && (
+                <span className="text-caution-300">
+                  {" "}· {alerts.data!.length} live {alerts.data!.length === 1 ? "alert" : "alerts"}
+                </span>
+              )}
             </span>
           )}
           {!usingDevice && (
@@ -165,7 +187,15 @@ export function HomePage() {
         )}
       </div>
 
-      {/* Bottom: the rank you tapped (if any), then the options (tablet and desktop only:
+      {/* Report: the main action on a traffic map (like Waze). Opens Live Alerts with your spot ready. */}
+      <Link
+        to="/alerts"
+        className="absolute bottom-[4.75rem] left-3 z-[1000] inline-flex items-center gap-2 rounded-full bg-accent-500 px-4 py-3 font-semibold text-ink-950 shadow-glass transition hover:bg-accent-400 md:bottom-20"
+      >
+        <Megaphone className="h-5 w-5" aria-hidden="true" /> Report
+      </Link>
+
+      {/* Bottom: the rank or alert you tapped (if any), then the options (tablet and desktop only:
           on phones the bottom bar itself holds the options, see AppShell). */}
       <div className="pointer-events-none absolute inset-x-3 bottom-[8.5rem] z-[1000] space-y-2 md:bottom-6 md:right-48">
         {selected && (
@@ -194,6 +224,8 @@ export function HomePage() {
           </section>
         )}
 
+        {selectedAlert && <AlertCard alert={selectedAlert} onClose={() => setSelectedAlertId(null)} />}
+
         <nav aria-label="Options" className="pointer-events-auto hidden md:block">
           <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
             {OPTIONS.map(({ to, label, short, Icon }) => (
@@ -212,5 +244,45 @@ export function HomePage() {
         </nav>
       </div>
     </div>
+  );
+}
+
+/** The live alert you tapped: what, when, how many agree, and a quick "still there" / "it's over". */
+function AlertCard({ alert, onClose }: { alert: Alert; onClose: () => void }) {
+  const vote = useVoteOnAlert();
+  const { Icon, bg } = alertStyle(alert.alert_type);
+  return (
+    <section className="pointer-events-auto glass-solid flex items-start gap-3 rounded-2xl p-3 sm:max-w-md" aria-label={`Live alert: ${alert.alert_type_label}`}>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-950" style={{ background: bg }}>
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <p className="font-semibold text-fg">{alert.alert_type_label}</p>
+        <p className="text-sm text-fg-2">
+          {formatTimeAgo(alert.reported_at)}
+          {alert.distance_m !== null && ` · ${formatDistance(alert.distance_m)} away`} · {alert.still_there_count ?? 1}{" "}
+          {alert.still_there_count === 1 ? "report" : "reports"}
+        </p>
+        <p className="flex items-center gap-1 text-xs text-caution-300">
+          <Users className="h-3.5 w-3.5" aria-hidden="true" /> {alert.status_label}
+        </p>
+        {vote.isSuccess ? (
+          <p className="text-sm text-verified-300">Thanks, that helps other passengers.</p>
+        ) : (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Is this still happening?">
+            <button type="button" className="chip inline-flex items-center gap-1.5 py-1" disabled={vote.isPending} onClick={() => vote.mutate({ id: alert.id, vote: "still_there" })}>
+              <ThumbsUp className="h-4 w-4" aria-hidden="true" /> Still there
+            </button>
+            <button type="button" className="chip inline-flex items-center gap-1.5 py-1" disabled={vote.isPending} onClick={() => vote.mutate({ id: alert.id, vote: "gone" })}>
+              <ThumbsDown className="h-4 w-4" aria-hidden="true" /> It's over
+            </button>
+          </div>
+        )}
+        {vote.error && <p role="alert" className="text-sm text-danger-300">{vote.error.message}</p>}
+      </div>
+      <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1 text-fg-3 hover:bg-white/10">
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </section>
   );
 }

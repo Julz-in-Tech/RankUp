@@ -12,6 +12,9 @@ urlpatterns = [
     path("api/v1/", include("apps.safety.urls")),
     path("api/v1/", include("apps.reports.urls")),
     path("api/v1/", include("apps.alerts.urls")),
+    path("api/v1/", include("apps.accounts.urls")),
+    path("api/v1/", include("apps.staff.urls")),
+    path("api/v1/", include("apps.fares.urls")),
 ]
 
 if settings.ENABLE_API_DOCS:

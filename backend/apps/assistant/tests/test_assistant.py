@@ -59,8 +59,7 @@ def claude(monkeypatch, settings):
 @pytest.fixture
 def rosebank_routes():
     """The two owner-reported routes, loaded from the real data file."""
-    f.place("Bree Street Taxi Rank", external_ref="osm:node/7886257586")
-    f.place("Noord Taxi Rank", external_ref="osm:way/235100008", at=f.ONE_KM_NORTH)
+    f.route_origin_places()
     call_command("import_routes")
 
 

@@ -5,7 +5,9 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Logo } from "../components/brand/Logo";
 import { AssistantChat } from "../features/assistant/AssistantChat";
 import { useIsOffline } from "../pwa";
-import { ACCOUNT_PATH, BOTTOM_NAV, HOME_BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, type NavItem } from "./navigation";
+import { useSession } from "../api/auth";
+import { FirstLoginTour } from "../features/account/FirstLoginTour";
+import { ACCOUNT_PATH, ADMIN_ITEM, BOTTOM_NAV, HOME_BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, type NavItem } from "./navigation";
 
 const byPath = new Map(NAV_ITEMS.map((item) => [item.to, item]));
 
@@ -80,6 +82,9 @@ export function AppShell() {
   const bottomItems = bottomPaths.map((path) => byPath.get(path)!);
   const moreItems = NAV_ITEMS.filter((item) => !bottomPaths.includes(item.to));
   const account = byPath.get(ACCOUNT_PATH)!;
+  // Staff see the moderation dashboard in the menu (the server checks their rights again).
+  const session = useSession();
+  const isStaff = Boolean(session.data && session.data.role !== "user");
 
   return (
     <div className={`flex min-h-screen flex-col transition-[padding] duration-300 ${sidebarOpen ? "lg:pl-64" : ""}`}>
@@ -120,7 +125,8 @@ export function AppShell() {
                 </div>
               ))}
             </div>
-            <div className="mt-auto border-t border-line pt-4">
+            <div className="mt-auto space-y-1 border-t border-line pt-4">
+              {isStaff && <SidebarLink {...ADMIN_ITEM} />}
               <SidebarLink {...account} />
             </div>
           </nav>
@@ -178,6 +184,7 @@ export function AppShell() {
       </main>
 
       <AssistantChat />
+      <FirstLoginTour />
 
       <footer className={`hidden border-t border-line py-6 text-center text-sm text-fg-3 ${isMapHome ? "" : "md:block"}`}>
         RankUp · Information is labelled with its source and when it was last checked. · Map data ©
@@ -227,7 +234,7 @@ export function AppShell() {
             onClick={(e) => e.stopPropagation()}
           >
             <ul className="space-y-1">
-              {(window.matchMedia?.("(min-width: 768px)").matches ? NAV_ITEMS : moreItems).map(({ to, label, Icon }) => (
+              {[...(window.matchMedia?.("(min-width: 768px)").matches ? NAV_ITEMS : moreItems), ...(isStaff ? [ADMIN_ITEM] : [])].map(({ to, label, Icon }) => (
                 <li key={to}>
                   <NavLink
                     to={to}

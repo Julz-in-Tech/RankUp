@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import OpenUnlessSignInRequired
 from apps.assistant.serializers import (
     AssistantStatusSerializer,
     ChatInputSerializer,
@@ -19,7 +20,7 @@ class AssistantChatView(APIView):
     and message text is never logged.
     """
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
 
     @property
     def throttle_scope(self):

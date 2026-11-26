@@ -42,9 +42,9 @@ The API also returns a computed `is_stale` flag when `last_verified_at` is older
 ### accounts
 | Table | Key columns |
 |---|---|
-| `users` | id, email (citext, unique), password_hash (Argon2id), display_name (optional), role (`user`/`moderator`/`admin`), is_active, email_verified_at, mfa_enabled, mfa_secret (encrypted), last_login_at, deleted_at |
-| `user_sessions` | id, user_id, session_key_hash, created_at, last_seen_at, expires_at, revoked_at, user_agent_summary, ip_prefix (truncated IP, not the full address) |
-| `password_reset_tokens` | id, user_id, token_hash, expires_at (30 min), used_at |
+| `users` | id, email (unique, case-insensitive), password_hash (Argon2id), display_name (optional), role (`user`/`moderator`/`admin`), is_active, email_verified_at, mfa_enabled, mfa_secret_encrypted (Fernet, D24), last_login_at, deleted_at |
+| `user_sessions` | id, user_id, session_key_hash (SHA-256), created_at, last_seen_at, revoked_at, user_agent_summary ("Chrome on Android"), ip_prefix (e.g. `196.21.x.x`, not the full address). Built 2026-11-26; staff idle/absolute limits are enforced by middleware |
+| ~~`password_reset_tokens`~~ | *Not built (D24):* Django's reset tokens are stateless, single-use (tied to the password hash) and expire after 30 min |
 | `mfa_recovery_codes` | id, user_id, code_hash, used_at |
 | `saved_places` | id, user_id, label, place_id (nullable), area_id (nullable), location (nullable) — one of the three is required |
 
@@ -71,6 +71,7 @@ The API also returns a computed `is_stale` flag when `last_verified_at` is older
 |---|---|
 | `operators` | id, name, kind (`taxi_association`, `bus_operator`, `rail_operator`, `metered_taxi_company`), contact, **verification block** |
 | `taxi_routes` | id, origin_place_id (the rank), destination_area_id, destination_label (the wording on the taxi or that the driver uses), direction_notes, operator_id (nullable), passenger_instructions, external_ref (repeatable imports), **verification block**. *Built 2026-11-03 without `operator_id` (operators table not built yet).* |
+| `taxi_fares` *(added 2026-11-26, D25)* | id, origin_place_id, destination_label, route_id (nullable, linked when a matching route exists), amount (rand), reported_on, source_id, reporter_id (nullable, set to null on account deletion), review_status (`pending`, `approved`, `rejected`), reviewed_by_id, reviewed_at, review_note, external_ref. Only `approved` fares are public |
 | `route_variations` | id, route_id, name, notes, path (LineString, nullable), **verification block** |
 | `route_stops` | id, variation_id, sequence, label, place_id (nullable), location (nullable) |
 
@@ -110,10 +111,16 @@ A report is **never** shown publicly. Accepting a report may lead a moderator to
 ### alerts *(added 2026-11-12, decision D21, features/17)*
 | Table | Key columns |
 |---|---|
-| `community_alerts` | id, alert_type (`taxi_strike`, `protest`, `road_closed`, `rank_closed`, `no_taxis`, `crash`, `flooding`), location (**rounded to ~200 m before saving**), expires_at (indexed), last_confirmed_at, still_there_count, gone_count, reporter_key (daily-rotating HMAC, **not an IP**), hidden_at, hidden_reason |
+| `community_alerts` | id, alert_type (`taxi_strike`, `protest`, `road_closed`, `rank_closed`, `no_taxis`, `crash`, `flooding`, `police`, `unsafe`, `heavy_traffic` *(last three added 2026-11-26)*), location (**rounded to ~200 m before saving**), expires_at (indexed), last_confirmed_at, still_there_count, gone_count, reporter_key (daily-rotating HMAC, **not an IP**), hidden_at, hidden_reason |
 | `community_alert_votes` | id, alert_id, voter_key (daily-rotating HMAC), vote (`still_there`, `gone`), created_at; unique (alert_id, voter_key) |
 
 No free text is stored. Expired alerts can be deleted after 30 days (retention job not built yet).
+
+### fares *(added 2026-11-26, features/19)*
+| Table | Key columns |
+|---|---|
+| `fare_tables` | id, operator, product, effective_from, source_id (must be `official` or `operator`), rules (jsonb list of plain-language rules), stations (jsonb, operator's order), is_published |
+| `fares` | id, table_id, from_label, to_label, peak, off_peak (rand, decimal). One row per pair; the same in both directions |
 
 ### audit
 | Table | Key columns |

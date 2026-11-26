@@ -1,11 +1,11 @@
-"""User accounts.
+"""User accounts (docs/features/09-accounts.md).
 
-Django needs the custom user model to exist before the very first migration, so
-it is created now. Login, MFA, sessions and password reset arrive in Phase 2
-step 3 (docs/features/09-accounts.md).
+Only the email is required; we collect nothing else we do not need (POPIA).
 """
 
+from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.contrib.gis.db import models as gis_models
 from django.db import models
 from django.db.models.functions import Lower
 
@@ -44,7 +44,6 @@ class User(UUIDModel, TimeStampedModel, SoftDeleteModel, AbstractBaseUser, Permi
         MODERATOR = "moderator", "Moderator"
         ADMIN = "admin", "Administrator"
 
-    # Only the email is required. We collect nothing else we do not need (POPIA).
     email = models.EmailField(max_length=254, unique=True)
     display_name = models.CharField(max_length=50, blank=True)
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.USER)
@@ -53,6 +52,8 @@ class User(UUIDModel, TimeStampedModel, SoftDeleteModel, AbstractBaseUser, Permi
     is_staff = models.BooleanField(default=False)
     email_verified_at = models.DateTimeField(null=True, blank=True)
     mfa_enabled = models.BooleanField(default=False)
+    # Authenticator-app secret, encrypted with a key derived from SECRET_KEY (services/mfa.py).
+    mfa_secret_encrypted = models.TextField(blank=True)
 
     objects = UserManager()
 
@@ -78,3 +79,66 @@ class User(UUIDModel, TimeStampedModel, SoftDeleteModel, AbstractBaseUser, Permi
     def is_staff_role(self):
         """Moderator or admin: must use MFA and gets the admin dashboard."""
         return self.role in {self.Role.MODERATOR, self.Role.ADMIN}
+
+
+class UserSession(UUIDModel):
+    """One signed-in device, so people can see their sessions and log others out.
+
+    Only a SHA-256 of the session key is stored: a database leak can't be used to
+    hijack anyone's session. The IP is truncated (e.g. "196.21.x.x").
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="sessions"
+    )
+    session_key_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_seen_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    user_agent_summary = models.CharField(max_length=80, blank=True)
+    ip_prefix = models.CharField(max_length=40, blank=True)
+
+    class Meta:
+        db_table = "user_sessions"
+        ordering = ["-last_seen_at"]
+
+
+class MfaRecoveryCode(UUIDModel):
+    """Single-use codes for staff who lose their phone. Stored hashed."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="recovery_codes"
+    )
+    code_hash = models.CharField(max_length=64)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "mfa_recovery_codes"
+
+
+class SavedPlace(UUIDModel, TimeStampedModel):
+    """A place or destination a passenger saved on purpose (D10)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="saved_places"
+    )
+    label = models.CharField(max_length=60)
+    place = models.ForeignKey(
+        "places.TransportPlace", on_delete=models.CASCADE, null=True, blank=True, related_name="+"
+    )
+    area = models.ForeignKey(
+        "geo.Area", on_delete=models.CASCADE, null=True, blank=True, related_name="+"
+    )
+    location = gis_models.PointField(geography=True, srid=4326, null=True, blank=True)
+
+    class Meta:
+        db_table = "saved_places"
+        ordering = ["label"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(place__isnull=False)
+                | models.Q(area__isnull=False)
+                | models.Q(location__isnull=False),
+                name="saved_place_has_a_target",
+            )
+        ]

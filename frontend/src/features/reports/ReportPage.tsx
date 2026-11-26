@@ -7,6 +7,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { ApiError } from "../../api/client";
+import { useSession } from "../../api/auth";
 import { useSubmitReport } from "../../api/queries";
 import type { LatLng } from "../../api/types";
 import { PageHeader } from "../../components/ui/States";
@@ -57,7 +58,11 @@ export function ReportPage() {
     request();
   };
   const submit = useSubmitReport();
-  const needsAccount = TYPES.find((t) => t.value === type)?.needsAccount ?? true;
+  const session = useSession();
+  const user = session.data ?? null;
+  const typeNeedsAccount = TYPES.find((t) => t.value === type)?.needsAccount ?? true;
+  // Safety reports need a signed-in account with a confirmed email (D8); the server checks this too.
+  const needsAccount = typeNeedsAccount && !(user && user.email_verified);
 
 
   const onSubmit = (event: FormEvent) => {
@@ -109,16 +114,24 @@ export function ReportPage() {
             {TYPES.map((t) => (
               <option key={t.value} value={t.value}>
                 {t.label}
-                {t.needsAccount ? " (needs an account)" : ""}
+                {t.needsAccount && !user ? " (needs an account)" : ""}
               </option>
             ))}
           </select>
           {needsAccount && (
             <p className="flex items-start gap-2 text-sm text-caution-300">
               <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              To reduce false accusations, safety reports need an account so our team can follow up. Accounts are coming
-              soon. If you're in danger now, <Link to="/emergency" className="link">see emergency numbers</Link>. For a
-              strike, closed road or closed rank, use <Link to="/alerts" className="link">Live alerts</Link>.
+              <span>
+                {user ? (
+                  <>Confirm your email address first (we emailed you a link), so our team can follow up. </>
+                ) : (
+                  <>
+                    To reduce false accusations, safety reports need an account so our team can follow up.{" "}
+                    <Link to="/account" className="link">Sign in or create an account</Link>.{" "}
+                  </>
+                )}
+                If you're in danger now, <Link to="/emergency" className="link">see emergency numbers</Link>. For a strike, police, a closed road or rank, use <Link to="/alerts" className="link">Live alerts</Link>.
+              </span>
             </p>
           )}
         </div>
@@ -178,8 +191,8 @@ export function ReportPage() {
 
         {error && (
           <p role="alert" className="rounded-btn border border-danger-400/30 bg-danger-400/10 px-3 py-2 text-sm text-danger-300">
-            {error.status === 401
-              ? "Please sign in to report this kind of problem."
+            {error.status === 401 || error.status === 403
+              ? error.message
               : error.status === 429
                 ? "You've sent several reports today. Please try again tomorrow."
                 : (fieldError ?? error.message)}

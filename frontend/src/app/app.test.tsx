@@ -91,6 +91,28 @@ describe("home page (map)", () => {
     expect(within(bottomBar).getByRole("button", { name: "More" })).toBeInTheDocument();
   });
 
+  it("shows live alerts on the map like Waze, with a Report button", async () => {
+    const alert = {
+      id: "a1",
+      alert_type: "police",
+      alert_type_label: "Police or roadblock ahead",
+      location: { lat: -26.2, lng: 28.04 },
+      reported_at: new Date().toISOString(),
+      last_confirmed_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 3600_000).toISOString(),
+      still_there_count: 2,
+      gone_count: 0,
+      status_label: "Reported by the community – not confirmed",
+      distance_m: 300,
+    };
+    const fetchMock = mockApi(api.categories, ranksApi, (url) => (url.pathname === "/api/v1/alerts" ? { body: [alert] } : undefined));
+    mockGeolocation({ lat: -26.2, lng: 28.04 });
+    renderApp("/");
+    await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 live alert/i));
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/api/v1/alerts?lat=-26.2&lng=28.04"), expect.anything());
+    expect(screen.getByRole("link", { name: /^report$/i })).toHaveAttribute("href", "/alerts");
+  });
+
   it("falls back to Johannesburg CBD with a friendly message when location is denied", async () => {
     mockApi(api.categories, ranksApi);
     mockGeolocation("denied");

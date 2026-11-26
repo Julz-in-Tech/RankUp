@@ -12,7 +12,7 @@ import { useRouteSearch } from "../../api/queries";
 import type { Route } from "../../api/types";
 import { VerificationDetails } from "../../components/ui/Badges";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "../../components/ui/States";
-import { formatDistance } from "../../lib/format";
+import { formatDate, formatDistance } from "../../lib/format";
 import { LocationPicker } from "../nearby/LocationPicker";
 import { reportLink } from "../reports/reportLink";
 
@@ -158,6 +158,14 @@ export function RouteCard({ route }: { route: Route }) {
         )}
       </header>
 
+      {route.fare && (
+        <p className="flex flex-wrap items-baseline gap-x-2 text-fg">
+          <span className="num text-2xl font-bold">R{route.fare.amount % 1 === 0 ? route.fare.amount.toFixed(0) : route.fare.amount.toFixed(2)}</span>
+          <span className="text-sm text-fg-2">
+            fare reported {formatDate(route.fare.reported_on)} · not confirmed, check with the driver
+          </span>
+        </p>
+      )}
       {route.passenger_instructions && <p className="text-fg">{route.passenger_instructions}</p>}
       {route.direction_notes && <p className="text-sm text-fg-2">{route.direction_notes}</p>}
       <p className="flex items-start gap-2 rounded-btn bg-brand-400/10 px-3 py-2 text-sm text-fg">

@@ -14,9 +14,13 @@ TRUSTED = [VerificationStatus.OFFICIAL, VerificationStatus.VERIFIED]
 
 def public_routes():
     """Published routes from published ranks; no test data in production."""
-    qs = TaxiRoute.objects.filter(
-        is_published=True, deleted_at__isnull=True, origin_place__in=public_places()
-    ).select_related("origin_place", "origin_place__category", "source")
+    qs = (
+        TaxiRoute.objects.filter(
+            is_published=True, deleted_at__isnull=True, origin_place__in=public_places()
+        )
+        .select_related("origin_place", "origin_place__category", "source")
+        .prefetch_related("fares__source")
+    )
     if not settings.ALLOW_DEV_FIXTURES:
         qs = qs.exclude(is_dev_fixture=True)
     return qs

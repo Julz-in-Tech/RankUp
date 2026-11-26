@@ -6,7 +6,6 @@
 import {
   ArrowLeft,
   ArrowRight,
-  Footprints,
   Flag,
   Hand,
   MapPin,
@@ -83,37 +82,6 @@ export function SignalGuidePage() {
 
         <ConfirmReminder />
       </div>
-    </>
-  );
-}
-
-export function FaresPage() {
-  return (
-    <>
-      <PageHeader title="Fares" intro="What a trip costs, so you can have the right change ready." />
-      <ComingSoon
-        title="Fares are coming soon"
-        message="We'll start with fares published by operators such as Gautrain and Rea Vaya. Taxi fares will only be shown with a recorded source and date, because they differ by route and change over time."
-      >
-        <p className="text-fg-2">Most minibus taxis only take cash, so keep small change ready.</p>
-      </ComingSoon>
-    </>
-  );
-}
-
-export function WalkTrailPage() {
-  return (
-    <>
-      <PageHeader title="Walk trail" intro="See how far you've walked and find your way back to where you started." />
-      <ComingSoon
-        title="Walk trail is coming soon"
-        message="You'll be able to record a walk, see the distance, and get guided back to your starting point if you get lost. It will only track while you have it switched on."
-      >
-        <p className="flex items-center gap-2 text-fg-2">
-          <Footprints className="h-4 w-4 text-brand-300" aria-hidden="true" /> Needs an account and your permission to
-          use location.
-        </p>
-      </ComingSoon>
     </>
   );
 }
@@ -215,17 +183,6 @@ export function EmergencyPage() {
         Safety tips <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </article>
-  );
-}
-
-export function AccountPage() {
-  return (
-    <>
-      <PageHeader title="My account" intro="You don't need an account to find transport." />
-      <ComingSoon title="Accounts are coming soon">
-        <p className="text-fg-2">An account will let you save places and follow up on reports you've made.</p>
-      </ComingSoon>
-    </>
   );
 }
 

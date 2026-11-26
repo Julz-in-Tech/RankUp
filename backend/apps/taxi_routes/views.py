@@ -1,9 +1,9 @@
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
-from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import OpenUnlessSignInRequired
 from apps.places.selectors import public_places
 from apps.taxi_routes.selectors import public_routes, routes_from_place, search_routes
 from apps.taxi_routes.serializers import RouteSearchQuerySerializer, RouteSerializer
@@ -17,7 +17,7 @@ class RouteSearchView(APIView):
     The start point is used for this query only and never stored.
     """
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "places"
 
     @extend_schema(parameters=[RouteSearchQuerySerializer], responses=RouteSerializer(many=True))
@@ -37,7 +37,7 @@ class RouteSearchView(APIView):
 class RouteDetailView(APIView):
     """GET /routes/{id}"""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "places"
 
     @extend_schema(responses=RouteSerializer)
@@ -48,7 +48,7 @@ class RouteDetailView(APIView):
 class PlaceRoutesView(APIView):
     """GET /places/{id}/routes — routes that start at this rank."""
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "places"
 
     @extend_schema(responses=RouteSerializer(many=True))

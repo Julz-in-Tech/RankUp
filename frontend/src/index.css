@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 /*
- * RankUp has ONE look: dark "glass" (there is no light/dark switch).
- * - The page is near-black ink with soft blue and amber glows behind it.
- * - Panels are see-through glass: a faint white fill, a hairline border and blur.
+ * RankUp has ONE look: "Aubergine & Sand" (owner's choice, 2026-11-26; no light/dark switch).
+ * - The page is dark plum with a very faint mauve and clay warmth behind it.
+ * - Panels are quiet frosted glass: a faint sand fill, a hairline border and blur.
+ * - Flat colour only: no gradients or neon glows on buttons.
  * Use the classes below (.glass, .card, .input, .btn-*) instead of picking colours
  * by hand, so every screen stays consistent. See frontend/README.md.
  */
@@ -28,12 +29,11 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60rem 40rem at 0% -10%, rgba(68, 102, 224, 0.22), transparent 60%),
-      radial-gradient(45rem 30rem at 100% 0%, rgba(245, 158, 11, 0.09), transparent 60%),
-      radial-gradient(50rem 35rem at 50% 110%, rgba(110, 143, 245, 0.1), transparent 60%);
+      radial-gradient(60rem 40rem at 0% -10%, rgba(167, 112, 143, 0.12), transparent 60%),
+      radial-gradient(45rem 30rem at 100% 0%, rgba(201, 140, 98, 0.06), transparent 60%);
   }
   ::selection {
-    @apply bg-brand-400/40 text-white;
+    @apply bg-brand-500/40 text-fg;
   }
   /* Visible keyboard focus everywhere. */
   :focus-visible {
@@ -59,13 +59,13 @@
     @apply glass rounded-2xl p-5;
   }
   .input {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] text-white shadow-glass backdrop-blur-xl transition placeholder:text-slate-400 hover:border-white/20 focus:border-brand-300/70 focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-brand-300/30;
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] text-white shadow-glass backdrop-blur-xl transition placeholder:text-fg-3 hover:border-white/20 focus:border-brand-300/70 focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-brand-300/30;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-400 to-brand-600 px-4 py-2.5 font-semibold text-white shadow-glow transition hover:from-brand-300 hover:to-brand-500 disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 font-semibold text-ink-950 transition hover:bg-brand-400 active:bg-brand-600 disabled:opacity-60;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-sm font-medium text-slate-100 backdrop-blur transition hover:border-white/25 hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-sm font-medium text-fg backdrop-blur transition hover:border-white/25 hover:bg-white/10;
   }
   /* Home: the map fills everything under the 4rem header (the mobile bottom bar floats over it). */
   .map-home {
@@ -77,10 +77,10 @@
     @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-fg-2 transition hover:bg-white/10 hover:text-fg;
   }
   .chip {
-    @apply rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-brand-300/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+    @apply rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-sm font-medium text-fg-2 transition hover:border-brand-300/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
   }
   .chip[aria-pressed="true"] {
-    @apply border-brand-300/60 bg-brand-500/30 text-white shadow-glow;
+    @apply border-brand-300/60 bg-brand-500/25 text-fg shadow-glow;
   }
   .link {
     @apply font-medium text-brand-300 underline-offset-2 hover:text-brand-200 hover:underline;
@@ -97,12 +97,12 @@
    This only changes how they look; the tile provider stays the same (D5).
    Markers are in a different layer and keep their real colours. */
 div.leaflet-container {
-  background: #0a0f1f;
+  background: #19151b;
   font-family: inherit;
 }
 /* Street view: light OSM tiles turned dark to match the app. Satellite photos are never filtered. */
 .leaflet-container .rankup-tiles-dark {
-  filter: invert(1) hue-rotate(200deg) brightness(0.9) contrast(0.9) saturate(0.45);
+  filter: invert(1) hue-rotate(120deg) sepia(0.25) saturate(0.55) brightness(0.82) contrast(0.92);
 }
 /* Terrain view: kept in its own colours, just a little dimmer so it isn't glaring. */
 .leaflet-container .rankup-tiles-dim {
@@ -110,24 +110,24 @@ div.leaflet-container {
 }
 .leaflet-container .leaflet-bar a,
 .leaflet-container .leaflet-bar a:hover {
-  background-color: rgba(10, 15, 31, 0.9);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+  background-color: rgba(19, 16, 21, 0.9);
+  border-color: rgba(236, 228, 218, 0.1);
+  color: #ece4da;
 }
 .leaflet-container .leaflet-bar a:hover {
-  background-color: rgba(26, 35, 64, 0.95);
+  background-color: rgba(44, 36, 48, 0.95);
 }
 .leaflet-container .leaflet-bar {
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(236, 228, 218, 0.12) !important;
   border-radius: 12px !important;
   overflow: hidden;
 }
 .leaflet-container .leaflet-control-attribution {
-  background: rgba(10, 15, 31, 0.8) !important;
-  color: #94a3b8;
+  background: rgba(19, 16, 21, 0.8) !important;
+  color: #8f8480;
 }
 .leaflet-container .leaflet-control-attribution a {
-  color: #93b4ff;
+  color: #d3a2bd;
 }
 
 /* Respect "reduce motion" settings. */
