@@ -6,7 +6,7 @@
  * - Errors come back as RFC 9457 "problem details" and are turned into ApiError.
  */
 
-const BASE = "/api/v1";
+const BASE = "https://rankup-api-8fjn.onrender.com/api/v1";
 
 export type QueryParams = Record<string, string | number | undefined | null>;
 
