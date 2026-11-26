@@ -36,5 +36,5 @@ RUN pip install --require-hashes -r /tmp/requirements/base.txt
 COPY . /app
 USER app
 EXPOSE 8000
-# Refuse to start if any development fixture data is in the database.
-CMD ["sh", "-c", "python manage.py assert_no_dev_fixtures && exec gunicorn config.wsgi:application -c gunicorn.conf.py"]
+# Migrate, load places and routes, refuse to start on test data, then run gunicorn.
+CMD ["sh", "/app/start.sh"]
