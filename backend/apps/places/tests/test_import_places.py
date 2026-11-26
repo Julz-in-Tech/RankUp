@@ -116,4 +116,5 @@ def test_bundled_johannesburg_file_loads():
     names = set(TransportPlace.objects.values_list("name", flat=True))
     assert {"Noord Taxi Rank", "Bree Street Taxi Rank", "Rosebank Gautrain Station"} <= names
     assert TransportPlace.objects.filter(category__code="bus_station").count() == 35
-    assert TransportPlace.objects.filter(location__isnull=True).count() == 3
+    # Honeydew, Cosmo City, Enkomeni ranks and the Wanderers Bus Terminal.
+    assert TransportPlace.objects.filter(location__isnull=True).count() == 4

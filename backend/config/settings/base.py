@@ -6,7 +6,7 @@ differs. Defaults here are the SAFE choice; environments relax them explicitly.
 
 from pathlib import Path
 
-from config.env import env, env_int, env_list
+from config.env import env, env_bool, env_int, env_list
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -31,6 +31,13 @@ INSTALLED_APPS = [
     "apps.places",
     "apps.taxi_routes",
     "apps.assistant",
+    "apps.audit",
+    "apps.pickup_notices",
+    "apps.safety",
+    "apps.reports",
+    "apps.alerts",
+    "apps.staff",
+    "apps.fares",
 ]
 
 MIDDLEWARE = [
@@ -39,6 +46,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Ends revoked sessions and idle staff sessions (docs/features/09-accounts.md).
+    "apps.accounts.middleware.SessionTrackingMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -106,7 +115,30 @@ AUTH_PASSWORD_VALIDATORS = [
 # easily make the browser send it (SameSite=Lax). prod.py adds Secure.
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # 14 days for passengers (staff get shorter: Phase 2 step 3)
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # 14 days for passengers
+# Staff: 30 minutes without activity, 8 hours at most
+# (accounts/middleware.py and accounts/services.start_session).
+STAFF_SESSION_IDLE_S = 30 * 60
+STAFF_SESSION_ABSOLUTE_S = 8 * 60 * 60
+# Password reset links work for 30 minutes (and only once).
+PASSWORD_RESET_TIMEOUT = 30 * 60
+
+# Testing stage: everything works without signing in. Switch on at launch, then only
+# finding ranks, searching places, safety and emergency stay open (roadmap; permissions.py).
+SIGN_IN_REQUIRED = env_bool("SIGN_IN_REQUIRED", False)
+
+# Links in emails point at the app.
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+
+# --- Email (D14): dev sends to Mailpit (nothing leaves your computer); prod uses a provider.
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", default="mailpit")
+EMAIL_PORT = env_int("EMAIL_PORT", 1025)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", False)
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="RankUp <no-reply@rankup.local>")
 
 # The frontend reads the CSRF cookie and sends it back in the X-CSRFToken header,
 # so this one cannot be HttpOnly. It is useless to an attacker on another site.
@@ -125,7 +157,7 @@ X_FRAME_OPTIONS = "DENY"
 
 # --- REST API ------------------------------------------------------------------
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.core.authentication.SessionAuth"],
     # Deny by default: every public endpoint must opt in with AllowAny explicitly.
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
@@ -147,6 +179,15 @@ REST_FRAMEWORK = {
         "geocode": "10/min",
         "assistant": "10/min",
         "assistant_basic": "30/min",
+        "reports_anon": "3/day",
+        "reports_user": "10/day",
+        "alerts_report": "5/hour",
+        "alerts_vote": "30/hour",
+        "taxi_fares": "5/day",
+        "login_ip_email": "5/min",
+        "login_ip": "20/hour",
+        "register": "5/hour",
+        "password_reset": "10/hour",
     },
     # How many reverse proxies (nginx) sit in front of us; used to find the real client IP.
     "NUM_PROXIES": env_int("DJANGO_NUM_PROXIES", 0),

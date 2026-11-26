@@ -84,9 +84,11 @@ export function AssistantChat() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-20 right-4 z-[1150] inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-4 py-3 font-semibold text-white shadow-glow transition hover:from-brand-300 hover:to-brand-500 md:bottom-6 md:right-6"
+          // A small round button on phones so it never covers what you're reading; labelled on wider screens.
+          aria-label="Ask RankUp"
+          className="fixed bottom-[4.75rem] right-3 z-[1150] inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-brand-500 font-semibold text-ink-950 shadow-glass transition hover:bg-brand-400 md:bottom-6 md:right-6 md:h-auto md:w-auto md:px-4 md:py-3"
         >
-          <Bot className="h-5 w-5" aria-hidden="true" /> Ask RankUp
+          <Bot className="h-5 w-5" aria-hidden="true" /> <span className="hidden md:inline">Ask RankUp</span>
         </button>
       )}
 

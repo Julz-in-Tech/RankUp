@@ -6,7 +6,7 @@ import type { MapViewProps } from "./MapView";
 const MapView = lazy(() => import("./MapView"));
 
 /** If the map can't load (slow network, blocked tiles), the list still works. */
-class MapErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class MapErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError() {

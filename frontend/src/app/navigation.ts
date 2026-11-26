@@ -9,6 +9,8 @@ import {
   Shield,
   Siren,
   Smartphone,
+  TriangleAlert,
+  ShieldCheck,
   UserRound,
   Wallet,
   type LucideIcon,
@@ -33,6 +35,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/e-hailing", label: "E-hailing", short: "E-hailing", Icon: Smartphone },
   { to: "/help", label: "Help & FAQ", short: "Help", Icon: CircleHelp },
   { to: "/safety", label: "Safety Centre", short: "Safety", Icon: Shield },
+  { to: "/alerts", label: "Live Alerts", short: "Alerts", Icon: TriangleAlert },
   { to: "/emergency", label: "Emergency Information", short: "Emergency", Icon: Siren },
   { to: "/account", label: "My Account", short: "Account", Icon: UserRound },
 ];
@@ -41,9 +44,14 @@ export const NAV_ITEMS: NavItem[] = [
 export const NAV_GROUPS: { title: string; paths: string[] }[] = [
   { title: "Get around", paths: ["/", "/nearby", "/ranks", "/routes"] },
   { title: "Guides", paths: ["/signals", "/fares", "/walk-trail", "/e-hailing", "/help"] },
-  { title: "Stay safe", paths: ["/safety", "/emergency"] },
+  { title: "Stay safe", paths: ["/safety", "/alerts", "/emergency"] },
 ];
 export const ACCOUNT_PATH = "/account";
 
+/** Shown in the menu only to moderators and admins (the backend checks again). */
+export const ADMIN_ITEM: NavItem = { to: "/admin", label: "Moderation", short: "Moderation", Icon: ShieldCheck };
+
 /** The four most important on the mobile bottom bar; the rest live under "More". */
 export const BOTTOM_NAV = ["/", "/nearby", "/ranks", "/signals"];
+/** On the home map the bottom bar IS the options row, so "Home" gives way to more destinations. */
+export const HOME_BOTTOM_NAV = ["/ranks", "/nearby", "/walk-trail", "/alerts"];

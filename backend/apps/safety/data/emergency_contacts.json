@@ -1,0 +1,34 @@
+{
+  "about": "National emergency numbers for South Africa. Load with: python manage.py import_emergency_contacts. Each number is copied from the cited government page; checked on the date in 'checked_on'. Note: in 2024 the Department of Communications and Digital Technologies proposed moving to 112 as the single emergency number; re-check these when that changes.",
+  "checked_on": "2026-11-12T00:00:00Z",
+  "sources": {
+    "wcg": {
+      "name": "Western Cape Government – \"Know who you can call in an emergency\"",
+      "kind": "official",
+      "url": "https://www.westerncape.gov.za/know-who-you-can-call-emergency"
+    }
+  },
+  "contacts": [
+    {
+      "name": "Police (SAPS Flying Squad)",
+      "phone": "10111",
+      "description": "Crime in progress, or you are in danger.",
+      "sort_order": 1,
+      "source": "wcg"
+    },
+    {
+      "name": "Ambulance",
+      "phone": "10177",
+      "description": "Medical emergencies.",
+      "sort_order": 2,
+      "source": "wcg"
+    },
+    {
+      "name": "Emergency from a cellphone",
+      "phone": "112",
+      "description": "From a cellphone on MTN, Vodacom, Cell C or Telkom. You will be put through to the right emergency service.",
+      "sort_order": 3,
+      "source": "wcg"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ reviewed (its status changed) or deleted.
 """
 
 import json
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
@@ -18,7 +20,7 @@ from django.db import transaction
 from apps.core.models import DataSource
 from apps.core.verification import VerificationStatus
 from apps.places.models import TransportPlace
-from apps.taxi_routes.models import TaxiRoute
+from apps.taxi_routes.models import TaxiFare, TaxiRoute
 
 DEFAULT_FILE = Path(__file__).resolve().parents[2] / "data" / "routes.json"
 IMPORT_STATUS = VerificationStatus.COMMUNITY_REPORTED
@@ -45,7 +47,7 @@ class Command(BaseCommand):
                 defaults={"notes": info.get("notes", "")},
             )
 
-        created = updated = skipped = 0
+        created = updated = skipped = fares = 0
         for item in data["routes"]:
             origin = TransportPlace.objects.filter(external_ref=item["origin_place_ref"]).first()
             if origin is None:
@@ -55,7 +57,7 @@ class Command(BaseCommand):
             if existing and (existing.deleted_at or existing.verification_status != IMPORT_STATUS):
                 skipped += 1
                 continue
-            _, was_created = TaxiRoute.objects.update_or_create(
+            route, was_created = TaxiRoute.objects.update_or_create(
                 external_ref=item["external_ref"],
                 defaults={
                     "origin_place": origin,
@@ -70,10 +72,25 @@ class Command(BaseCommand):
             )
             created += was_created
             updated += not was_created
+            if "fare_rand" in item:
+                # The owner's fare: shown at once, labelled "not confirmed" (D20, D25).
+                TaxiFare.objects.update_or_create(
+                    external_ref=f"{item['external_ref']}:fare:{item['fare_reported_on']}",
+                    defaults={
+                        "origin_place": origin,
+                        "destination_label": item["destination_label"],
+                        "route": route,
+                        "amount": Decimal(str(item["fare_rand"])),
+                        "reported_on": date.fromisoformat(item["fare_reported_on"]),
+                        "source": sources[item["source"]],
+                        "review_status": TaxiFare.Review.APPROVED,
+                    },
+                )
+                fares += 1
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Routes imported: {created} new, {updated} updated, "
-                f"{skipped} left alone (reviewed or deleted by staff)."
+                f"{skipped} left alone (reviewed or deleted by staff); {fares} fares."
             )
         )

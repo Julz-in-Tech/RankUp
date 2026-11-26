@@ -27,6 +27,7 @@ describe("navigation", () => {
       "E-hailing",
       "Help & FAQ",
       "Safety Centre",
+      "Live Alerts",
       "Emergency Information",
       "My Account",
     ]) {
@@ -62,37 +63,72 @@ describe("navigation", () => {
   });
 });
 
-describe("home page", () => {
-  it("does NOT ask for location until the user taps the button", async () => {
-    mockApi(api.categories);
+describe("home page (map)", () => {
+  const ranksApi = (url: URL) =>
+    url.pathname === "/api/v1/places/nearby" ? { body: page([place({ name: "Bree Street Taxi Rank" })]) } : undefined;
+  const mapStatus = () => screen.getByRole("status", { name: "Map status" });
+
+  it("finds you as soon as it opens and shows the ranks around you, with the options bar", async () => {
+    const fetchMock = mockApi(api.categories, ranksApi);
     const getPosition = mockGeolocation({ lat: -26.2, lng: 28.04 });
     renderApp("/");
-    expect(screen.getByRole("heading", { name: /where are you heading/i })).toBeInTheDocument();
-    expect(getPosition).not.toHaveBeenCalled();
-
-    await userEvent.click(screen.getByRole("button", { name: /use my current location/i }));
+    expect(screen.getByTestId("map")).toBeInTheDocument();
+    // Decision D22: the home map asks for the position straight away, with high accuracy.
     expect(getPosition).toHaveBeenCalledTimes(1);
-    // With a location, the app moves to Nearby Transport.
-    expect(await screen.findByRole("heading", { level: 1, name: "Nearby Transport" })).toBeInTheDocument();
+    expect(getPosition.mock.calls[0]?.[2]).toMatchObject({ enableHighAccuracy: true, maximumAge: 0 });
+    await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of you/i));
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/api/v1/places/nearby?lat=-26.2&lng=28.04"), expect.anything()),
+    );
+    // Tablet/desktop: a row of option pills over the map.
+    const options = screen.getByRole("navigation", { name: "Options" });
+    for (const label of ["Taxi Ranks", "Nearby Transport", "Walk Trail", "Live Alerts", "E-hailing"]) {
+      expect(within(options).getByRole("link", { name: label })).toBeInTheDocument();
+    }
+    // Phone: the bottom bar shows destinations instead of a "Home" tab, plus More.
+    const bottomBar = screen.getAllByRole("navigation", { name: "Main" }).at(-1)!;
+    expect(within(bottomBar).getAllByRole("link").map((a) => a.textContent)).toEqual(["Ranks", "Nearby", "Walk Trail", "Alerts"]);
+    expect(within(bottomBar).getByRole("button", { name: "More" })).toBeInTheDocument();
   });
 
-  it("explains what to do when location is denied", async () => {
-    mockApi();
+  it("shows live alerts on the map like Waze, with a Report button", async () => {
+    const alert = {
+      id: "a1",
+      alert_type: "police",
+      alert_type_label: "Police or roadblock ahead",
+      location: { lat: -26.2, lng: 28.04 },
+      reported_at: new Date().toISOString(),
+      last_confirmed_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 3600_000).toISOString(),
+      still_there_count: 2,
+      gone_count: 0,
+      status_label: "Reported by the community – not confirmed",
+      distance_m: 300,
+    };
+    const fetchMock = mockApi(api.categories, ranksApi, (url) => (url.pathname === "/api/v1/alerts" ? { body: [alert] } : undefined));
+    mockGeolocation({ lat: -26.2, lng: 28.04 });
+    renderApp("/");
+    await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 live alert/i));
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/api/v1/alerts?lat=-26.2&lng=28.04"), expect.anything());
+    expect(screen.getByRole("link", { name: /^report$/i })).toHaveAttribute("href", "/alerts");
+  });
+
+  it("falls back to Johannesburg CBD with a friendly message when location is denied", async () => {
+    mockApi(api.categories, ranksApi);
     mockGeolocation("denied");
     renderApp("/");
-    await userEvent.click(screen.getByRole("button", { name: /use my current location/i }));
-    expect(screen.getByText(/location is off\. search for a place instead/i)).toBeInTheDocument();
+    expect(await screen.findByText(/location is off\. search for a place instead/i)).toBeInTheDocument();
+    await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of Johannesburg CBD/i));
+    expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
   });
 
-  it("searching an area remembers it on this device and opens Nearby", async () => {
-    const fetchMock = mockApi(api.areas, api.categories, (url) =>
-      url.pathname === "/api/v1/places/nearby" ? { body: page([place()]) } : undefined,
-    );
+  it("searching an area moves the map there and remembers it on this device", async () => {
+    const fetchMock = mockApi(api.areas, api.categories, ranksApi);
     renderApp("/");
     await userEvent.type(screen.getByRole("combobox", { name: /search for a suburb/i }), "Sow");
     await userEvent.click(await screen.findByRole("option", { name: /soweto/i }));
 
-    expect(await screen.findByRole("heading", { level: 1, name: "Nearby Transport" })).toBeInTheDocument();
+    await waitFor(() => expect(mapStatus()).toHaveTextContent(/taxi ranks? within 10 km of Soweto/i));
     expect(JSON.parse(localStorage.getItem("rankup.recentSearches")!)).toEqual([{ id: "area-soweto", name: "Soweto" }]);
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/api/v1/places/nearby?lat=-26.2485&lng=27.854"), expect.anything()),

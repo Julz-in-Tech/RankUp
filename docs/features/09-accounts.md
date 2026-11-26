@@ -51,4 +51,4 @@ See [api-contracts.md §3–4](../api-contracts.md).
 Registration enumeration-safe; Argon2id hash stored; login lockout → 429; session cookie flags; CSRF missing → 403; reset token single-use and expiry; reset revokes sessions; staff without MFA → 403 on admin endpoints; `PATCH /me {"role":"admin"}` → 400 and role unchanged; user cannot revoke another user's session (404).
 
 ## Status
-Planned
+✅ Backend done · ✅ Frontend done · ✅ Tested (2026-11-26). Built as specified, with the choices in **D24**: Django's reset tokens (no token table), TOTP with an encrypted secret (`cryptography`), safety reports need a **confirmed email**, `SIGN_IN_REQUIRED` switch (off while testing), Mailpit in development. Code: `backend/apps/accounts/` (`services.py`, `mfa.py`, `middleware.py`, `permissions.py`, `views.py`); `frontend/src/features/account/` (`AccountPage.tsx`, `StaffMfa.tsx`, `EmailLinkPages.tsx`, `FirstLoginTour.tsx`) and `frontend/src/api/auth.ts`. The first-login tour (roadmap) shows 5 pop-ups with **Next** and **×**, remembered per account on the device. Not built yet: email change, "log out everywhere" on password *change* only signs out other devices (by design).

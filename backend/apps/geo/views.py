@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import OpenUnlessSignInRequired
 from apps.geo.directions import walking_route
 from apps.geo.geocoding import reverse_geocode
 from apps.geo.selectors import search_areas
@@ -39,7 +40,7 @@ class WalkingDirectionsView(APIView):
     request logs (they are in the query string).
     """
 
-    permission_classes = [AllowAny]
+    permission_classes = [OpenUnlessSignInRequired]
     throttle_scope = "directions"
 
     @extend_schema(parameters=[WalkingDirectionsQuerySerializer], responses=WalkingRouteSerializer)

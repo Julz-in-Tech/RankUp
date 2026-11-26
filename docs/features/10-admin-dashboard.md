@@ -49,4 +49,4 @@ MFA required; short staff sessions; reporter identity visible only in the report
 - Frontend: route guard redirects non-staff; forms validate; the report queue's transition buttons match the allowed transitions.
 
 ## Status
-Planned (Phase 4)
+🟡 First version built (2026-11-26): `/admin` page (`frontend/src/features/admin/AdminPage.tsx`) on the staff API (`backend/apps/staff/`): overview numbers, report queue with transitions, live-alert hiding, publishing safety notices with a source, user roles and blocking (admins only, never your own), audit log (moderators see their own actions). Requires a moderator/admin with two-step verification in this session. Not built yet: editing places/routes/pickup notices in the dashboard (still the developer admin), verification actions on places.

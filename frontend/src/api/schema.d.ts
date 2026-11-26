@@ -4,6 +4,287 @@
  */
 
 export interface paths {
+    "/api/v1/admin/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /admin/alerts — live and recently hidden alerts (last 24 h). */
+        get: operations["v1_admin_alerts_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/alerts/{alert_id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_admin_alerts_hide_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /admin/audit-log — moderators see their own actions, admins see everyone's (D6). */
+        get: operations["v1_admin_audit_log_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /admin/reports?status=submitted — the moderation queue, oldest first. */
+        get: operations["v1_admin_reports_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_admin_reports_retrieve_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reports/{report_id}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /admin/reports/{id}/transition {to_status, note}.
+         *
+         *     409 if the state machine forbids the move.
+         */
+        post: operations["v1_admin_reports_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/safety-notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET/POST /admin/safety-notices.
+         *
+         *     Publish a checked notice (e.g. a confirmed strike), with its source.
+         */
+        get: operations["v1_admin_safety_notices_list"];
+        put?: never;
+        /**
+         * @description GET/POST /admin/safety-notices.
+         *
+         *     Publish a checked notice (e.g. a confirmed strike), with its source.
+         */
+        post: operations["v1_admin_safety_notices_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/safety-notices/{notice_id}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_admin_safety_notices_unpublish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_admin_stats_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/taxi-fares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /admin/taxi-fares?status=pending — passenger fares waiting for review, oldest first. */
+        get: operations["v1_admin_taxi_fares_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/taxi-fares/{fare_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /admin/taxi-fares/{id}/review {decision: approve|reject, note} — audited. */
+        post: operations["v1_admin_taxi_fares_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_admin_users_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description PATCH /admin/users/{id} {role, is_active} — admins only, never their own account. */
+        patch: operations["v1_admin_users_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /alerts — live alerts near a point. POST /alerts — report one (no account needed). */
+        get: operations["v1_alerts_list"];
+        put?: never;
+        /** @description GET /alerts — live alerts near a point. POST /alerts — report one (no account needed). */
+        post: operations["v1_alerts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_id}/votes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /alerts/{id}/votes — "still there" or "gone". */
+        post: operations["v1_alerts_votes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /alerts/types — what can be reported, with the wording passengers see. */
+        get: operations["v1_alerts_types_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/areas/search": {
         parameters: {
             query?: never;
@@ -63,6 +344,207 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/csrf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /auth/csrf — sets the CSRF cookie the app sends back on every change. */
+        get: operations["v1_auth_csrf_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_login_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /auth/mfa/confirm — the first code proves the app works; returns recovery codes ONCE. */
+        post: operations["v1_auth_mfa_confirm_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /auth/mfa/setup — a new secret to add to an authenticator app.
+         *
+         *     It is not active until confirmed.
+         */
+        post: operations["v1_auth_mfa_setup_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /auth/mfa/verify — the code (or a recovery code) after signing in. */
+        post: operations["v1_auth_mfa_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password-reset/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_password_reset_confirm_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password-reset/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_password_reset_request_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_register_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /auth/session — who is signed in, or 401. */
+        get: operations["v1_auth_session_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_verify_email_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_verify_email_resend_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/categories": {
         parameters: {
             query?: never;
@@ -97,6 +579,69 @@ export interface paths {
         get: operations["v1_directions_walking_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ehailing-services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /ehailing-services — for the service filter. */
+        get: operations["v1_ehailing_services_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /fares - every current published fare table, with its source and effective date.
+         *
+         *     Fares are general information (not about any person), so they stay open even
+         *     when SIGN_IN_REQUIRED is on.
+         */
+        get: operations["v1_fares_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fares/taxi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /fares/taxi — approved taxi fares (newest per rank and destination).
+         *     POST /fares/taxi — tell us what you paid; a moderator checks it before it is shown.
+         */
+        get: operations["v1_fares_taxi_list"];
+        put?: never;
+        /**
+         * @description GET /fares/taxi — approved taxi fares (newest per rank and destination).
+         *     POST /fares/taxi — tell us what you paid; a moderator checks it before it is shown.
+         */
+        post: operations["v1_fares_taxi_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -142,6 +687,170 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["v1_me_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["v1_me_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/me/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_me_change_password_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /me/export — everything we hold about you (POPIA). */
+        get: operations["v1_me_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_me_reports_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/saved-places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_me_saved_places_list"];
+        put?: never;
+        post: operations["v1_me_saved_places_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/saved-places/{saved_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1_me_saved_places_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["v1_me_saved_places_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/me/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_me_sessions_list"];
+        put?: never;
+        post?: never;
+        /** @description Sign out every OTHER device. */
+        delete: operations["v1_me_sessions_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1_me_sessions_destroy_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pickup-notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /pickup-notices — near a point (closest first), in an area, or all (newest first). */
+        get: operations["v1_pickup_notices_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pickup-notices/{notice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /pickup-notices/{id} */
+        get: operations["v1_pickup_notices_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/places/{place_id}": {
         parameters: {
             query?: never;
@@ -151,6 +860,23 @@ export interface paths {
         };
         /** @description GET /places/{id} — unpublished or deleted places return 404. */
         get: operations["v1_places_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/places/{place_id}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /places/{id}/routes — routes that start at this rank. */
+        get: operations["v1_places_routes_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -198,10 +924,163 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /reports — a private report for moderators. It is never published as is. */
+        post: operations["v1_reports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/routes/{route_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /routes/{id} */
+        get: operations["v1_routes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/routes/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /routes/search?to_q=Rosebank[&from_lat=&from_lng=] — the route finder.
+         *
+         *     The start point is used for this query only and never stored.
+         */
+        get: operations["v1_routes_search_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/safety/emergency-contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /safety/emergency-contacts — numbers with their source; the user taps to call. */
+        get: operations["v1_safety_emergency_contacts_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/safety/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /safety/notices — current moderated notices, warnings first. */
+        get: operations["v1_safety_notices_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Alert: {
+            /** Format: uuid */
+            readonly id: string;
+            alert_type: components["schemas"]["AlertTypeEnum"];
+            alert_type_label: string;
+            readonly location: {
+                lat: number;
+                lng: number;
+            };
+            /** Format: date-time */
+            reported_at: string;
+            /** Format: date-time */
+            last_confirmed_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            still_there_count?: number;
+            gone_count?: number;
+            readonly status_label: string;
+            readonly distance_m: number | null;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        AlertInputRequest: {
+            alert_type: components["schemas"]["AlertTypeEnum"];
+            location: components["schemas"]["LatLngInputRequest"];
+        };
+        /** @description created=false means the same thing was already reported nearby: your report confirmed it. */
+        AlertReported: {
+            created: boolean;
+            alert: components["schemas"]["Alert"];
+        };
+        AlertType: {
+            code: string;
+            label: string;
+        };
+        /**
+         * @description * `taxi_strike` - Taxi strike or shutdown
+         *     * `protest` - Protest or blockade
+         *     * `road_closed` - Road closed
+         *     * `rank_closed` - Taxi rank closed
+         *     * `no_taxis` - Long wait – few or no taxis
+         *     * `crash` - Crash
+         *     * `flooding` - Flooding
+         *     * `police` - Police or roadblock ahead
+         *     * `unsafe` - Unsafe here – be alert
+         *     * `heavy_traffic` - Heavy traffic
+         * @enum {string}
+         */
+        AlertTypeEnum: "taxi_strike" | "protest" | "road_closed" | "rank_closed" | "no_taxis" | "crash" | "flooding" | "police" | "unsafe" | "heavy_traffic";
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        AlertVoteInputRequest: {
+            vote: components["schemas"]["VoteEnum"];
+        };
         Area: {
             /** Format: uuid */
             readonly id: string;
@@ -232,10 +1111,35 @@ export interface components {
         AssistantStatus: {
             mode: components["schemas"]["ModeEnum"];
         };
+        AuditRow: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly actor: string | null;
+            actor_role?: string;
+            action: string;
+            entity_type: string;
+            entity_id: string;
+            changes?: unknown;
+        };
+        /** @enum {unknown} */
+        BlankEnum: "";
         Category: {
             code: string;
             name: string;
             icon_key: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        ChangePasswordRequest: {
+            current_password: string;
+            new_password: string;
         };
         /**
          * @description Base class for every serializer that reads a request body.
@@ -264,12 +1168,163 @@ export interface components {
          *     * `field_survey` - Field survey
          *     * `community` - Community report
          *     * `research` - Published research
+         *     * `news` - News report
          *     * `dev_fixture` - Development test data
          * @enum {string}
          */
-        DataSourceSummaryKindEnum: "official" | "operator" | "openstreetmap" | "field_survey" | "community" | "research" | "dev_fixture";
+        DataSourceSummaryKindEnum: "official" | "operator" | "openstreetmap" | "field_survey" | "community" | "research" | "news" | "dev_fixture";
+        /**
+         * @description * `approve` - approve
+         *     * `reject` - reject
+         * @enum {string}
+         */
+        DecisionEnum: "approve" | "reject";
+        EhailingService: {
+            code: string;
+            name: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        EmailRequest: {
+            /** Format: email */
+            email: string;
+        };
+        EmergencyContact: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            phone: string;
+            description?: string;
+            region?: string;
+            source: components["schemas"]["DataSourceSummary"];
+            /** Format: date-time */
+            last_verified_at: string;
+        };
+        Fare: {
+            from_label: string;
+            to_label: string;
+            /** Format: double */
+            peak: number;
+            /** Format: double */
+            off_peak: number;
+        };
+        FareOrigin: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        FareReviewRequest: {
+            decision: components["schemas"]["DecisionEnum"];
+            /** @default  */
+            note: string;
+        };
+        FareSubmitted: {
+            /** Format: uuid */
+            id: string;
+            review_status: string;
+            detail: string;
+        };
+        FareTable: {
+            /** Format: uuid */
+            readonly id: string;
+            operator: string;
+            product: string;
+            /** Format: date */
+            effective_from: string;
+            rules?: unknown;
+            source: components["schemas"]["DataSourceSummary"];
+            stations: string[];
+            fares: components["schemas"]["Fare"][];
+        };
         Health: {
             status: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        HideRequest: {
+            reason: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        LatLngInputRequest: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lng: number;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        LoginRequest: {
+            /** Format: email */
+            email: string;
+            password: string;
+        };
+        /**
+         * @description Staff must still pass MFA (`mfa_required`).
+         *
+         *     `mfa_setup_required` means they must enrol first.
+         */
+        LoginResult: {
+            mfa_required: boolean;
+            mfa_setup_required: boolean;
+            user: components["schemas"]["SessionUser"];
+        };
+        Message: {
+            detail: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        MfaCodeRequest: {
+            code?: string;
+            recovery_code?: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        MfaConfirmRequest: {
+            code: string;
+        };
+        MfaSetup: {
+            /** @description Type this into your authenticator app if you can't scan. */
+            secret: string;
+            /** @description Open or scan this to add RankUp to an authenticator app. */
+            otpauth_url: string;
         };
         /**
          * @description * `ai` - ai
@@ -277,6 +1332,32 @@ export interface components {
          * @enum {string}
          */
         ModeEnum: "ai" | "basic";
+        /** @description A user's own report: status only, never moderator notes (features/08). */
+        MyReport: {
+            /** Format: uuid */
+            id: string;
+            report_type: string;
+            report_type_label: string;
+            description: string;
+            status: string;
+            status_label: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        /**
+         * @description * `safety_notice` - Safety notice
+         *     * `unsafe_pickup` - Unsafe pickup point
+         *     * `disruption` - Disruption
+         *     * `guidance` - Guidance
+         * @enum {string}
+         */
+        NoticeTypeB3aEnum: "safety_notice" | "unsafe_pickup" | "disruption" | "guidance";
+        PaginatedAuditList: {
+            count: number;
+            page: number;
+            page_size: number;
+            results: components["schemas"]["AuditRow"][];
+        };
         /** @description Response shape of the paginated place endpoints (for the API schema). */
         PaginatedPlaceList: {
             count: number;
@@ -284,6 +1365,73 @@ export interface components {
             page_size: number;
             results: components["schemas"]["Place"][];
         };
+        PaginatedStaffReportList: {
+            count: number;
+            page: number;
+            page_size: number;
+            results: components["schemas"]["StaffReport"][];
+        };
+        PaginatedStaffUserList: {
+            count: number;
+            page: number;
+            page_size: number;
+            results: components["schemas"]["StaffUser"][];
+        };
+        /** @description Only the display name can be changed here (role and email never: mass-assignment). */
+        PatchedProfileUpdateRequest: {
+            display_name?: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        PatchedSavedPlaceUpdateRequest: {
+            label?: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        PatchedUserUpdateRequest: {
+            role?: components["schemas"]["Role8ddEnum"];
+            is_active?: boolean;
+        };
+        PickupNotice: {
+            /** Format: uuid */
+            readonly id: string;
+            notice_type: components["schemas"]["PickupNoticeNoticeTypeEnum"];
+            notice_type_label: string;
+            title: string;
+            description: string;
+            alternative_pickup?: string;
+            place: components["schemas"]["PlaceRef"] | null;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+            services: components["schemas"]["EhailingService"][];
+            /** Format: date-time */
+            reported_at: string;
+            /** Format: date-time */
+            expires_at?: string | null;
+            readonly distance_m: number | null;
+            readonly verification: components["schemas"]["Verification"];
+        };
+        /**
+         * @description * `official_restriction` - Official restriction
+         *     * `verified_access_rule` - Access rule (verified)
+         *     * `temporary_disruption` - Temporary disruption
+         *     * `reported_dispute` - Reported issue – check before you go
+         *     * `unverified_report` - Unconfirmed report
+         * @enum {string}
+         */
+        PickupNoticeNoticeTypeEnum: "official_restriction" | "verified_access_rule" | "temporary_disruption" | "reported_dispute" | "unverified_report";
         Place: {
             /** Format: uuid */
             readonly id: string;
@@ -296,7 +1444,7 @@ export interface components {
                 lng: number;
             } | null;
             readonly distance_m: number | null;
-            status?: components["schemas"]["StatusEnum"];
+            status?: components["schemas"]["StatusC62Enum"];
             readonly verification: components["schemas"]["Verification"];
         };
         PlaceDetail: {
@@ -311,30 +1459,408 @@ export interface components {
                 lng: number;
             } | null;
             readonly distance_m: number | null;
-            status?: components["schemas"]["StatusEnum"];
+            status?: components["schemas"]["StatusC62Enum"];
             readonly verification: components["schemas"]["Verification"];
             description?: string;
             operating_hours?: unknown;
             contact_phone?: string;
             website?: string;
         };
+        PlaceRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        RecoveryCodes: {
+            recovery_codes: string[];
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        RegisterRequest: {
+            /** Format: email */
+            email: string;
+            password: string;
+            display_name?: string;
+        };
+        ReportCreated: {
+            /** Format: uuid */
+            id: string;
+            status: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        ReportInputRequest: {
+            report_type: components["schemas"]["ReportTypeEnum"];
+            target_type?: components["schemas"]["TargetTypeEnum"];
+            /** Format: uuid */
+            target_id?: string;
+            description: string;
+            location?: components["schemas"]["LatLngInputRequest"];
+        };
+        /**
+         * @description * `wrong_rank_info` - Wrong taxi rank information
+         *     * `wrong_route_info` - Wrong route information
+         *     * `wrong_signal_info` - Wrong hand-signal information
+         *     * `pickup_dispute` - E-hailing pickup problem
+         *     * `unsafe_location` - Unsafe location
+         *     * `suspicious_activity` - Suspicious activity
+         *     * `harassment` - Harassment
+         *     * `other` - Something else
+         * @enum {string}
+         */
+        ReportTypeEnum: "wrong_rank_info" | "wrong_route_info" | "wrong_signal_info" | "pickup_dispute" | "unsafe_location" | "suspicious_activity" | "harassment" | "other";
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        ResetConfirmRequest: {
+            uid: string;
+            token: string;
+            new_password: string;
+        };
         ReverseGeocode: {
             label: string;
             attribution: string;
         };
         /**
-         * @description * `user` - user
-         *     * `assistant` - assistant
+         * @description * `pending` - Waiting for review
+         *     * `approved` - Approved
+         *     * `rejected` - Rejected
          * @enum {string}
          */
-        RoleEnum: "user" | "assistant";
+        ReviewStatusEnum: "pending" | "approved" | "rejected";
+        /**
+         * @description * `user` - Passenger
+         *     * `moderator` - Moderator
+         *     * `admin` - Administrator
+         * @enum {string}
+         */
+        Role8ddEnum: "user" | "moderator" | "admin";
+        Route: {
+            /** Format: uuid */
+            readonly id: string;
+            origin: components["schemas"]["RouteOrigin"];
+            destination_label: string;
+            destination_area?: string | null;
+            direction_notes?: string;
+            passenger_instructions?: string;
+            /** @description From the start point to the rank. */
+            readonly distance_m: number | null;
+            readonly note: string;
+            readonly fare: components["schemas"]["RouteFare"] | null;
+            readonly verification: components["schemas"]["Verification"];
+        };
+        RouteFare: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            reported_on: string;
+            source: string;
+            readonly status_label: string;
+        };
+        RouteOrigin: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            address_text?: string;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+        };
+        SafetyNotice: {
+            /** Format: uuid */
+            readonly id: string;
+            notice_type: components["schemas"]["NoticeTypeB3aEnum"];
+            notice_type_label: string;
+            severity?: components["schemas"]["SeverityEnum"];
+            severity_label: string;
+            title: string;
+            body: string;
+            area?: string | null;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+            /** Format: date-time */
+            valid_from: string;
+            /** Format: date-time */
+            valid_until?: string | null;
+            readonly verification: components["schemas"]["Verification"];
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        SafetyNoticeInputRequest: {
+            notice_type: components["schemas"]["NoticeTypeB3aEnum"];
+            severity: components["schemas"]["SeverityEnum"];
+            title: string;
+            body: string;
+            /** @description Where this comes from, e.g. 'SANTACO Gauteng statement, 26 Nov 2026'. */
+            source_name: string;
+            source_url?: string;
+            /** Format: double */
+            lat?: number;
+            /** Format: double */
+            lng?: number;
+            /** Format: date-time */
+            valid_until?: string | null;
+        };
+        SavedPlace: {
+            /** Format: uuid */
+            readonly id: string;
+            label: string;
+            readonly place: components["schemas"]["_NamedRef"] | null;
+            readonly area: components["schemas"]["_NamedRef"] | null;
+            readonly location: components["schemas"]["_Point"] | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        SavedPlaceInputRequest: {
+            label: string;
+            /** Format: uuid */
+            place_id?: string;
+            /** Format: uuid */
+            area_id?: string;
+        };
+        Session: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            last_seen_at: string;
+            user_agent_summary?: string;
+            ip_prefix?: string;
+            readonly current: boolean;
+        };
+        SessionUser: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: email */
+            email: string;
+            display_name?: string;
+            role?: components["schemas"]["Role8ddEnum"];
+            readonly email_verified: boolean;
+            mfa_enabled?: boolean;
+            readonly mfa_verified: boolean;
+        };
+        /**
+         * @description * `info` - Info
+         *     * `caution` - Caution
+         *     * `warning` - Warning
+         * @enum {string}
+         */
+        SeverityEnum: "info" | "caution" | "warning";
+        StaffAlert: {
+            /** Format: uuid */
+            readonly id: string;
+            alert_type: components["schemas"]["AlertTypeEnum"];
+            alert_type_label: string;
+            readonly location: {
+                lat: number;
+                lng: number;
+            };
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            last_confirmed_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            still_there_count?: number;
+            gone_count?: number;
+            /** Format: date-time */
+            hidden_at?: string | null;
+            hidden_reason?: string;
+        };
+        StaffReport: {
+            /** Format: uuid */
+            readonly id: string;
+            report_type: components["schemas"]["ReportTypeEnum"];
+            report_type_label: string;
+            status?: components["schemas"]["StatusE05Enum"];
+            status_label: string;
+            description: string;
+            target_type?: components["schemas"]["TargetTypeEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: uuid */
+            target_id?: string | null;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+            readonly reporter_email: string | null;
+            resolution_note?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            resolved_at?: string | null;
+            readonly events: unknown[];
+        };
+        StaffSafetyNotice: {
+            /** Format: uuid */
+            readonly id: string;
+            notice_type: components["schemas"]["NoticeTypeB3aEnum"];
+            severity?: components["schemas"]["SeverityEnum"];
+            title: string;
+            body: string;
+            source: string;
+            readonly location: {
+                lat: number;
+                lng: number;
+            } | null;
+            /** Format: date-time */
+            valid_from: string;
+            /** Format: date-time */
+            valid_until?: string | null;
+            is_published?: boolean;
+        };
+        StaffTaxiFare: {
+            /** Format: uuid */
+            readonly id: string;
+            origin: string;
+            destination_label: string;
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            reported_on: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            review_status?: components["schemas"]["ReviewStatusEnum"];
+            review_note?: string;
+            readonly reporter_email: string | null;
+            readonly has_route: boolean;
+        };
+        StaffUser: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: email */
+            email: string;
+            display_name?: string;
+            role?: components["schemas"]["Role8ddEnum"];
+            is_active?: boolean;
+            mfa_enabled?: boolean;
+            /** Format: date-time */
+            email_verified_at?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        Stats: {
+            reports_waiting: number;
+            reports_in_review: number;
+            reports_last_7_days: number;
+            live_alerts: number;
+            alerts_hidden_last_7_days: number;
+            users: number;
+            fares_waiting: number;
+        };
         /**
          * @description * `active` - Open
          *     * `temporarily_closed` - Temporarily closed
          *     * `closed` - Closed
          * @enum {string}
          */
-        StatusEnum: "active" | "temporarily_closed" | "closed";
+        StatusC62Enum: "active" | "temporarily_closed" | "closed";
+        /**
+         * @description * `submitted` - Submitted
+         *     * `in_review` - In review
+         *     * `accepted` - Accepted
+         *     * `rejected` - Rejected
+         *     * `duplicate` - Duplicate
+         * @enum {string}
+         */
+        StatusE05Enum: "submitted" | "in_review" | "accepted" | "rejected" | "duplicate";
+        /**
+         * @description * `place` - Place
+         *     * `route` - Route
+         *     * `pickup_notice` - Pickup notice
+         *     * `safety_notice` - Safety notice
+         *     * `alert` - Live alert
+         * @enum {string}
+         */
+        TargetTypeEnum: "place" | "route" | "pickup_notice" | "safety_notice" | "alert";
+        TaxiFare: {
+            /** Format: uuid */
+            readonly id: string;
+            origin: components["schemas"]["FareOrigin"];
+            destination_label: string;
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            reported_on: string;
+            source: string;
+            readonly status_label: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        TaxiFareInputRequest: {
+            /** Format: uuid */
+            origin_place_id: string;
+            destination: string;
+            /** Format: decimal */
+            amount: string;
+        };
+        /**
+         * @description * `submitted` - Submitted
+         *     * `in_review` - In review
+         *     * `accepted` - Accepted
+         *     * `rejected` - Rejected
+         *     * `duplicate` - Duplicate
+         * @enum {string}
+         */
+        ToStatusEnum: "submitted" | "in_review" | "accepted" | "rejected" | "duplicate";
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        TokenRequest: {
+            token: string;
+        };
+        /**
+         * @description Base class for every serializer that reads a request body.
+         *
+         *     Any field the client sends that is not a writable field on the serializer is
+         *     rejected with 400 instead of silently ignored. This blocks mass assignment
+         *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+         */
+        TransitionRequest: {
+            to_status: components["schemas"]["ToStatusEnum"];
+            /** @default  */
+            note: string;
+            /** Format: uuid */
+            duplicate_of?: string;
+        };
         /**
          * @description The `verification` object included in every transport record.
          *
@@ -349,6 +1875,12 @@ export interface components {
             is_stale: boolean;
             is_dev_fixture: boolean;
         };
+        /**
+         * @description * `still_there` - Still there
+         *     * `gone` - Gone
+         * @enum {string}
+         */
+        VoteEnum: "still_there" | "gone";
         WalkingRoute: {
             distance_m: number;
             duration_s: number;
@@ -364,8 +1896,19 @@ export interface components {
          *     (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
          */
         _MessageRequest: {
-            role: components["schemas"]["RoleEnum"];
+            role: components["schemas"]["_MessageRoleEnum"];
             content: string;
+        };
+        /**
+         * @description * `user` - user
+         *     * `assistant` - assistant
+         * @enum {string}
+         */
+        _MessageRoleEnum: "user" | "assistant";
+        _NamedRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
         };
         _PlaceLink: {
             id: string;
@@ -404,6 +1947,402 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    v1_admin_alerts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffAlert"][];
+                };
+            };
+        };
+    };
+    v1_admin_alerts_hide_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffAlert"];
+                };
+            };
+        };
+    };
+    v1_admin_audit_log_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAuditList"];
+                };
+            };
+        };
+    };
+    v1_admin_reports_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStaffReportList"];
+                };
+            };
+        };
+    };
+    v1_admin_reports_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffReport"];
+                };
+            };
+        };
+    };
+    v1_admin_reports_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffReport"];
+                };
+            };
+        };
+    };
+    v1_admin_safety_notices_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffSafetyNotice"][];
+                };
+            };
+        };
+    };
+    v1_admin_safety_notices_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SafetyNoticeInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffSafetyNotice"];
+                };
+            };
+        };
+    };
+    v1_admin_safety_notices_unpublish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffSafetyNotice"];
+                };
+            };
+        };
+    };
+    v1_admin_stats_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Stats"];
+                };
+            };
+        };
+    };
+    v1_admin_taxi_fares_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTaxiFare"][];
+                };
+            };
+        };
+    };
+    v1_admin_taxi_fares_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fare_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FareReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffTaxiFare"];
+                };
+            };
+        };
+    };
+    v1_admin_users_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStaffUserList"];
+                };
+            };
+        };
+    };
+    v1_admin_users_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedUserUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUser"];
+                };
+            };
+        };
+    };
+    v1_alerts_list: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+                radius_m?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"][];
+                };
+            };
+        };
+    };
+    v1_alerts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertReported"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertReported"];
+                };
+            };
+        };
+    };
+    v1_alerts_votes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertVoteInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"];
+                };
+            };
+        };
+    };
+    v1_alerts_types_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertType"][];
+                };
+            };
+        };
+    };
     v1_areas_search_list: {
         parameters: {
             query: {
@@ -467,6 +2406,262 @@ export interface operations {
             };
         };
     };
+    v1_auth_csrf_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_auth_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResult"];
+                };
+            };
+        };
+    };
+    v1_auth_logout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_auth_mfa_confirm_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaConfirmRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryCodes"];
+                };
+            };
+        };
+    };
+    v1_auth_mfa_setup_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaSetup"];
+                };
+            };
+        };
+    };
+    v1_auth_mfa_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MfaCodeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUser"];
+                };
+            };
+        };
+    };
+    v1_auth_password_reset_confirm_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetConfirmRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_auth_password_reset_request_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_auth_register_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_auth_session_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUser"];
+                };
+            };
+        };
+    };
+    v1_auth_verify_email_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_auth_verify_email_resend_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
     v1_categories_list: {
         parameters: {
             query?: never;
@@ -506,6 +2701,90 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WalkingRoute"];
+                };
+            };
+        };
+    };
+    v1_ehailing_services_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EhailingService"][];
+                };
+            };
+        };
+    };
+    v1_fares_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FareTable"][];
+                };
+            };
+        };
+    };
+    v1_fares_taxi_list: {
+        parameters: {
+            query?: {
+                origin_place_id?: string;
+                /** @description Destination, e.g. Sandton */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxiFare"][];
+                };
+            };
+        };
+    };
+    v1_fares_taxi_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxiFareInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FareSubmitted"];
                 };
             };
         };
@@ -551,6 +2830,327 @@ export interface operations {
             };
         };
     };
+    v1_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUser"];
+                };
+            };
+        };
+    };
+    v1_me_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_me_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProfileUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUser"];
+                };
+            };
+        };
+    };
+    v1_me_change_password_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+        };
+    };
+    v1_me_export_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    v1_me_reports_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyReport"][];
+                };
+            };
+        };
+    };
+    v1_me_saved_places_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedPlace"][];
+                };
+            };
+        };
+    };
+    v1_me_saved_places_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedPlaceInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedPlace"];
+                };
+            };
+        };
+    };
+    v1_me_saved_places_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                saved_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_me_saved_places_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                saved_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSavedPlaceUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedPlace"];
+                };
+            };
+        };
+    };
+    v1_me_sessions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"][];
+                };
+            };
+        };
+    };
+    v1_me_sessions_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_me_sessions_destroy_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_pickup_notices_list: {
+        parameters: {
+            query?: {
+                area_id?: string;
+                lat?: number;
+                lng?: number;
+                radius_m?: number;
+                service?: string;
+                /**
+                 * @description * `official_restriction` - Official restriction
+                 *     * `verified_access_rule` - Access rule (verified)
+                 *     * `temporary_disruption` - Temporary disruption
+                 *     * `reported_dispute` - Reported issue – check before you go
+                 *     * `unverified_report` - Unconfirmed report
+                 */
+                type?: "official_restriction" | "verified_access_rule" | "temporary_disruption" | "reported_dispute" | "unverified_report";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PickupNotice"][];
+                };
+            };
+        };
+    };
+    v1_pickup_notices_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PickupNotice"];
+                };
+            };
+        };
+    };
     v1_places_retrieve: {
         parameters: {
             query?: never;
@@ -568,6 +3168,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlaceDetail"];
+                };
+            };
+        };
+    };
+    v1_places_routes_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Route"][];
                 };
             };
         };
@@ -621,6 +3242,117 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedPlaceList"];
+                };
+            };
+        };
+    };
+    v1_reports_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportCreated"];
+                };
+            };
+        };
+    };
+    v1_routes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                route_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Route"];
+                };
+            };
+        };
+    };
+    v1_routes_search_list: {
+        parameters: {
+            query: {
+                from_lat?: number;
+                from_lng?: number;
+                radius_m?: number;
+                to_q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Route"][];
+                };
+            };
+        };
+    };
+    v1_safety_emergency_contacts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmergencyContact"][];
+                };
+            };
+        };
+    };
+    v1_safety_notices_list: {
+        parameters: {
+            query?: {
+                area_id?: string;
+                lat?: number;
+                lng?: number;
+                radius_m?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SafetyNotice"][];
                 };
             };
         };

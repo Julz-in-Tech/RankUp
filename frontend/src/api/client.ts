@@ -54,14 +54,46 @@ function csrfToken(): string | undefined {
     ?.split("=")[1];
 }
 
-export function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
-  const token = csrfToken();
+/**
+ * Django only accepts a change (POST, PATCH, DELETE) from a signed-in browser when it
+ * carries the CSRF cookie's value in a header. The cookie is set by GET /auth/csrf,
+ * fetched once the first time a change is made.
+ */
+async function ensureCsrf(): Promise<string | undefined> {
+  if (!csrfToken()) {
+    try {
+      await fetch(buildUrl("/auth/csrf"), { credentials: "same-origin", headers: { Accept: "application/json" } });
+    } catch {
+      // Offline: the request below will fail with a clear message anyway.
+    }
+  }
+  return csrfToken();
+}
+
+async function write<T>(method: "POST" | "PATCH" | "DELETE", path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const token = await ensureCsrf();
   return send<T>(buildUrl(path), {
-    method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json", ...(token ? { "X-CSRFToken": token } : {}) },
-    body: JSON.stringify(body),
+    method,
+    headers: {
+      Accept: "application/json",
+      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(token ? { "X-CSRFToken": token } : {}),
+    },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
     signal,
   });
+}
+
+export function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  return write<T>("POST", path, body, signal);
+}
+
+export function apiPatch<T>(path: string, body: unknown): Promise<T> {
+  return write<T>("PATCH", path, body);
+}
+
+export function apiDelete<T = null>(path: string, body?: unknown): Promise<T> {
+  return write<T>("DELETE", path, body);
 }
 
 async function send<T>(url: string, init: RequestInit): Promise<T> {
@@ -73,6 +105,7 @@ async function send<T>(url: string, init: RequestInit): Promise<T> {
     throw new ApiError(0, "network_error", messageFor(0));
   }
 
+  if (response.status === 204) return null as T;
   if (response.ok) return (await response.json()) as T;
 
   let type = "error";
@@ -86,7 +119,8 @@ async function send<T>(url: string, init: RequestInit): Promise<T> {
   } catch {
     // Not JSON (e.g. a proxy error page). Use the generic message.
   }
-  // Our "service unavailable" details are written for passengers ("The assistant isn't switched on yet.").
-  const message = response.status === 503 && detail ? detail : messageFor(response.status);
+  // Some details are written for people and are the most useful thing to show:
+  // "service unavailable" explanations, sign-in and permission messages, and conflicts.
+  const message = [401, 403, 409, 503].includes(response.status) && detail ? detail : messageFor(response.status);
   throw new ApiError(response.status, type, message, fieldErrors);
 }

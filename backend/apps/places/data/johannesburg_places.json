@@ -103,6 +103,20 @@
       "source": "openstreetmap"
     },
     {
+      "external_ref": "osm:way/787960880",
+      "lat": -26.107895,
+      "lng": 28.056856,
+      "description": "",
+      "address_text": "West Street, Sandown, Sandton",
+      "aliases": [
+        "Sandton station",
+        "Sandton Gautrain"
+      ],
+      "name": "Sandton Gautrain Station",
+      "category": "gautrain_station",
+      "source": "openstreetmap"
+    },
+    {
       "external_ref": "osm:way/1558084337",
       "name": "Arthol Square Bus Station (Rea Vaya)",
       "category": "bus_station",
@@ -525,6 +539,20 @@
         "Enkomeni rank"
       ],
       "description": "We know this rank exists but haven't mapped where it is yet. Ask locally before you travel.",
+      "source": "placeholder"
+    },
+    {
+      "external_ref": "rankup:placeholder:wanderers-bus-terminal",
+      "name": "Wanderers Bus Terminal",
+      "category": "long_distance_bus_terminal",
+      "lat": null,
+      "lng": null,
+      "address_text": "Wanderers Street area, Johannesburg CBD",
+      "aliases": [
+        "Wanderers bus terminal",
+        "Wanderers long-distance"
+      ],
+      "description": "Long-distance departures reported by the RankUp team. We haven't mapped exactly where it is yet. Ask locally before you travel.",
       "source": "placeholder"
     }
   ]

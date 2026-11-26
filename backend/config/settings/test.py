@@ -9,4 +9,7 @@ ALLOWED_HOSTS = ["testserver"]
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
 ALLOW_DEV_FIXTURES = True
+
+# Emails are kept in memory (django.core.mail.outbox) instead of being sent.
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 ENABLE_API_DOCS = True

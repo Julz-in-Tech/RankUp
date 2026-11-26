@@ -2,10 +2,33 @@
  * TanStack Query hooks: one per endpoint. They handle caching, loading and
  * error states, so components just read { data, isPending, error }.
  */
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { apiGet } from "./client";
-import type { Area, Category, LatLng, PaginatedPlaceList, PlaceDetail, ReverseGeocode, WalkingRoute } from "./types";
+import { apiGet, apiPost } from "./client";
+import type {
+  Alert,
+  AlertInput,
+  AlertReported,
+  AlertTypeOption,
+  AlertVote,
+  Area,
+  Category,
+  EhailingService,
+  EmergencyContact,
+  FareSubmitted,
+  FareTable,
+  LatLng,
+  PaginatedPlaceList,
+  PickupNotice,
+  PlaceDetail,
+  ReportCreated,
+  ReportInput,
+  ReverseGeocode,
+  Route,
+  SafetyNotice,
+  TaxiFare,
+  WalkingRoute,
+} from "./types";
 
 /** The server never returns more than 50 per page. */
 export const MAX_PAGE_SIZE = 50;
@@ -108,5 +131,129 @@ export function useAddress(point: LatLng | null) {
     staleTime: Infinity,
     gcTime: 10 * 60 * 1000,
     retry: false,
+  });
+}
+
+// --- Routes (features/04) -------------------------------------------------------------
+
+/** Taxi routes to a destination; with a start point, only from ranks nearby (closest first). */
+export function useRouteSearch(to: string, from: LatLng | null) {
+  const q = to.trim();
+  return useQuery({
+    queryKey: ["routes", q, from?.lat, from?.lng],
+    queryFn: ({ signal }) =>
+      apiGet<Route[]>("/routes/search", { to_q: q, from_lat: from?.lat, from_lng: from?.lng }, signal),
+    enabled: q.length >= 2,
+  });
+}
+
+// --- E-hailing pickup notices (features/06) ---------------------------------------------
+
+export function usePickupNotices(origin: LatLng | null, service: string) {
+  return useQuery({
+    queryKey: ["pickup-notices", origin?.lat, origin?.lng, service],
+    queryFn: ({ signal }) =>
+      apiGet<PickupNotice[]>(
+        "/pickup-notices",
+        { lat: origin?.lat, lng: origin?.lng, radius_m: origin ? 20_000 : undefined, service: service || undefined },
+        signal,
+      ),
+  });
+}
+
+export function useEhailingServices() {
+  return useQuery({
+    queryKey: ["ehailing-services"],
+    queryFn: ({ signal }) => apiGet<EhailingService[]>("/ehailing-services", undefined, signal),
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+// --- Safety centre (features/07) --------------------------------------------------------
+
+export function useSafetyNotices(origin: LatLng | null) {
+  return useQuery({
+    queryKey: ["safety-notices", origin?.lat, origin?.lng],
+    queryFn: ({ signal }) =>
+      apiGet<SafetyNotice[]>("/safety/notices", { lat: origin?.lat, lng: origin?.lng }, signal),
+  });
+}
+
+export function useEmergencyContacts() {
+  return useQuery({
+    queryKey: ["emergency-contacts"],
+    queryFn: ({ signal }) => apiGet<EmergencyContact[]>("/safety/emergency-contacts", undefined, signal),
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+// --- Reports (features/08) --------------------------------------------------------------
+
+export function useSubmitReport() {
+  return useMutation({ mutationFn: (report: ReportInput) => apiPost<ReportCreated>("/reports", report) });
+}
+
+// --- Live alerts (features/17, D21) -----------------------------------------------------
+
+export const ALERTS_RADIUS_M = 15_000;
+
+/** Live alerts near a point. Refreshed every minute while the page is open, like a traffic app. */
+export function useAlerts(origin: LatLng | null) {
+  return useQuery({
+    queryKey: ["alerts", origin?.lat, origin?.lng],
+    queryFn: ({ signal }) =>
+      apiGet<Alert[]>("/alerts", { lat: origin!.lat, lng: origin!.lng, radius_m: ALERTS_RADIUS_M }, signal),
+    enabled: origin !== null,
+    refetchInterval: 60_000,
+  });
+}
+
+export function useAlertTypes() {
+  return useQuery({
+    queryKey: ["alert-types"],
+    queryFn: ({ signal }) => apiGet<AlertTypeOption[]>("/alerts/types", undefined, signal),
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+export function useReportAlert() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (alert: AlertInput) => apiPost<AlertReported>("/alerts", alert),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["alerts"] }),
+  });
+}
+
+export function useVoteOnAlert() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, vote }: { id: string; vote: AlertVote }) => apiPost<Alert>(`/alerts/${id}/votes`, { vote }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["alerts"] }),
+  });
+}
+
+// --- Fares (features/19) ----------------------------------------------------------------
+
+export function useFares() {
+  return useQuery({
+    queryKey: ["fares"],
+    queryFn: ({ signal }) => apiGet<FareTable[]>("/fares", undefined, signal),
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+/** Approved minibus-taxi fares (D25), optionally filtered by destination. */
+export function useTaxiFares(destination: string) {
+  const q = destination.trim();
+  return useQuery({
+    queryKey: ["taxi-fares", q],
+    queryFn: ({ signal }) => apiGet<TaxiFare[]>("/fares/taxi", { q: q || undefined }, signal),
+  });
+}
+
+export function useSubmitTaxiFare() {
+  return useMutation({
+    mutationFn: (body: { origin_place_id: string; destination: string; amount: string }) =>
+      apiPost<FareSubmitted>("/fares/taxi", body),
   });
 }

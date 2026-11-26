@@ -17,7 +17,8 @@ type Handler = (url: URL) => { status?: number; body: unknown } | undefined;
 
 /** Fake the backend: each handler gets the request URL and may return a response. */
 export function mockApi(...handlers: Handler[]) {
-  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+  // Typed like fetch (input, init) so tests can inspect a request's method and body.
+  const fetchMock = vi.fn<(input: RequestInfo | URL, init?: RequestInit) => Promise<Response>>(async (input) => {
     const url = new URL(String(input), "http://localhost");
     for (const handler of handlers) {
       const result = handler(url);
@@ -36,7 +37,10 @@ export function mockApi(...handlers: Handler[]) {
 
 /** Fake browser geolocation. */
 export function mockGeolocation(result: { lat: number; lng: number } | "denied") {
-  const getCurrentPosition = vi.fn((success: PositionCallback, failure?: PositionErrorCallback) => {
+  // Typed like the real API, so tests can also inspect the options a page asked for.
+  const getCurrentPosition = vi.fn<
+    (success: PositionCallback, failure?: PositionErrorCallback, options?: PositionOptions) => void
+  >((success, failure) => {
     if (result === "denied") {
       failure?.({ code: 1, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: "denied" } as GeolocationPositionError);
     } else {

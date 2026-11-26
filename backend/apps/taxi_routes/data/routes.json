@@ -1,9 +1,9 @@
 {
-  "about": "Taxi routes for RankUp. Load with: python manage.py import_routes. Routes are matched to ranks by the rank's external_ref (load places first with import_places). Re-running updates routes by external_ref and never touches a route staff have reviewed or deleted.",
+  "about": "Taxi routes for RankUp. Load with: python manage.py import_routes. Routes are matched to ranks by the rank's external_ref (load places first with import_places). Re-running updates routes by external_ref and never touches a route staff have reviewed or deleted. fare_rand is the fare the owner reported on fare_reported_on; it is shown labelled 'not confirmed' (D20).",
   "sources": {
     "owner": {
       "name": "RankUp team – routes reported by the project owner (not yet confirmed)",
-      "notes": "Provided by the project owner on 2026-11-03. Shown labelled 'not confirmed' until checked at the rank (decision D20)."
+      "notes": "Provided by the project owner on 2026-11-03 (Rosebank routes) and 2026-11-26 (routes and fares). Shown labelled 'not confirmed' until checked at the rank (decision D20)."
     }
   },
   "routes": [
@@ -18,8 +18,100 @@
       "external_ref": "rankup:owner:noord-to-rosebank",
       "origin_place_ref": "osm:way/235100008",
       "destination_label": "Rosebank",
-      "passenger_instructions": "Ask a rank marshal which queue goes to Rosebank, and confirm the destination with the driver before you get in.",
-      "source": "owner"
+      "passenger_instructions": "Ask a rank marshal which queue goes to Rosebank, and confirm the destination and fare with the driver before you get in.",
+      "source": "owner",
+      "fare_rand": 19,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:bree-to-honeydew",
+      "origin_place_ref": "osm:node/7886257586",
+      "destination_label": "Honeydew",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Honeydew, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 23,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:wanderers-to-krugersdorp",
+      "origin_place_ref": "osm:way/1566814304",
+      "destination_label": "Krugersdorp",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Krugersdorp, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 26,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:wanderers-terminal-to-groblersdal",
+      "origin_place_ref": "rankup:placeholder:wanderers-bus-terminal",
+      "destination_label": "Groblersdal (Limpopo)",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Groblersdal (Limpopo), and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 270,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:bree-to-cresta",
+      "origin_place_ref": "osm:node/7886257586",
+      "destination_label": "Cresta",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Cresta, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 20,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-sandton",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Sandton",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Sandton, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 22,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-midrand",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Midrand",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Midrand, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 26,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-pretoria",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Pretoria",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Pretoria, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 50,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-centurion",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Centurion",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Centurion, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 45,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-eastgate",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Eastgate",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Eastgate, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 19,
+      "fare_reported_on": "2026-11-26"
+    },
+    {
+      "external_ref": "rankup:owner:noord-to-bryanston",
+      "origin_place_ref": "osm:way/235100008",
+      "destination_label": "Bryanston",
+      "source": "owner",
+      "passenger_instructions": "Ask a rank marshal which queue goes to Bryanston, and confirm the destination and fare with the driver before you get in.",
+      "fare_rand": 22,
+      "fare_reported_on": "2026-11-26"
     }
   ]
 }

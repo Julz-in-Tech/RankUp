@@ -30,15 +30,9 @@ services:
     region: frankfurt
     dockerContext: ./backend
     dockerfilePath: ./backend/Dockerfile
-    # Free instances can't run a separate pre-deploy step, so each start:
-    # 1. applies migrations, 2. (re)loads the real places and reported routes (safe to repeat),
-    # 3. refuses to start if any test data exists, 4. starts the web server.
-    dockerCommand: >-
-      sh -c "python manage.py migrate --noinput
-      && python manage.py import_places
-      && python manage.py import_routes
-      && python manage.py assert_no_dev_fixtures
-      && exec gunicorn config.wsgi:application -c gunicorn.conf.py"
+    # Free instances can't run a separate pre-deploy step, so the image's start command
+    # (backend/start.sh) migrates, loads places and routes, checks for test data, then
+    # starts gunicorn. No dockerCommand here: Render passes its quotes through literally.
     healthCheckPath: /api/v1/health
     envVars:
       - key: DJANGO_SETTINGS_MODULE

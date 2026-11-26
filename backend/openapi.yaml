@@ -4,6 +4,380 @@ info:
   version: 1.0.0
   description: See docs/api-contracts.md for conventions.
 paths:
+  /api/v1/admin/alerts:
+    get:
+      operationId: v1_admin_alerts_list
+      description: GET /admin/alerts — live and recently hidden alerts (last 24 h).
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffAlert'
+          description: ''
+  /api/v1/admin/alerts/{alert_id}/hide:
+    post:
+      operationId: v1_admin_alerts_hide_create
+      parameters:
+      - in: path
+        name: alert_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HideRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffAlert'
+          description: ''
+  /api/v1/admin/audit-log:
+    get:
+      operationId: v1_admin_audit_log_retrieve
+      description: GET /admin/audit-log — moderators see their own actions, admins
+        see everyone's (D6).
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditList'
+          description: ''
+  /api/v1/admin/reports:
+    get:
+      operationId: v1_admin_reports_retrieve
+      description: GET /admin/reports?status=submitted — the moderation queue, oldest
+        first.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffReportList'
+          description: ''
+  /api/v1/admin/reports/{report_id}:
+    get:
+      operationId: v1_admin_reports_retrieve_2
+      parameters:
+      - in: path
+        name: report_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffReport'
+          description: ''
+  /api/v1/admin/reports/{report_id}/transition:
+    post:
+      operationId: v1_admin_reports_transition_create
+      description: |-
+        POST /admin/reports/{id}/transition {to_status, note}.
+
+        409 if the state machine forbids the move.
+      parameters:
+      - in: path
+        name: report_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffReport'
+          description: ''
+  /api/v1/admin/safety-notices:
+    get:
+      operationId: v1_admin_safety_notices_list
+      description: |-
+        GET/POST /admin/safety-notices.
+
+        Publish a checked notice (e.g. a confirmed strike), with its source.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffSafetyNotice'
+          description: ''
+    post:
+      operationId: v1_admin_safety_notices_create
+      description: |-
+        GET/POST /admin/safety-notices.
+
+        Publish a checked notice (e.g. a confirmed strike), with its source.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SafetyNoticeInputRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffSafetyNotice'
+          description: ''
+  /api/v1/admin/safety-notices/{notice_id}/unpublish:
+    post:
+      operationId: v1_admin_safety_notices_unpublish_create
+      parameters:
+      - in: path
+        name: notice_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffSafetyNotice'
+          description: ''
+  /api/v1/admin/stats:
+    get:
+      operationId: v1_admin_stats_retrieve
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stats'
+          description: ''
+  /api/v1/admin/taxi-fares:
+    get:
+      operationId: v1_admin_taxi_fares_list
+      description: GET /admin/taxi-fares?status=pending — passenger fares waiting
+        for review, oldest first.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffTaxiFare'
+          description: ''
+  /api/v1/admin/taxi-fares/{fare_id}/review:
+    post:
+      operationId: v1_admin_taxi_fares_review_create
+      description: 'POST /admin/taxi-fares/{id}/review {decision: approve|reject,
+        note} — audited.'
+      parameters:
+      - in: path
+        name: fare_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FareReviewRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffTaxiFare'
+          description: ''
+  /api/v1/admin/users:
+    get:
+      operationId: v1_admin_users_retrieve
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffUserList'
+          description: ''
+  /api/v1/admin/users/{user_id}:
+    patch:
+      operationId: v1_admin_users_partial_update
+      description: PATCH /admin/users/{id} {role, is_active} — admins only, never
+        their own account.
+      parameters:
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserUpdateRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffUser'
+          description: ''
+  /api/v1/alerts:
+    get:
+      operationId: v1_alerts_list
+      description: GET /alerts — live alerts near a point. POST /alerts — report one
+        (no account needed).
+      parameters:
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        required: true
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        required: true
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 500
+          default: 10000
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Alert'
+          description: ''
+    post:
+      operationId: v1_alerts_create
+      description: GET /alerts — live alerts near a point. POST /alerts — report one
+        (no account needed).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertInputRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertReported'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertReported'
+          description: ''
+  /api/v1/alerts/{alert_id}/votes:
+    post:
+      operationId: v1_alerts_votes_create
+      description: POST /alerts/{id}/votes — "still there" or "gone".
+      parameters:
+      - in: path
+        name: alert_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertVoteInputRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+  /api/v1/alerts/types:
+    get:
+      operationId: v1_alerts_types_list
+      description: GET /alerts/types — what can be reported, with the wording passengers
+        see.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertType'
+          description: ''
   /api/v1/areas/search:
     get:
       operationId: v1_areas_search_list
@@ -20,7 +394,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -47,9 +420,6 @@ paths:
             schema:
               $ref: '#/components/schemas/ChatInputRequest'
         required: true
-      security:
-      - cookieAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -66,7 +436,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -75,6 +444,216 @@ paths:
               schema:
                 $ref: '#/components/schemas/AssistantStatus'
           description: ''
+  /api/v1/auth/csrf:
+    get:
+      operationId: v1_auth_csrf_retrieve
+      description: GET /auth/csrf — sets the CSRF cookie the app sends back on every
+        change.
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/auth/login:
+    post:
+      operationId: v1_auth_login_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResult'
+          description: ''
+  /api/v1/auth/logout:
+    post:
+      operationId: v1_auth_logout_create
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/auth/mfa/confirm:
+    post:
+      operationId: v1_auth_mfa_confirm_create
+      description: POST /auth/mfa/confirm — the first code proves the app works; returns
+        recovery codes ONCE.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MfaConfirmRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecoveryCodes'
+          description: ''
+  /api/v1/auth/mfa/setup:
+    post:
+      operationId: v1_auth_mfa_setup_create
+      description: |-
+        POST /auth/mfa/setup — a new secret to add to an authenticator app.
+
+        It is not active until confirmed.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfaSetup'
+          description: ''
+  /api/v1/auth/mfa/verify:
+    post:
+      operationId: v1_auth_mfa_verify_create
+      description: POST /auth/mfa/verify — the code (or a recovery code) after signing
+        in.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MfaCodeRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+          description: ''
+  /api/v1/auth/password-reset/confirm:
+    post:
+      operationId: v1_auth_password_reset_confirm_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetConfirmRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/auth/password-reset/request:
+    post:
+      operationId: v1_auth_password_reset_request_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/auth/register:
+    post:
+      operationId: v1_auth_register_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/auth/session:
+    get:
+      operationId: v1_auth_session_retrieve
+      description: GET /auth/session — who is signed in, or 401.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+          description: ''
+  /api/v1/auth/verify-email:
+    post:
+      operationId: v1_auth_verify_email_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/auth/verify-email/resend:
+    post:
+      operationId: v1_auth_verify_email_resend_create
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
   /api/v1/categories:
     get:
       operationId: v1_categories_list
@@ -82,7 +661,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -137,15 +715,102 @@ paths:
         required: true
       tags:
       - v1
-      security:
-      - cookieAuth: []
-      - {}
       responses:
         '200':
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/WalkingRoute'
+          description: ''
+  /api/v1/ehailing-services:
+    get:
+      operationId: v1_ehailing_services_list
+      description: GET /ehailing-services — for the service filter.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EhailingService'
+          description: ''
+  /api/v1/fares:
+    get:
+      operationId: v1_fares_list
+      description: |-
+        GET /fares - every current published fare table, with its source and effective date.
+
+        Fares are general information (not about any person), so they stay open even
+        when SIGN_IN_REQUIRED is on.
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FareTable'
+          description: ''
+  /api/v1/fares/taxi:
+    get:
+      operationId: v1_fares_taxi_list
+      description: |-
+        GET /fares/taxi — approved taxi fares (newest per rank and destination).
+        POST /fares/taxi — tell us what you paid; a moderator checks it before it is shown.
+      parameters:
+      - in: query
+        name: origin_place_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: q
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+        description: Destination, e.g. Sandton
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TaxiFare'
+          description: ''
+    post:
+      operationId: v1_fares_taxi_create
+      description: |-
+        GET /fares/taxi — approved taxi fares (newest per rank and destination).
+        POST /fares/taxi — tell us what you paid; a moderator checks it before it is shown.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaxiFareInputRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FareSubmitted'
           description: ''
   /api/v1/geocode/reverse:
     get:
@@ -175,7 +840,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -192,7 +856,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -200,6 +863,279 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/me:
+    get:
+      operationId: v1_me_retrieve
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+          description: ''
+    patch:
+      operationId: v1_me_partial_update
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+          description: ''
+    delete:
+      operationId: v1_me_destroy
+      tags:
+      - v1
+      responses:
+        '204':
+          description: No response body
+  /api/v1/me/change-password:
+    post:
+      operationId: v1_me_change_password_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/me/export:
+    get:
+      operationId: v1_me_export_retrieve
+      description: GET /me/export — everything we hold about you (POPIA).
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/reports:
+    get:
+      operationId: v1_me_reports_list
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MyReport'
+          description: ''
+  /api/v1/me/saved-places:
+    get:
+      operationId: v1_me_saved_places_list
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SavedPlace'
+          description: ''
+    post:
+      operationId: v1_me_saved_places_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavedPlaceInputRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavedPlace'
+          description: ''
+  /api/v1/me/saved-places/{saved_id}:
+    patch:
+      operationId: v1_me_saved_places_partial_update
+      parameters:
+      - in: path
+        name: saved_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSavedPlaceUpdateRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavedPlace'
+          description: ''
+    delete:
+      operationId: v1_me_saved_places_destroy
+      parameters:
+      - in: path
+        name: saved_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '204':
+          description: No response body
+  /api/v1/me/sessions:
+    get:
+      operationId: v1_me_sessions_list
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Session'
+          description: ''
+    delete:
+      operationId: v1_me_sessions_destroy
+      description: Sign out every OTHER device.
+      tags:
+      - v1
+      responses:
+        '204':
+          description: No response body
+  /api/v1/me/sessions/{session_id}:
+    delete:
+      operationId: v1_me_sessions_destroy_2
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '204':
+          description: No response body
+  /api/v1/pickup-notices:
+    get:
+      operationId: v1_pickup_notices_list
+      description: GET /pickup-notices — near a point (closest first), in an area,
+        or all (newest first).
+      parameters:
+      - in: query
+        name: area_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 100
+          default: 10000
+      - in: query
+        name: service
+        schema:
+          type: string
+          minLength: 1
+          pattern: ^[a-z_]{1,20}$
+      - in: query
+        name: type
+        schema:
+          enum:
+          - official_restriction
+          - verified_access_rule
+          - temporary_disruption
+          - reported_dispute
+          - unverified_report
+          type: string
+          minLength: 1
+        description: |-
+          * `official_restriction` - Official restriction
+          * `verified_access_rule` - Access rule (verified)
+          * `temporary_disruption` - Temporary disruption
+          * `reported_dispute` - Reported issue – check before you go
+          * `unverified_report` - Unconfirmed report
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PickupNotice'
+          description: ''
+  /api/v1/pickup-notices/{notice_id}:
+    get:
+      operationId: v1_pickup_notices_retrieve
+      description: GET /pickup-notices/{id}
+      parameters:
+      - in: path
+        name: notice_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PickupNotice'
           description: ''
   /api/v1/places/{place_id}:
     get:
@@ -215,7 +1151,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -223,6 +1158,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PlaceDetail'
+          description: ''
+  /api/v1/places/{place_id}/routes:
+    get:
+      operationId: v1_places_routes_list
+      description: GET /places/{id}/routes — routes that start at this rank.
+      parameters:
+      - in: path
+        name: place_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Route'
           description: ''
   /api/v1/places/nearby:
     get:
@@ -275,7 +1232,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -335,7 +1291,6 @@ paths:
       tags:
       - v1
       security:
-      - cookieAuth: []
       - {}
       responses:
         '200':
@@ -344,8 +1299,290 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedPlaceList'
           description: ''
+  /api/v1/reports:
+    post:
+      operationId: v1_reports_create
+      description: POST /reports — a private report for moderators. It is never published
+        as is.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInputRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCreated'
+          description: ''
+  /api/v1/routes/{route_id}:
+    get:
+      operationId: v1_routes_retrieve
+      description: GET /routes/{id}
+      parameters:
+      - in: path
+        name: route_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Route'
+          description: ''
+  /api/v1/routes/search:
+    get:
+      operationId: v1_routes_search_list
+      description: |-
+        GET /routes/search?to_q=Rosebank[&from_lat=&from_lng=] — the route finder.
+
+        The start point is used for this query only and never stored.
+      parameters:
+      - in: query
+        name: from_lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: from_lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 20000
+          minimum: 500
+          default: 3000
+      - in: query
+        name: to_q
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+        required: true
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Route'
+          description: ''
+  /api/v1/safety/emergency-contacts:
+    get:
+      operationId: v1_safety_emergency_contacts_list
+      description: GET /safety/emergency-contacts — numbers with their source; the
+        user taps to call.
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+  /api/v1/safety/notices:
+    get:
+      operationId: v1_safety_notices_list
+      description: GET /safety/notices — current moderated notices, warnings first.
+      parameters:
+      - in: query
+        name: area_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: lat
+        schema:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+      - in: query
+        name: lng
+        schema:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      - in: query
+        name: radius_m
+        schema:
+          type: integer
+          maximum: 50000
+          minimum: 100
+          default: 20000
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SafetyNotice'
+          description: ''
 components:
   schemas:
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        alert_type:
+          $ref: '#/components/schemas/AlertTypeEnum'
+        alert_type_label:
+          type: string
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+        reported_at:
+          type: string
+          format: date-time
+        last_confirmed_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        still_there_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        gone_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        status_label:
+          type: string
+          readOnly: true
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+      required:
+      - alert_type
+      - alert_type_label
+      - distance_m
+      - expires_at
+      - id
+      - last_confirmed_at
+      - location
+      - reported_at
+      - status_label
+    AlertInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        alert_type:
+          $ref: '#/components/schemas/AlertTypeEnum'
+        location:
+          $ref: '#/components/schemas/LatLngInputRequest'
+      required:
+      - alert_type
+      - location
+    AlertReported:
+      type: object
+      description: 'created=false means the same thing was already reported nearby:
+        your report confirmed it.'
+      properties:
+        created:
+          type: boolean
+        alert:
+          $ref: '#/components/schemas/Alert'
+      required:
+      - alert
+      - created
+    AlertType:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+      required:
+      - code
+      - label
+    AlertTypeEnum:
+      enum:
+      - taxi_strike
+      - protest
+      - road_closed
+      - rank_closed
+      - no_taxis
+      - crash
+      - flooding
+      - police
+      - unsafe
+      - heavy_traffic
+      type: string
+      description: |-
+        * `taxi_strike` - Taxi strike or shutdown
+        * `protest` - Protest or blockade
+        * `road_closed` - Road closed
+        * `rank_closed` - Taxi rank closed
+        * `no_taxis` - Long wait – few or no taxis
+        * `crash` - Crash
+        * `flooding` - Flooding
+        * `police` - Police or roadblock ahead
+        * `unsafe` - Unsafe here – be alert
+        * `heavy_traffic` - Heavy traffic
+    AlertVoteInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        vote:
+          $ref: '#/components/schemas/VoteEnum'
+      required:
+      - vote
     Area:
       type: object
       properties:
@@ -416,6 +1653,44 @@ components:
           $ref: '#/components/schemas/ModeEnum'
       required:
       - mode
+    AuditRow:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        actor:
+          type: string
+          nullable: true
+          readOnly: true
+        actor_role:
+          type: string
+          maxLength: 20
+        action:
+          type: string
+          maxLength: 60
+        entity_type:
+          type: string
+          maxLength: 60
+        entity_id:
+          type: string
+          maxLength: 64
+        changes: {}
+      required:
+      - action
+      - actor
+      - created_at
+      - entity_id
+      - entity_type
+      - id
+    BlankEnum:
+      enum:
+      - ''
     Category:
       type: object
       properties:
@@ -433,6 +1708,28 @@ components:
       - code
       - icon_key
       - name
+    ChangePasswordRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 12
+          maxLength: 128
+      required:
+      - current_password
+      - new_password
     ChatInputRequest:
       type: object
       description: |-
@@ -488,6 +1785,7 @@ components:
       - field_survey
       - community
       - research
+      - news
       - dev_fixture
       type: string
       description: |-
@@ -497,7 +1795,179 @@ components:
         * `field_survey` - Field survey
         * `community` - Community report
         * `research` - Published research
+        * `news` - News report
         * `dev_fixture` - Development test data
+    DecisionEnum:
+      enum:
+      - approve
+      - reject
+      type: string
+      description: |-
+        * `approve` - approve
+        * `reject` - reject
+    EhailingService:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 60
+      required:
+      - code
+      - name
+    EmailRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+      required:
+      - email
+    EmergencyContact:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        description:
+          type: string
+          maxLength: 300
+        region:
+          type: string
+          maxLength: 100
+        source:
+          $ref: '#/components/schemas/DataSourceSummary'
+        last_verified_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - last_verified_at
+      - name
+      - phone
+      - source
+    Fare:
+      type: object
+      properties:
+        from_label:
+          type: string
+          maxLength: 80
+        to_label:
+          type: string
+          maxLength: 80
+        peak:
+          type: number
+          format: double
+          maximum: 100000
+          minimum: -100000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+        off_peak:
+          type: number
+          format: double
+          maximum: 100000
+          minimum: -100000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+      required:
+      - from_label
+      - off_peak
+      - peak
+      - to_label
+    FareOrigin:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - id
+      - name
+    FareReviewRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        decision:
+          $ref: '#/components/schemas/DecisionEnum'
+        note:
+          type: string
+          default: ''
+          maxLength: 200
+      required:
+      - decision
+    FareSubmitted:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        review_status:
+          type: string
+        detail:
+          type: string
+      required:
+      - detail
+      - id
+      - review_status
+    FareTable:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        operator:
+          type: string
+          maxLength: 80
+        product:
+          type: string
+          maxLength: 120
+        effective_from:
+          type: string
+          format: date
+        rules: {}
+        source:
+          $ref: '#/components/schemas/DataSourceSummary'
+        stations:
+          type: array
+          items:
+            type: string
+        fares:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fare'
+      required:
+      - effective_from
+      - fares
+      - id
+      - operator
+      - product
+      - source
+      - stations
     Health:
       type: object
       properties:
@@ -505,6 +1975,133 @@ components:
           type: string
       required:
       - status
+    HideRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+      - reason
+    LatLngInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        lat:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        lng:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+      required:
+      - lat
+      - lng
+    LoginRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+      required:
+      - email
+      - password
+    LoginResult:
+      type: object
+      description: |-
+        Staff must still pass MFA (`mfa_required`).
+
+        `mfa_setup_required` means they must enrol first.
+      properties:
+        mfa_required:
+          type: boolean
+        mfa_setup_required:
+          type: boolean
+        user:
+          $ref: '#/components/schemas/SessionUser'
+      required:
+      - mfa_required
+      - mfa_setup_required
+      - user
+    Message:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+      - detail
+    MfaCodeRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        code:
+          type: string
+          minLength: 1
+          pattern: ^\d{6}$
+        recovery_code:
+          type: string
+          minLength: 1
+          pattern: ^[A-Za-z0-9-]{8,20}$
+    MfaConfirmRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        code:
+          type: string
+          minLength: 1
+          pattern: ^\d{6}$
+      required:
+      - code
+    MfaSetup:
+      type: object
+      properties:
+        secret:
+          type: string
+          description: Type this into your authenticator app if you can't scan.
+        otpauth_url:
+          type: string
+          description: Open or scan this to add RankUp to an authenticator app.
+      required:
+      - otpauth_url
+      - secret
     ModeEnum:
       enum:
       - ai
@@ -513,6 +2110,64 @@ components:
       description: |-
         * `ai` - ai
         * `basic` - basic
+    MyReport:
+      type: object
+      description: 'A user''s own report: status only, never moderator notes (features/08).'
+      properties:
+        id:
+          type: string
+          format: uuid
+        report_type:
+          type: string
+        report_type_label:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        status_label:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - description
+      - id
+      - report_type
+      - report_type_label
+      - status
+      - status_label
+    NoticeTypeB3aEnum:
+      enum:
+      - safety_notice
+      - unsafe_pickup
+      - disruption
+      - guidance
+      type: string
+      description: |-
+        * `safety_notice` - Safety notice
+        * `unsafe_pickup` - Unsafe pickup point
+        * `disruption` - Disruption
+        * `guidance` - Guidance
+    PaginatedAuditList:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditRow'
+      required:
+      - count
+      - page
+      - page_size
+      - results
     PaginatedPlaceList:
       type: object
       description: Response shape of the paginated place endpoints (for the API schema).
@@ -532,6 +2187,156 @@ components:
       - page
       - page_size
       - results
+    PaginatedStaffReportList:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffReport'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    PaginatedStaffUserList:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffUser'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    PatchedProfileUpdateRequest:
+      type: object
+      description: 'Only the display name can be changed here (role and email never:
+        mass-assignment).'
+      properties:
+        display_name:
+          type: string
+          maxLength: 50
+    PatchedSavedPlaceUpdateRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 60
+    PatchedUserUpdateRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        role:
+          $ref: '#/components/schemas/Role8ddEnum'
+        is_active:
+          type: boolean
+    PickupNotice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        notice_type:
+          $ref: '#/components/schemas/PickupNoticeNoticeTypeEnum'
+        notice_type_label:
+          type: string
+        title:
+          type: string
+          maxLength: 140
+        description:
+          type: string
+        alternative_pickup:
+          type: string
+          maxLength: 200
+        place:
+          allOf:
+          - $ref: '#/components/schemas/PlaceRef'
+          nullable: true
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/EhailingService'
+        reported_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - description
+      - distance_m
+      - id
+      - location
+      - notice_type
+      - notice_type_label
+      - place
+      - reported_at
+      - services
+      - title
+      - verification
+    PickupNoticeNoticeTypeEnum:
+      enum:
+      - official_restriction
+      - verified_access_rule
+      - temporary_disruption
+      - reported_dispute
+      - unverified_report
+      type: string
+      description: |-
+        * `official_restriction` - Official restriction
+        * `verified_access_rule` - Access rule (verified)
+        * `temporary_disruption` - Temporary disruption
+        * `reported_dispute` - Reported issue – check before you go
+        * `unverified_report` - Unconfirmed report
     Place:
       type: object
       properties:
@@ -568,7 +2373,7 @@ components:
           nullable: true
           readOnly: true
         status:
-          $ref: '#/components/schemas/StatusEnum'
+          $ref: '#/components/schemas/StatusC62Enum'
         verification:
           allOf:
           - $ref: '#/components/schemas/Verification'
@@ -617,7 +2422,7 @@ components:
           nullable: true
           readOnly: true
         status:
-          $ref: '#/components/schemas/StatusEnum'
+          $ref: '#/components/schemas/StatusC62Enum'
         verification:
           allOf:
           - $ref: '#/components/schemas/Verification'
@@ -644,6 +2449,133 @@ components:
       - location
       - name
       - verification
+    PlaceRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - id
+      - name
+    RecoveryCodes:
+      type: object
+      properties:
+        recovery_codes:
+          type: array
+          items:
+            type: string
+      required:
+      - recovery_codes
+    RegisterRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 12
+          maxLength: 128
+        display_name:
+          type: string
+          maxLength: 50
+      required:
+      - email
+      - password
+    ReportCreated:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+      required:
+      - id
+      - status
+    ReportInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        report_type:
+          $ref: '#/components/schemas/ReportTypeEnum'
+        target_type:
+          $ref: '#/components/schemas/TargetTypeEnum'
+        target_id:
+          type: string
+          format: uuid
+        description:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        location:
+          $ref: '#/components/schemas/LatLngInputRequest'
+      required:
+      - description
+      - report_type
+    ReportTypeEnum:
+      enum:
+      - wrong_rank_info
+      - wrong_route_info
+      - wrong_signal_info
+      - pickup_dispute
+      - unsafe_location
+      - suspicious_activity
+      - harassment
+      - other
+      type: string
+      description: |-
+        * `wrong_rank_info` - Wrong taxi rank information
+        * `wrong_route_info` - Wrong route information
+        * `wrong_signal_info` - Wrong hand-signal information
+        * `pickup_dispute` - E-hailing pickup problem
+        * `unsafe_location` - Unsafe location
+        * `suspicious_activity` - Suspicious activity
+        * `harassment` - Harassment
+        * `other` - Something else
+    ResetConfirmRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        uid:
+          type: string
+          minLength: 1
+          maxLength: 64
+        token:
+          type: string
+          minLength: 1
+          maxLength: 100
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 12
+          maxLength: 128
+      required:
+      - new_password
+      - token
+      - uid
     ReverseGeocode:
       type: object
       properties:
@@ -654,15 +2586,627 @@ components:
       required:
       - attribution
       - label
-    RoleEnum:
+    ReviewStatusEnum:
       enum:
-      - user
-      - assistant
+      - pending
+      - approved
+      - rejected
       type: string
       description: |-
-        * `user` - user
-        * `assistant` - assistant
-    StatusEnum:
+        * `pending` - Waiting for review
+        * `approved` - Approved
+        * `rejected` - Rejected
+    Role8ddEnum:
+      enum:
+      - user
+      - moderator
+      - admin
+      type: string
+      description: |-
+        * `user` - Passenger
+        * `moderator` - Moderator
+        * `admin` - Administrator
+    Route:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        origin:
+          $ref: '#/components/schemas/RouteOrigin'
+        destination_label:
+          type: string
+          maxLength: 120
+        destination_area:
+          type: string
+          nullable: true
+        direction_notes:
+          type: string
+        passenger_instructions:
+          type: string
+        distance_m:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: From the start point to the rank.
+        note:
+          type: string
+          readOnly: true
+        fare:
+          allOf:
+          - $ref: '#/components/schemas/RouteFare'
+          nullable: true
+          readOnly: true
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - destination_label
+      - distance_m
+      - fare
+      - id
+      - note
+      - origin
+      - verification
+    RouteFare:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+          maximum: 100000
+          minimum: -100000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+        reported_on:
+          type: string
+          format: date
+        source:
+          type: string
+        status_label:
+          type: string
+          readOnly: true
+      required:
+      - amount
+      - reported_on
+      - source
+      - status_label
+    RouteOrigin:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        address_text:
+          type: string
+          maxLength: 300
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+      required:
+      - id
+      - location
+      - name
+    SafetyNotice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        notice_type:
+          $ref: '#/components/schemas/NoticeTypeB3aEnum'
+        notice_type_label:
+          type: string
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        severity_label:
+          type: string
+        title:
+          type: string
+          maxLength: 140
+        body:
+          type: string
+        area:
+          type: string
+          nullable: true
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+        valid_from:
+          type: string
+          format: date-time
+        valid_until:
+          type: string
+          format: date-time
+          nullable: true
+        verification:
+          allOf:
+          - $ref: '#/components/schemas/Verification'
+          readOnly: true
+      required:
+      - body
+      - id
+      - location
+      - notice_type
+      - notice_type_label
+      - severity_label
+      - title
+      - valid_from
+      - verification
+    SafetyNoticeInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        notice_type:
+          $ref: '#/components/schemas/NoticeTypeB3aEnum'
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 140
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        source_name:
+          type: string
+          minLength: 1
+          description: Where this comes from, e.g. 'SANTACO Gauteng statement, 26
+            Nov 2026'.
+          maxLength: 200
+        source_url:
+          oneOf:
+          - type: string
+            format: uri
+          - type: string
+            maxLength: 0
+        lat:
+          type: number
+          format: double
+          maximum: -15
+          minimum: -35
+        lng:
+          type: number
+          format: double
+          maximum: 41
+          minimum: 10
+        valid_until:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - body
+      - notice_type
+      - severity
+      - source_name
+      - title
+    SavedPlace:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        label:
+          type: string
+          maxLength: 60
+        place:
+          allOf:
+          - $ref: '#/components/schemas/_NamedRef'
+          nullable: true
+          readOnly: true
+        area:
+          allOf:
+          - $ref: '#/components/schemas/_NamedRef'
+          nullable: true
+          readOnly: true
+        location:
+          allOf:
+          - $ref: '#/components/schemas/_Point'
+          nullable: true
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - area
+      - created_at
+      - id
+      - label
+      - location
+      - place
+    SavedPlaceInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 60
+        place_id:
+          type: string
+          format: uuid
+        area_id:
+          type: string
+          format: uuid
+      required:
+      - label
+    Session:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        last_seen_at:
+          type: string
+          format: date-time
+        user_agent_summary:
+          type: string
+          maxLength: 80
+        ip_prefix:
+          type: string
+          maxLength: 40
+        current:
+          type: boolean
+          readOnly: true
+      required:
+      - created_at
+      - current
+      - id
+      - last_seen_at
+    SessionUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        display_name:
+          type: string
+          maxLength: 50
+        role:
+          $ref: '#/components/schemas/Role8ddEnum'
+        email_verified:
+          type: boolean
+          readOnly: true
+        mfa_enabled:
+          type: boolean
+        mfa_verified:
+          type: boolean
+          readOnly: true
+      required:
+      - email
+      - email_verified
+      - id
+      - mfa_verified
+    SeverityEnum:
+      enum:
+      - info
+      - caution
+      - warning
+      type: string
+      description: |-
+        * `info` - Info
+        * `caution` - Caution
+        * `warning` - Warning
+    StaffAlert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        alert_type:
+          $ref: '#/components/schemas/AlertTypeEnum'
+        alert_type_label:
+          type: string
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        last_confirmed_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        still_there_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        gone_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        hidden_at:
+          type: string
+          format: date-time
+          nullable: true
+        hidden_reason:
+          type: string
+          maxLength: 200
+      required:
+      - alert_type
+      - alert_type_label
+      - created_at
+      - expires_at
+      - id
+      - last_confirmed_at
+      - location
+    StaffReport:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        report_type:
+          $ref: '#/components/schemas/ReportTypeEnum'
+        report_type_label:
+          type: string
+        status:
+          $ref: '#/components/schemas/StatusE05Enum'
+        status_label:
+          type: string
+        description:
+          type: string
+        target_type:
+          oneOf:
+          - $ref: '#/components/schemas/TargetTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        target_id:
+          type: string
+          format: uuid
+          nullable: true
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+        reporter_email:
+          type: string
+          nullable: true
+          readOnly: true
+        resolution_note:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+        events:
+          type: array
+          items: {}
+          readOnly: true
+      required:
+      - created_at
+      - description
+      - events
+      - id
+      - location
+      - report_type
+      - report_type_label
+      - reporter_email
+      - status_label
+    StaffSafetyNotice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        notice_type:
+          $ref: '#/components/schemas/NoticeTypeB3aEnum'
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        title:
+          type: string
+          maxLength: 140
+        body:
+          type: string
+        source:
+          type: string
+        location:
+          type: object
+          required:
+          - lat
+          - lng
+          properties:
+            lat:
+              type: number
+            lng:
+              type: number
+          readOnly: true
+          nullable: true
+        valid_from:
+          type: string
+          format: date-time
+        valid_until:
+          type: string
+          format: date-time
+          nullable: true
+        is_published:
+          type: boolean
+      required:
+      - body
+      - id
+      - location
+      - notice_type
+      - source
+      - title
+      - valid_from
+    StaffTaxiFare:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        origin:
+          type: string
+        destination_label:
+          type: string
+          maxLength: 80
+        amount:
+          type: number
+          format: double
+          maximum: 100000
+          minimum: -100000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+        reported_on:
+          type: string
+          format: date
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        review_status:
+          $ref: '#/components/schemas/ReviewStatusEnum'
+        review_note:
+          type: string
+          maxLength: 200
+        reporter_email:
+          type: string
+          nullable: true
+          readOnly: true
+        has_route:
+          type: boolean
+          readOnly: true
+      required:
+      - amount
+      - created_at
+      - destination_label
+      - has_route
+      - id
+      - origin
+      - reported_on
+      - reporter_email
+    StaffUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        display_name:
+          type: string
+          maxLength: 50
+        role:
+          $ref: '#/components/schemas/Role8ddEnum'
+        is_active:
+          type: boolean
+        mfa_enabled:
+          type: boolean
+        email_verified_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+    Stats:
+      type: object
+      properties:
+        reports_waiting:
+          type: integer
+        reports_in_review:
+          type: integer
+        reports_last_7_days:
+          type: integer
+        live_alerts:
+          type: integer
+        alerts_hidden_last_7_days:
+          type: integer
+        users:
+          type: integer
+        fares_waiting:
+          type: integer
+      required:
+      - alerts_hidden_last_7_days
+      - fares_waiting
+      - live_alerts
+      - reports_in_review
+      - reports_last_7_days
+      - reports_waiting
+      - users
+    StatusC62Enum:
       enum:
       - active
       - temporarily_closed
@@ -672,6 +3216,142 @@ components:
         * `active` - Open
         * `temporarily_closed` - Temporarily closed
         * `closed` - Closed
+    StatusE05Enum:
+      enum:
+      - submitted
+      - in_review
+      - accepted
+      - rejected
+      - duplicate
+      type: string
+      description: |-
+        * `submitted` - Submitted
+        * `in_review` - In review
+        * `accepted` - Accepted
+        * `rejected` - Rejected
+        * `duplicate` - Duplicate
+    TargetTypeEnum:
+      enum:
+      - place
+      - route
+      - pickup_notice
+      - safety_notice
+      - alert
+      type: string
+      description: |-
+        * `place` - Place
+        * `route` - Route
+        * `pickup_notice` - Pickup notice
+        * `safety_notice` - Safety notice
+        * `alert` - Live alert
+    TaxiFare:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        origin:
+          $ref: '#/components/schemas/FareOrigin'
+        destination_label:
+          type: string
+          maxLength: 80
+        amount:
+          type: number
+          format: double
+          maximum: 100000
+          minimum: -100000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+        reported_on:
+          type: string
+          format: date
+        source:
+          type: string
+        status_label:
+          type: string
+          readOnly: true
+      required:
+      - amount
+      - destination_label
+      - id
+      - origin
+      - reported_on
+      - source
+      - status_label
+    TaxiFareInputRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        origin_place_id:
+          type: string
+          format: uuid
+        destination:
+          type: string
+          minLength: 2
+          maxLength: 80
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+      required:
+      - amount
+      - destination
+      - origin_place_id
+    ToStatusEnum:
+      enum:
+      - submitted
+      - in_review
+      - accepted
+      - rejected
+      - duplicate
+      type: string
+      description: |-
+        * `submitted` - Submitted
+        * `in_review` - In review
+        * `accepted` - Accepted
+        * `rejected` - Rejected
+        * `duplicate` - Duplicate
+    TokenRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        token:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - token
+    TransitionRequest:
+      type: object
+      description: |-
+        Base class for every serializer that reads a request body.
+
+        Any field the client sends that is not a writable field on the serializer is
+        rejected with 400 instead of silently ignored. This blocks mass assignment
+        (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
+      properties:
+        to_status:
+          $ref: '#/components/schemas/ToStatusEnum'
+        note:
+          type: string
+          default: ''
+          maxLength: 2000
+        duplicate_of:
+          type: string
+          format: uuid
+      required:
+      - to_status
     Verification:
       type: object
       description: |-
@@ -700,6 +3380,14 @@ components:
       - source
       - status
       - status_label
+    VoteEnum:
+      enum:
+      - still_there
+      - gone
+      type: string
+      description: |-
+        * `still_there` - Still there
+        * `gone` - Gone
     WalkingRoute:
       type: object
       properties:
@@ -733,7 +3421,7 @@ components:
         (e.g. sending {"role": "admin"}) and catches frontend/backend contract drift.
       properties:
         role:
-          $ref: '#/components/schemas/RoleEnum'
+          $ref: '#/components/schemas/_MessageRoleEnum'
         content:
           type: string
           minLength: 1
@@ -741,6 +3429,25 @@ components:
       required:
       - content
       - role
+    _MessageRoleEnum:
+      enum:
+      - user
+      - assistant
+      type: string
+      description: |-
+        * `user` - user
+        * `assistant` - assistant
+    _NamedRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - id
+      - name
     _PlaceLink:
       type: object
       properties:
@@ -798,8 +3505,3 @@ components:
       - distance_m
       - instruction
       - location
-  securitySchemes:
-    cookieAuth:
-      type: apiKey
-      in: cookie
-      name: sessionid

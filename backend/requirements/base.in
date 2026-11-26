@@ -9,3 +9,4 @@ argon2-cffi>=23.1               # Argon2id password hashing
 redis>=5.2,<7                   # cache + rate-limit counters
 gunicorn>=23,<24                # production WSGI server
 anthropic>=1.17,<2             # AI assistant (Claude); 2.x is too new to adopt yet (D17/D20)
+cryptography>=50,<51             # encrypts staff MFA secrets at rest (Fernet); features/09, D24. 50.0.0 fixes PYSEC-2026-3552/3553/3554, GHSA-537c-gmf6-5ccf
