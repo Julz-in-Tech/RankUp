@@ -75,7 +75,7 @@ def test_answers_rosebank_from_the_database_and_says_it_is_not_confirmed(
         reply(tool_call("find_taxi_routes", {"destination": "Rosebank"}), stop="tool_use"),
         reply(
             text(
-                "Taxis to Rosebank leave from Bree Street Taxi Rank and Noord Taxi Rank. "
+                "Taxis to Rosebank leave from Bree Street Taxi Rank and MTN Taxi Rank. "
                 "This was reported to us but hasn't been confirmed yet, so ask a rank marshal "
                 "and confirm with the driver before you get in."
             )
@@ -85,11 +85,11 @@ def test_answers_rosebank_from_the_database_and_says_it_is_not_confirmed(
     assert response.status_code == 200
     body = response.json()
     assert "Bree Street Taxi Rank" in body["reply"]
-    assert {p["name"] for p in body["places"]} == {"Bree Street Taxi Rank", "Noord Taxi Rank"}
+    assert {p["name"] for p in body["places"]} == {"Bree Street Taxi Rank", "MTN Taxi Rank"}
 
     # The model was given the routes WITH their reliability label and source.
     routes = tool_results(fake.requests[1])[0]["routes"]
-    assert {r["from_rank"]["name"] for r in routes} == {"Bree Street Taxi Rank", "Noord Taxi Rank"}
+    assert {r["from_rank"]["name"] for r in routes} == {"Bree Street Taxi Rank", "MTN Taxi Rank"}
     assert all(r["reliability"] == "Reported by the community – not confirmed" for r in routes)
     assert all("project owner" in r["source"] for r in routes)
 

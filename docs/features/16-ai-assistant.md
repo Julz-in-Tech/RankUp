@@ -13,7 +13,7 @@ Suggested questions: *Where can I catch a taxi to Rosebank?* · *Which taxi rank
 
 Both modes use the **same read-only database lookups** and the same rules: reliability labels, "confirm with the driver", no fares/timetables/hand signals/emergency numbers, danger → emergency guidance first. `GET /assistant/status` returns `{mode: "basic"|"ai"}`; the chat shows the matching privacy note ("Your messages stay on RankUp" vs "sent to Anthropic's Claude"). The no-AI mode allows **30 questions/min** per IP (no cost); AI mode **10/min**.
 
-Example (no-AI mode, real data): *"Where can I catch a taxi to Rosebank?"* → "Taxis to Rosebank leave from: Bree Street Taxi Rank (Bree Street, Johannesburg CBD): reported to us, not confirmed yet; Noord Taxi Rank (Plein Street, Johannesburg CBD): reported to us, not confirmed yet … Always confirm the destination with the driver or a rank marshal before you get in." with links to both ranks. "Rosebank Mall" also finds Rosebank routes (it retries with single words).
+Example (no-AI mode, real data): *"Where can I catch a taxi to Rosebank?"* → "Taxis to Rosebank leave from: Bree Street Taxi Rank (Bree Street, Johannesburg CBD): reported to us, not confirmed yet; MTN Taxi Rank (Johannesburg CBD): reported to us, not confirmed yet … Always confirm the destination with the driver or a rank marshal before you get in." with links to both ranks. "Rosebank Mall" also finds Rosebank routes (it retries with single words).
 
 ## How answers stay honest (AI mode)
 The assistant is Claude (Anthropic), but it does **not** answer transport questions from its own general knowledge. It can only look things up in RankUp's database through three read-only tools:
@@ -31,7 +31,7 @@ Every result carries its **reliability label** ("Verified by RankUp", "Reported 
 - give **no** fares, timetables, hand-signal meanings or emergency numbers (none are verified yet);
 - tell anyone in danger to contact the police or emergency services straight away.
 
-**Rosebank today:** two routes reported by the project owner (decision **D20**): **Bree Street Taxi Rank → Rosebank** and **Noord ("MTN") Taxi Rank → Rosebank**, stored in `taxi_routes` with the label *"Reported by the community – not confirmed"* (`backend/apps/taxi_routes/data/routes.json`, loaded with `python manage.py import_routes`). Once someone checks them at the rank, staff mark them verified and the assistant says so.
+**Rosebank today:** two routes reported by the project owner (decision **D20**): **Bree Street Taxi Rank → Rosebank** and **MTN Taxi Rank → Rosebank** (MTN is a different rank from Noord; corrected 2026-11-29), stored in `taxi_routes` with the label *"Reported by the community – not confirmed"* (`backend/apps/taxi_routes/data/routes.json`, loaded with `python manage.py import_routes`). Once someone checks them at the rank, staff mark them verified and the assistant says so.
 
 ## Privacy
 - Messages are sent to **Anthropic's Claude API** to produce the answer (decision D20). The chat says so, and asks people not to share personal details.

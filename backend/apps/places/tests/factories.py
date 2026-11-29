@@ -50,6 +50,13 @@ def route_origin_places():
             "Bree Street Taxi Rank", external_ref="osm:node/7886257586", address_text="Bree Street"
         ),
         "noord": place("Noord Taxi Rank", external_ref="osm:way/235100008", at=ONE_KM_NORTH),
+        # A different rank from Noord; not mapped yet, like the real data file.
+        "mtn": place(
+            "MTN Taxi Rank",
+            external_ref="rankup:placeholder:mtn-taxi-rank",
+            address_text="Johannesburg CBD",
+            location=None,
+        ),
         "wanderers": place(
             "Wanderers Taxi Rank", external_ref="osm:way/1566814304", at=FOUR_KM_NORTH
         ),

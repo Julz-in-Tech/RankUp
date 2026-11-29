@@ -13,19 +13,19 @@ Shows what a trip costs, **only from fares the operator publishes itself** (road
 The Gautrain table was extracted from the PDF by a script that **refuses to write data unless every fare is the same in both directions**, in both the peak and off-peak tables; all 45 pairs passed. Spot checks against the sheet: Park–Rosebank R38 peak / R30 off-peak; trips to OR Tambo cost the same at all times. High-peak ("red") fares are suspended by Gautrain on trial and are not shown.
 
 ## Minibus-taxi fares (D25, 2026-11-26)
-- **Owner-reported:** in `backend/apps/taxi_routes/data/routes.json` (`fare_rand`, `fare_reported_on`), loaded by `import_routes` as approved fares. The routes they belong to were added too (owner-reported, D20). "MTN" is Noord Taxi Rank (an alias); **Wanderers Bus Terminal** is an unmapped placeholder until someone maps it.
+- **Owner-reported:** in `backend/apps/taxi_routes/data/routes.json` (`fare_rand`, `fare_reported_on`), loaded by `import_routes` as approved fares. The routes they belong to were added too (owner-reported, D20). **MTN Taxi Rank is a different rank from Noord Taxi Rank** (owner, 2026-11-29; until then MTN was wrongly stored as an alias of Noord, following OpenStreetMap's `alt_name`). MTN is an unmapped placeholder until someone maps it, and so is the **Wanderers Bus Terminal**.
 
 | From | To | Fare |
 |---|---|---|
 | Bree Street Taxi Rank | Honeydew | R23 |
 | Bree Street Taxi Rank | Cresta | R20 |
-| Noord ("MTN") Taxi Rank | Rosebank | R19 |
-| Noord ("MTN") Taxi Rank | Sandton | R22 |
-| Noord ("MTN") Taxi Rank | Midrand | R26 |
-| Noord ("MTN") Taxi Rank | Pretoria | R50 |
-| Noord ("MTN") Taxi Rank | Centurion | R45 |
-| Noord ("MTN") Taxi Rank | Eastgate | R19 |
-| Noord ("MTN") Taxi Rank | Bryanston | R22 |
+| MTN Taxi Rank | Rosebank | R19 |
+| MTN Taxi Rank | Sandton | R22 |
+| MTN Taxi Rank | Midrand | R26 |
+| MTN Taxi Rank | Pretoria | R50 |
+| MTN Taxi Rank | Centurion | R45 |
+| MTN Taxi Rank | Eastgate | R19 |
+| MTN Taxi Rank | Bryanston | R22 |
 | Wanderers Taxi Rank | Krugersdorp | R26 |
 | Wanderers Bus Terminal | Groblersdal (Limpopo) | R270 |
 

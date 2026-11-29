@@ -10,7 +10,7 @@ import "leaflet/dist/leaflet.css";
 
 import L from "leaflet";
 import { Crosshair, Layers, LocateFixed, MapPin, Maximize2, Minimize2, Navigation } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet";
 
@@ -136,6 +136,63 @@ function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
 }
 
 /**
+ * One rank marker. Memoised, so a re-render of the page or map leaves it alone unless ITS
+ * place, highlight or click handler changed. react-leaflet re-binds a marker's handlers for
+ * every new `eventHandlers` object and calls setLatLng for every new `position` array, so both
+ * are kept stable here (performance fix 2, docs/features/15-maps-and-walking-directions.md).
+ */
+const RankMarker = memo(function RankMarker({
+  place,
+  selected,
+  onSelect,
+}: {
+  place: Place & { location: LatLng };
+  selected: boolean;
+  onSelect: (id: string) => void;
+}) {
+  const { lat, lng } = place.location;
+  const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
+  const eventHandlers = useMemo(() => ({ click: () => onSelect(place.id) }), [onSelect, place.id]);
+  return (
+    <Marker
+      position={position}
+      icon={markerIcon(place.category.icon_key, selected)}
+      title={place.name}
+      alt={`${place.category.name}: ${place.name}`}
+      keyboard
+      zIndexOffset={selected ? 1000 : 0}
+      eventHandlers={eventHandlers}
+    />
+  );
+});
+
+/** One live-alert pin, memoised the same way as RankMarker. */
+const AlertMarker = memo(function AlertMarker({
+  alert,
+  selected,
+  onSelect,
+}: {
+  alert: Alert;
+  selected: boolean;
+  onSelect?: (id: string) => void;
+}) {
+  const { lat, lng } = alert.location;
+  const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
+  const eventHandlers = useMemo(() => (onSelect ? { click: () => onSelect(alert.id) } : undefined), [onSelect, alert.id]);
+  return (
+    <Marker
+      position={position}
+      icon={alertIcon(alert.alert_type, selected)}
+      title={alert.alert_type_label}
+      alt={`Live alert: ${alert.alert_type_label}`}
+      keyboard
+      zIndexOffset={selected ? 1500 : 500}
+      eventHandlers={eventHandlers}
+    />
+  );
+});
+
+/**
  * Fits the map to its content when the content CHANGES (different places, start
  * point or route), not on every re-render, so the user can pan and zoom freely.
  */
@@ -241,36 +298,20 @@ export default function MapView({
     if (!walking) setFollowing(true);
   }
 
+  // Each marker is memoised (RankMarker / AlertMarker): a new selection re-renders only the
+  // marker that gains and the one that loses the highlight.
   const markers = useMemo(
     () =>
-      places.filter(isMapped).map((place) => (
-        <Marker
-          key={place.id}
-          position={[place.location.lat, place.location.lng]}
-          icon={markerIcon(place.category.icon_key, place.id === selectedId)}
-          title={place.name}
-          alt={`${place.category.name}: ${place.name}`}
-          keyboard
-          zIndexOffset={place.id === selectedId ? 1000 : 0}
-          eventHandlers={{ click: () => onSelect(place.id) }}
-        />
-      )),
+      places
+        .filter(isMapped)
+        .map((place) => <RankMarker key={place.id} place={place} selected={place.id === selectedId} onSelect={onSelect} />),
     [places, selectedId, onSelect],
   );
 
   const alertMarkers = useMemo(
     () =>
       alerts.map((alert) => (
-        <Marker
-          key={alert.id}
-          position={[alert.location.lat, alert.location.lng]}
-          icon={alertIcon(alert.alert_type, alert.id === selectedAlertId)}
-          title={alert.alert_type_label}
-          alt={`Live alert: ${alert.alert_type_label}`}
-          keyboard
-          zIndexOffset={alert.id === selectedAlertId ? 1500 : 500}
-          eventHandlers={onSelectAlert ? { click: () => onSelectAlert(alert.id) } : undefined}
-        />
+        <AlertMarker key={alert.id} alert={alert} selected={alert.id === selectedAlertId} onSelect={onSelectAlert} />
       )),
     [alerts, selectedAlertId, onSelectAlert],
   );

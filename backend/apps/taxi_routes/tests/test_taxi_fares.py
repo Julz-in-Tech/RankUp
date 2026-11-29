@@ -1,5 +1,7 @@
 """Taxi fares: owner-reported fares on routes, passenger submissions and review (D25)."""
 
+import json
+
 import pytest
 from django.core.management import call_command
 from rest_framework.test import APIClient
@@ -7,7 +9,8 @@ from rest_framework.test import APIClient
 from apps.audit.models import AuditLog
 from apps.places.models import TransportPlace
 from apps.staff.tests.test_staff_api import staff_client
-from apps.taxi_routes.models import TaxiFare
+from apps.taxi_routes.management.commands.import_routes import DEFAULT_FILE as DEFAULT_ROUTES
+from apps.taxi_routes.models import TaxiFare, TaxiRoute
 
 pytestmark = pytest.mark.django_db
 
@@ -22,9 +25,42 @@ def noord():
     return TransportPlace.objects.get(external_ref="osm:way/235100008")
 
 
+def mtn():
+    return TransportPlace.objects.get(external_ref="rankup:placeholder:mtn-taxi-rank")
+
+
+def test_reimport_moves_the_mtn_routes_and_fares_off_noord(tmp_path):
+    """Databases loaded before 2026-11-29 have the MTN routes on Noord: one import fixes them."""
+    call_command("import_places")
+    data = json.loads(DEFAULT_ROUTES.read_text(encoding="utf-8"))
+    for item in data["routes"]:
+        if item["origin_place_ref"] == "rankup:placeholder:mtn-taxi-rank":
+            item["origin_place_ref"] = "osm:way/235100008"  # the old, wrong data
+    old = tmp_path / "routes.json"
+    old.write_text(json.dumps(data), encoding="utf-8")
+    call_command("import_routes", file=old)
+    assert TaxiRoute.objects.filter(origin_place=noord()).count() == 7
+
+    call_command("import_routes")
+    assert TaxiRoute.objects.filter(origin_place=noord()).count() == 0
+    assert TaxiRoute.objects.filter(origin_place=mtn()).count() == 7
+    assert TaxiFare.objects.filter(origin_place=noord()).count() == 0
+    moved = TaxiFare.objects.filter(origin_place=mtn()).values_list("destination_label", flat=True)
+    assert set(moved) == {
+        "Rosebank",
+        "Sandton",
+        "Midrand",
+        "Pretoria",
+        "Centurion",
+        "Eastgate",
+        "Bryanston",
+    }
+    assert TaxiFare.objects.count() == 11  # moved, not duplicated
+
+
 def test_owner_fares_show_on_routes_labelled_not_confirmed(owner_data):
     body = APIClient().get("/api/v1/routes/search", {"to_q": "Sandton"}).json()
-    [route] = [r for r in body if r["origin"]["name"] == "Noord Taxi Rank"]
+    [route] = [r for r in body if r["origin"]["name"] == "MTN Taxi Rank"]
     assert route["fare"]["amount"] == 22.0
     assert route["fare"]["reported_on"] == "2026-11-26"
     assert route["fare"]["status_label"].startswith("Reported by the community")
@@ -44,7 +80,7 @@ def test_passenger_fare_waits_for_review_then_shows(owner_data):
     phone = APIClient()
     sent = phone.post(
         "/api/v1/fares/taxi",
-        {"origin_place_id": str(noord().id), "destination": "Sandton", "amount": "24.00"},
+        {"origin_place_id": str(mtn().id), "destination": "Sandton", "amount": "24.00"},
         format="json",
     )
     assert sent.status_code == 201 and sent.json()["review_status"] == "pending"

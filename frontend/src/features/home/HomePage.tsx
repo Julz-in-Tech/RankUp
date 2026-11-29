@@ -9,25 +9,30 @@
  * Your position stays in memory only and is never stored or sent anywhere but the nearby query.
  */
 import { ArrowRight, Crosshair, History, Loader2, MapPin, Megaphone, ThumbsDown, ThumbsUp, Users, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { apiGet } from "../../api/client";
 import { useAlerts, usePlaces, useVoteOnAlert } from "../../api/queries";
-import type { Alert, Area } from "../../api/types";
+import type { Alert, Area, Place } from "../../api/types";
 import { useOrigin } from "../../app/OriginContext";
 import { NAV_ITEMS } from "../../app/navigation";
 import { alertStyle } from "../../components/map/alertStyle";
 import { DEFAULT_CENTRE, DEFAULT_CENTRE_LABEL } from "../../components/map/defaults";
 import { LazyMapView } from "../../components/map/LazyMapView";
 import { AreaSearch } from "../../components/search/AreaSearch";
-import { GEOLOCATION_MESSAGES, useGeolocation } from "../../hooks/useGeolocation";
-import { formatDistance, formatTimeAgo } from "../../lib/format";
+import { GEOLOCATION_MESSAGES, useGeolocation, type GeolocationState } from "../../hooks/useGeolocation";
+import { distanceBetween, formatDistance, formatTimeAgo } from "../../lib/format";
 import { addRecentSearch, clearRecentSearches, getRecentSearches, type RecentSearch } from "../../lib/recentSearches";
 
 /** Taxi ranks within this distance are shown on the map. */
 const RANK_RADIUS_M = 10_000;
 const TAXI_RANKS = ["taxi_rank"];
+/** A new GPS fix closer than this to the current one is treated as the same place. */
+const SAME_PLACE_M = 50;
+/** One empty list for "nothing yet", so the map's memoised markers see the same value each render. */
+const NO_PLACES: Place[] = [];
+const NO_ALERTS: Alert[] = [];
 
 /** The options along the bottom of the map, most used first. */
 const OPTION_PATHS = ["/ranks", "/nearby", "/routes", "/walk-trail", "/alerts", "/e-hailing", "/signals", "/fares", "/safety"];
@@ -41,34 +46,56 @@ export function HomePage() {
   const [recent, setRecent] = useState<RecentSearch[]>(() => getRecentSearches());
 
   // Find the user as soon as the map opens (unless they already chose an area to look at).
+  // The ref keeps it to one request even when React runs the effect twice (StrictMode).
+  const askedOnOpen = useRef(false);
   useEffect(() => {
+    if (askedOnOpen.current) return;
+    askedOnOpen.current = true;
     if (!origin) request();
     // Only when the page opens: afterwards the user decides with the buttons.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Each location answer is used once, so choosing an area later doesn't snap back to the device.
+  const usedFix = useRef<GeolocationState | null>(null);
   useEffect(() => {
-    if (state.status === "success") {
-      setOrigin({ coords: state.coords, label: "Your current location", kind: "device" });
-    }
-  }, [state, setOrigin]);
+    if (state.status !== "success" || usedFix.current === state) return;
+    usedFix.current = state;
+    // A new fix close to the one the ranks are already for (e.g. "Find me" again) only moves
+    // the pin: no new requests and no map jump for a few metres of GPS drift.
+    if (origin?.kind === "device" && distanceBetween(origin.coords, state.coords) < SAME_PLACE_M) return;
+    setOrigin({ coords: state.coords, label: "Your current location", kind: "device" });
+  }, [state, origin, setOrigin]);
 
-  const centre = origin?.coords ?? DEFAULT_CENTRE;
+  // Johannesburg CBD is used only once location has failed (denied, unavailable, timed out or
+  // unsupported). It then stays, so a "Try again" that is still searching keeps the CBD ranks.
+  const locationFailed = state.status === "denied" || state.status === "unavailable" || state.status === "unsupported";
+  const [fallback, setFallback] = useState(false);
+  if (locationFailed && !fallback) setFallback(true);
+
+  // While the first GPS fix is on its way there is no centre yet, so nothing is requested:
+  // no CBD ranks and alerts that are thrown away a moment later.
+  const centre = origin?.coords ?? (fallback ? DEFAULT_CENTRE : null);
   const ranks = usePlaces({ origin: centre, radiusM: RANK_RADIUS_M, categories: TAXI_RANKS });
-  const places = ranks.data?.results ?? [];
+  // Only results for THIS centre are shown. The previous area's ranks (kept by the shared query
+  // while new ones load) are not, so the ranks, the map and the status line always match.
+  const ranksReady = ranks.isSuccess && !ranks.isPlaceholderData;
+  const places = ranksReady ? ranks.data.results : NO_PLACES;
   const selected = places.find((p) => p.id === selectedId) ?? null;
   // Live alerts around the same point, like reports on Waze (refreshed every minute).
   const alerts = useAlerts(centre);
   const selectedAlert = alerts.data?.find((a) => a.id === selectedAlertId) ?? null;
 
-  function selectRank(id: string) {
+  // Stable functions (state setters never change), so the map's memoised markers aren't
+  // rebuilt and their click handlers re-bound on every render of this page.
+  const selectRank = useCallback((id: string) => {
     setSelectedAlertId(null);
     setSelectedId(id);
-  }
-  function selectAlert(id: string) {
+  }, []);
+  const selectAlert = useCallback((id: string) => {
     setSelectedId(null);
     setSelectedAlertId(id);
-  }
+  }, []);
 
   function chooseArea(area: Area) {
     setRecent(addRecentSearch({ id: area.id, name: area.name }));
@@ -94,6 +121,8 @@ export function HomePage() {
       : null;
   const usingDevice = origin?.kind === "device";
   const accuracyM = state.status === "success" ? Math.round(state.accuracyM) : null;
+  // The pin follows the newest fix, even one too close to the last to reload the ranks.
+  const pin = usingDevice ? (state.status === "success" ? state.coords : origin.coords) : null;
 
   return (
     <div className="map-home relative w-full overflow-hidden">
@@ -106,12 +135,12 @@ export function HomePage() {
           places={places}
           selectedId={selectedId}
           onSelect={selectRank}
-          alerts={alerts.data ?? []}
+          alerts={alerts.data ?? NO_ALERTS}
           selectedAlertId={selectedAlertId}
           onSelectAlert={selectAlert}
           onFindMe={request}
           locating={state.status === "locating"}
-          userPosition={usingDevice ? origin.coords : null}
+          userPosition={pin}
           userAccuracyM={accuracyM}
           hideFullScreen
         />
@@ -127,16 +156,17 @@ export function HomePage() {
           role="status"
           aria-label="Map status"
         >
-          {state.status === "locating" && !origin ? (
+          {!centre ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin text-fg-3" aria-hidden="true" /> Finding where you are…
             </>
-          ) : ranks.isPending ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin text-fg-3" aria-hidden="true" /> Finding taxi ranks…
-            </>
           ) : ranks.isError ? (
             <span className="text-danger-300">{ranks.error.message}</span>
+          ) : !ranksReady ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin text-fg-3" aria-hidden="true" /> Finding taxi ranks near{" "}
+              <strong>{where}</strong>…
+            </>
           ) : (
             <span>
               <strong>{places.length}</strong> {places.length === 1 ? "taxi rank" : "taxi ranks"} within{" "}

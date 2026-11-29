@@ -46,10 +46,10 @@ def test_taxi_to_rosebank_names_both_ranks_and_says_not_confirmed(
 ):
     body = ask(api_client, question)
     assert "Bree Street Taxi Rank (Bree Street)" in body["reply"]
-    assert "Noord Taxi Rank" in body["reply"]
+    assert "MTN Taxi Rank" in body["reply"]
     assert "not confirmed yet" in body["reply"]
     assert CONFIRM in body["reply"]
-    assert {p["name"] for p in body["places"]} == {"Bree Street Taxi Rank", "Noord Taxi Rank"}
+    assert {p["name"] for p in body["places"]} == {"Bree Street Taxi Rank", "MTN Taxi Rank"}
 
 
 def test_verified_routes_are_not_called_unconfirmed(api_client, rosebank_routes):

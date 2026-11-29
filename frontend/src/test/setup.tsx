@@ -4,8 +4,17 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
 // The map is tested in the browser, not in jsdom (Leaflet needs real layout).
+// The stub keeps the map's "Find me" button when the page owns the location (onFindMe).
 vi.mock("../components/map/LazyMapView", () => ({
-  LazyMapView: () => <div data-testid="map" />,
+  LazyMapView: ({ onFindMe }: { onFindMe?: () => void }) => (
+    <div data-testid="map">
+      {onFindMe && (
+        <button type="button" onClick={onFindMe}>
+          Find me
+        </button>
+      )}
+    </div>
+  ),
 }));
 
 vi.mock("../features/alerts/LazyAlertsMap", () => ({

@@ -26,6 +26,20 @@ Not Google Street View (360° street photos): that needs a paid Google Maps acco
 | Backend | `backend/apps/geo/directions.py` (routing provider + plain-English instructions), `apps/geo/views.py` (`WalkingDirectionsView`), `apps/geo/serializers.py` |
 | Frontend | `src/components/map/MapView.tsx` (views, full screen, find me, route line, follow), `src/components/map/mapLayers.ts` (tile sources), `src/features/places/useWalkingNavigation.ts` (route + live guidance), `src/features/places/WalkingDirections.tsx` (the panel), `src/lib/navigation.ts` (the maths) |
 
+## Marker performance (performance fix 2, 2026-11-29)
+- Each rank and alert pin is its own memoised component (`RankMarker`, `AlertMarker` in `MapView.tsx`), with a stable `position` and `eventHandlers`. Why: react-leaflet re-binds a marker's handlers (`off` + `on`) for every new `eventHandlers` object, and calls `setLatLng` for every new `position` array.
+- Pages pass stable click handlers: Home's `selectRank` and `selectAlert` use `useCallback`, and its empty lists are shared constants.
+- Measured on the home map with 50 ranks and 5 alerts (`src/components/map/MapView.test.tsx`):
+
+| Change | Before | After |
+|---|---|---|
+| A home re-render that changes nothing on the map (e.g. "Find me" at the same spot) | 55 markers re-rendered, 55 rebound, 55 `setLatLng` calls | 0 / 0 / 0 |
+| Select a rank | 55 / 55 / 55 | 1 marker re-rendered |
+| Switch to another rank, or from a rank to an alert | 55 / 55 / 55 | 2 markers re-rendered |
+| New data: one rank moved, one removed | 49 / 49 / 49 | 1 re-rendered, 1 `setLatLng` |
+
+- A page that passes a new `onSelect` on every render still re-binds every marker's handlers (tested), so pages must keep it stable.
+
 ## API
 `GET /directions/walking?from_lat=&from_lng=&to_lat=&to_lng=` → `{distance_m, duration_s, path: [{lat, lng}], steps: [{instruction, distance_m, location}], attribution}`. Points must be inside Southern Africa and at most **20 km** apart (straight line). Rate limit **20/min** (scope `directions`). Routing service down or no route: `503 directions_unavailable`.
 
@@ -41,7 +55,7 @@ Tile hosts are listed in `img-src` in `frontend/vercel.json`; a new host must be
 
 ## Tests
 - Backend (`apps/geo/tests/test_directions.py`): route + plain-English steps (routing service mocked), service down → 503, no route → 503, bad / outside-SA / too-far points → 400 without contacting the service, rate limit, refuses a non-https routing URL, instruction wording.
-- Frontend: navigation maths (`src/lib/navigation.test.ts`: distance from route, step advance incl. skipped turns, arrival, distance left, durations); place page plans a route and guides through simulated GPS positions to arrival, then stops tracking (`src/app/app.test.tsx`).
+- Frontend: navigation maths (`src/lib/navigation.test.ts`: distance from route, step advance incl. skipped turns, arrival, distance left, durations); place page plans a route and guides through simulated GPS positions to arrival, then stops tracking (`src/app/app.test.tsx`). Marker performance: the counts above (`src/components/map/MapView.test.tsx`, react-leaflet replaced by a recording stand-in).
 - Checked by hand (2026-11-03): real route CBD → Noord Taxi Rank (760 m, ~10 min) on all four views; production build with the production security headers loads every tile.
 
 ## Status

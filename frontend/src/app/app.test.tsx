@@ -122,6 +122,147 @@ describe("home page (map)", () => {
     expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
   });
 
+  describe("location and requests on open (performance fix 1)", () => {
+    const CBD = "lat=-26.2041&lng=28.0473";
+    const ME = "lat=-26.1&lng=28.05";
+
+    /** Geolocation that answers only when the test says so, like a phone still searching. */
+    function slowGeolocation() {
+      const pending: { ok: PositionCallback; fail?: PositionErrorCallback | null }[] = [];
+      const getCurrentPosition = vi.fn((ok: PositionCallback, fail?: PositionErrorCallback | null) => {
+        pending.push({ ok, fail });
+      });
+      Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition }, configurable: true });
+      const next = () => {
+        const call = pending.shift();
+        if (!call) throw new Error("no location request is waiting");
+        return call;
+      };
+      return {
+        getCurrentPosition,
+        succeed: (lat: number, lng: number) =>
+          act(() => next().ok({ coords: { latitude: lat, longitude: lng, accuracy: 20 } } as GeolocationPosition)),
+        fail: (code: 1 | 2 | 3) =>
+          act(() =>
+            next().fail?.({ code, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: "" } as GeolocationPositionError),
+          ),
+      };
+    }
+
+    /** The ranks API holds its answer until `release()`, so the loading state can be checked. */
+    function heldRanks() {
+      let release: () => void = () => undefined;
+      let gate = new Promise<void>((resolve) => (release = resolve));
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+        const url = new URL(String(input), "http://localhost");
+        if (url.pathname === "/api/v1/places/nearby") {
+          await gate;
+          return Response.json(page([place({ name: "Bree Street Taxi Rank" })]));
+        }
+        if (url.pathname === "/api/v1/alerts") return Response.json([]);
+        if (url.pathname === "/api/v1/categories") return Response.json(categories);
+        return Response.json({ type: "not_found", status: 404 }, { status: 404 });
+      });
+      vi.stubGlobal("fetch", fetchMock);
+      const calls = (path: string, where?: string) =>
+        fetchMock.mock.calls.filter(([input]) => String(input).includes(path) && (!where || String(input).includes(where))).length;
+      return {
+        fetchMock,
+        calls,
+        release: () => {
+          release();
+          gate = Promise.resolve();
+        },
+      };
+    }
+
+    it("asks for nothing while GPS is searching, then loads ranks and alerts once, for where you are", async () => {
+      const api = heldRanks();
+      const gps = slowGeolocation();
+      renderApp("/");
+      expect(gps.getCurrentPosition).toHaveBeenCalledTimes(1);
+      expect(mapStatus()).toHaveTextContent(/finding where you are/i);
+      // Still searching: no CBD ranks or alerts are requested.
+      await new Promise((r) => setTimeout(r, 50));
+      expect(api.calls("/places/nearby")).toBe(0);
+      expect(api.calls("/alerts")).toBe(0);
+
+      await gps.succeed(-26.1, 28.05);
+      // Loading: the status names the right place and claims no ranks yet.
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/finding taxi ranks near you/i));
+      expect(mapStatus()).not.toHaveTextContent(/within 10 km/i);
+
+      api.release();
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of you/i));
+      expect(api.calls("/places/nearby")).toBe(1);
+      expect(api.calls("/places/nearby", ME)).toBe(1);
+      expect(api.calls("/places/nearby", CBD)).toBe(0);
+      expect(api.calls("/alerts")).toBe(1);
+      expect(api.calls("/alerts", ME)).toBe(1);
+    });
+
+    it("falls back to the CBD once when location is denied", async () => {
+      const api = heldRanks();
+      api.release();
+      const gps = slowGeolocation();
+      renderApp("/");
+      await gps.fail(1);
+      expect(await screen.findByText(/location is off\. search for a place instead/i)).toBeInTheDocument();
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of Johannesburg CBD/i));
+      expect(api.calls("/places/nearby")).toBe(1);
+      expect(api.calls("/places/nearby", CBD)).toBe(1);
+      expect(api.calls("/alerts", CBD)).toBe(1);
+    });
+
+    it("falls back to the CBD when GPS times out", async () => {
+      const api = heldRanks();
+      api.release();
+      const gps = slowGeolocation();
+      renderApp("/");
+      await gps.fail(3);
+      expect(await screen.findByText(/couldn't find your location right now/i)).toBeInTheDocument();
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of Johannesburg CBD/i));
+      expect(api.calls("/places/nearby", CBD)).toBe(1);
+      expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
+    });
+
+    it("Try again keeps the CBD ranks while searching, then switches to where you are without asking for the CBD twice", async () => {
+      const api = heldRanks();
+      api.release();
+      const gps = slowGeolocation();
+      renderApp("/");
+      await gps.fail(1);
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/within 10 km of Johannesburg CBD/i));
+
+      await userEvent.click(screen.getByRole("button", { name: /try again/i }));
+      expect(gps.getCurrentPosition).toHaveBeenCalledTimes(2);
+      // Still searching: the CBD ranks stay, correctly labelled.
+      expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of Johannesburg CBD/i);
+
+      await gps.succeed(-26.1, 28.05);
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of you/i));
+      expect(api.calls("/places/nearby", CBD)).toBe(1);
+      expect(api.calls("/places/nearby", ME)).toBe(1);
+    });
+
+    it("a new fix a few metres away moves only the pin: no new requests", async () => {
+      const api = heldRanks();
+      api.release();
+      const gps = slowGeolocation();
+      renderApp("/");
+      await gps.succeed(-26.1, 28.05);
+      await waitFor(() => expect(mapStatus()).toHaveTextContent(/1 taxi rank within 10 km of you/i));
+
+      // "Find me" again, about 10 m further: same place as far as the ranks are concerned.
+      await userEvent.click(screen.getByRole("button", { name: "Find me" }));
+      expect(gps.getCurrentPosition).toHaveBeenCalledTimes(2);
+      await gps.succeed(-26.1001, 28.05);
+      await new Promise((r) => setTimeout(r, 50));
+      expect(api.calls("/places/nearby")).toBe(1);
+      expect(api.calls("/alerts")).toBe(1);
+    });
+  });
+
   it("searching an area moves the map there and remembers it on this device", async () => {
     const fetchMock = mockApi(api.areas, api.categories, ranksApi);
     renderApp("/");
