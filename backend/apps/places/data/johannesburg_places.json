@@ -22,9 +22,6 @@
       "description": "",
       "address_text": "Plein Street, Johannesburg CBD",
       "aliases": [
-        "MTN Taxi Rank",
-        "MTN Noord Taxi Rank",
-        "MTN rank",
         "Noord"
       ],
       "name": "Noord Taxi Rank",
@@ -539,6 +536,20 @@
         "Enkomeni rank"
       ],
       "description": "We know this rank exists but haven't mapped where it is yet. Ask locally before you travel.",
+      "source": "placeholder"
+    },
+    {
+      "external_ref": "rankup:placeholder:mtn-taxi-rank",
+      "name": "MTN Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "Johannesburg CBD",
+      "aliases": [
+        "MTN rank",
+        "MTN"
+      ],
+      "description": "A different rank from Noord Taxi Rank (reported by the RankUp team, 2026-11-29). We haven't mapped exactly where it is yet. Ask locally before you travel.",
       "source": "placeholder"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "about": "Taxi routes for RankUp. Load with: python manage.py import_routes. Routes are matched to ranks by the rank's external_ref (load places first with import_places). Re-running updates routes by external_ref and never touches a route staff have reviewed or deleted. fare_rand is the fare the owner reported on fare_reported_on; it is shown labelled 'not confirmed' (D20).",
+  "about": "Taxi routes for RankUp. Load with: python manage.py import_routes. Routes are matched to ranks by the rank's external_ref (load places first with import_places). Re-running updates routes by external_ref and never touches a route staff have reviewed or deleted. fare_rand is the fare the owner reported on fare_reported_on; it is shown labelled 'not confirmed' (D20). The 'rankup:owner:noord-to-*' routes start at MTN Taxi Rank, not Noord: MTN was wrongly merged into Noord until 2026-11-29. Their ids are kept so re-importing moves the existing routes and fares instead of duplicating them.",
   "sources": {
     "owner": {
       "name": "RankUp team – routes reported by the project owner (not yet confirmed)",
@@ -16,7 +16,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-rosebank",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Rosebank",
       "passenger_instructions": "Ask a rank marshal which queue goes to Rosebank, and confirm the destination and fare with the driver before you get in.",
       "source": "owner",
@@ -61,7 +61,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-sandton",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Sandton",
       "source": "owner",
       "passenger_instructions": "Ask a rank marshal which queue goes to Sandton, and confirm the destination and fare with the driver before you get in.",
@@ -70,7 +70,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-midrand",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Midrand",
       "source": "owner",
       "passenger_instructions": "Ask a rank marshal which queue goes to Midrand, and confirm the destination and fare with the driver before you get in.",
@@ -79,7 +79,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-pretoria",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Pretoria",
       "source": "owner",
       "passenger_instructions": "Ask a rank marshal which queue goes to Pretoria, and confirm the destination and fare with the driver before you get in.",
@@ -88,7 +88,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-centurion",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Centurion",
       "source": "owner",
       "passenger_instructions": "Ask a rank marshal which queue goes to Centurion, and confirm the destination and fare with the driver before you get in.",
@@ -97,7 +97,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-eastgate",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Eastgate",
       "source": "owner",
       "passenger_instructions": "Ask a rank marshal which queue goes to Eastgate, and confirm the destination and fare with the driver before you get in.",
@@ -106,7 +106,7 @@
     },
     {
       "external_ref": "rankup:owner:noord-to-bryanston",
-      "origin_place_ref": "osm:way/235100008",
+      "origin_place_ref": "rankup:placeholder:mtn-taxi-rank",
       "destination_label": "Bryanston",
       "source": "owner",
       "passenger_instructions": "Ask a rank marshal which queue goes to Bryanston, and confirm the destination and fare with the driver before you get in.",

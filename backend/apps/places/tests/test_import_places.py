@@ -116,5 +116,14 @@ def test_bundled_johannesburg_file_loads():
     names = set(TransportPlace.objects.values_list("name", flat=True))
     assert {"Noord Taxi Rank", "Bree Street Taxi Rank", "Rosebank Gautrain Station"} <= names
     assert TransportPlace.objects.filter(category__code="bus_station").count() == 35
-    # Honeydew, Cosmo City, Enkomeni ranks and the Wanderers Bus Terminal.
-    assert TransportPlace.objects.filter(location__isnull=True).count() == 4
+    # Honeydew, Cosmo City, Enkomeni and MTN ranks, and the Wanderers Bus Terminal.
+    assert TransportPlace.objects.filter(location__isnull=True).count() == 5
+
+
+def test_mtn_and_noord_are_different_ranks():
+    """MTN Taxi Rank is not Noord Taxi Rank (owner, 2026-11-29), despite OSM's alt_name."""
+    call_command("import_places", file=DEFAULT_FILE)
+    noord = TransportPlace.objects.get(external_ref="osm:way/235100008")
+    mtn = TransportPlace.objects.get(external_ref="rankup:placeholder:mtn-taxi-rank")
+    assert mtn.name == "MTN Taxi Rank" and mtn.location is None
+    assert not any("mtn" in a.lower() for a in noord.aliases.values_list("alias", flat=True))

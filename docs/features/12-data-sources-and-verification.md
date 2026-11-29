@@ -50,8 +50,8 @@ Fixture loader refuses to run in production; production startup check fails with
 
 ## Importing real places
 `python manage.py import_places` loads `backend/apps/places/data/johannesburg_places.json` (added 2026-11-02):
-- **41 places from OpenStreetMap** (ODbL, "© OpenStreetMap contributors"), status `source_imported`: Noord ("MTN") Taxi Rank, Bree Street Taxi Rank, Wanderers Taxi Rank, Alexandra Taxi Rank, Johannesburg Park Station, Rosebank Gautrain Station and the 35 Rea Vaya stations mapped on OSM. Rea Vaya stations mapped twice (one per direction) were merged.
-- **3 placeholders** (no location, status `unverified`): Honeydew, Cosmo City and Enkomeni taxi ranks. They are not on OSM, and coordinates are never guessed. Add the real location once someone has checked it on the ground.
+- **41 places from OpenStreetMap** (ODbL, "© OpenStreetMap contributors"), status `source_imported`: Noord Taxi Rank, Bree Street Taxi Rank, Wanderers Taxi Rank, Alexandra Taxi Rank, Johannesburg Park Station, Rosebank Gautrain Station and the 35 Rea Vaya stations mapped on OSM. Rea Vaya stations mapped twice (one per direction) were merged.
+- **5 placeholders** (no location, status `unverified`): Honeydew, Cosmo City, Enkomeni and MTN taxi ranks, and the Wanderers Bus Terminal. They are not on OSM, and coordinates are never guessed. *MTN Taxi Rank:* OSM tags Noord Taxi Rank with `alt_name` "MTN Noord Taxi Rank", but the owner confirmed on 2026-11-29 that MTN is a different rank, so it is kept separate and Noord has no MTN aliases. Add the real location once someone has checked it on the ground.
 - **Not included:** Putco. OSM only has Putco *depots* (where buses are parked), not passenger terminals. Bus depots are left out for the same reason.
 
 The file is a hand-checked snapshot, so imports are repeatable and don't depend on the Overpass API being up. Running the command again updates places by `external_ref`, but **never touches a place that staff have reviewed (its status changed) or deleted**.
