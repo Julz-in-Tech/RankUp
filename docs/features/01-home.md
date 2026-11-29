@@ -28,6 +28,12 @@ Nothing new. Recent searches live in `localStorage` under `rankup.recentSearches
 ## Rules and safeguards
 - **Changed by D22 (2026-11-12):** the home map requests the device position when it opens (high accuracy, no cached fix). Every other page still asks only after a tap. The position is kept in memory only (`OriginContext`), never stored, and sent nowhere except as the `nearby` query.
 - The page works fully without location access (CBD default + search).
+- **Requests on open (performance fix, 2026-11-29):**
+  - While the first GPS fix is on its way, nothing is requested ("Finding where you are…"). Ranks and alerts are then loaded once, for your real position.
+  - The CBD fallback is used only after location is denied, unavailable, timed out (20 s) or unsupported. It is requested once, and it stays on screen while **Try again** searches.
+  - A new fix within 50 m of the current one moves only the pin: no new requests and no map jump.
+  - The map and the status line only show ranks loaded for the current place. While another place's ranks load, the status says "Finding taxi ranks near …", never "within 10 km of you" with the old area's ranks.
+  - Tests: `frontend/src/app/app.test.tsx` ("location and requests on open").
 - Loading, empty and error states are shown in the status line, so a failed request never blanks the map.
 - No transport data is hard-coded: ranks come from the API with their verification labels.
 

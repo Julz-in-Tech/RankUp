@@ -9,8 +9,9 @@ export type GeolocationState =
   | { status: "denied" | "unavailable" | "unsupported" };
 
 /**
- * Asks for the device's location ONLY when `request()` is called (after the
- * user taps a button). Never on page load, never in the background.
+ * Asks for the device's location ONLY when `request()` is called: after the user
+ * taps a button, or as the home map opens (decision D22). Never in the background.
+ * A timeout counts as "unavailable".
  */
 export function useGeolocation({ highAccuracy = false }: { highAccuracy?: boolean } = {}) {
   const [state, setState] = useState<GeolocationState>({ status: "idle" });
