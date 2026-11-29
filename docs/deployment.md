@@ -42,6 +42,11 @@ The browser only ever talks to the Vercel address. Vercel forwards `/api` to Ren
 
 After this, every push to the deploy branch redeploys both automatically.
 
+## Keeping the API on the site's own address
+- The frontend calls **`/api/v1` only** (`frontend/src/api/client.ts`), never `https://….onrender.com`. The site's Content Security Policy (`connect-src 'self'` in `vercel.json`) blocks any other address, and the session cookie must stay first-party. A hard-coded Render address (commit `716a718`) once broke every request in production; `frontend/src/api/apiOrigin.test.ts` now fails if one comes back.
+- **`DJANGO_CSRF_TRUSTED_ORIGINS` on Render must be the exact Vercel address** (for example `https://rankup.vercel.app`, no trailing slash). Through the forwarding, Django sees Render's hostname as the host but the browser's `Origin` is the Vercel address. If the two don't match, every signed-in change (profile, reports, saved places) is refused with 403. Tested in `backend/apps/accounts/tests/test_proxied_auth.py`.
+- Never "fix" a blocked request by loosening the CSP (`connect-src *`) or by enabling CORS: route it through `/api` instead.
+
 ## Free plan limits
 - The Render free API **sleeps after about 15 minutes without visits**. The next visit wakes it, which takes up to a minute.
 - Render's free database is **temporary** (Render deletes free databases after a fixed period; check their current terms). Upgrade it before real users depend on it. Places can be reloaded with `import_places`, but accounts and reports could not.

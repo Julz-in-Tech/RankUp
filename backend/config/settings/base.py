@@ -150,7 +150,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 64 * 1024  # 64 KB max request body
 FILE_UPLOAD_MAX_MEMORY_SIZE = 64 * 1024
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 200
 
-# --- Security headers set by Django (nginx adds CSP/HSTS in production) ---------
+# --- Security headers set by Django (the website's CSP and HSTS come from frontend/vercel.json) ---
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"
