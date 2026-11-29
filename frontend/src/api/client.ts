@@ -6,7 +6,11 @@
  * - Errors come back as RFC 9457 "problem details" and are turned into ApiError.
  */
 
-const BASE = "https://rankup-api-8fjn.onrender.com/api/v1";
+// Same origin, never the API's own address: the browser would block a cross-site call
+// (no CORS on the API, and the site's CSP allows only connect-src 'self'), and the
+// session cookie would stop being first-party. Vite (dev) and vercel.json (production)
+// forward /api to the backend.
+const BASE = "/api/v1";
 
 export type QueryParams = Record<string, string | number | undefined | null>;
 
