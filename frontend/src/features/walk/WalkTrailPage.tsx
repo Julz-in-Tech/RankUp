@@ -103,7 +103,7 @@ export function WalkTrailPage() {
 
             {walk.routeBack && (
               <p className="card text-sm text-fg" role="status">
-                Walking route back to your start: <strong>{formatDistance(walk.routeBack.distance_m)}</strong>. Follow the mauve line.
+                Walking route back to your start: <strong>{formatDistance(walk.routeBack.distance_m)}</strong>. Follow the pink line.
               </p>
             )}
             {walk.routeError && (

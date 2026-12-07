@@ -40,7 +40,7 @@ export interface MapViewProps {
   /** The device's own position: drawn as a "You are here" pin with its accuracy ring. */
   userPosition?: LatLng | null;
   userAccuracyM?: number | null;
-  /** A recorded walk (features/18): the path you've walked, drawn as a sand line. */
+  /** A recorded walk (features/18): the path you've walked, drawn as a pink line. */
   trail?: LatLng[];
   /** Live community alerts (features/17), drawn as round warning pins. */
   alerts?: Alert[];
@@ -364,7 +364,7 @@ export default function MapView({
         )}
         {routeLine.length > 1 && (
           <>
-            {/* A dark edge under the mauve line keeps the route visible on every map view. */}
+            {/* A dark edge under the pink line keeps the route visible on every map view. */}
             <Polyline positions={routeLine} pathOptions={{ color: "#FFFFFF", weight: 9, opacity: 0.9 }} />
             <Polyline positions={routeLine} pathOptions={{ color: "#E5487F", weight: 5, opacity: 1 }} />
             {/* Where the walk starts (hidden while walking: the live dot shows where you are). */}
