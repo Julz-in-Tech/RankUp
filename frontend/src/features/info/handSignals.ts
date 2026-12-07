@@ -7,7 +7,8 @@
  * - The wording follows the source. Nothing is added from memory or guesswork.
  * - Each has an original drawing (HandSignalArt.tsx) and a text description of it.
  * - These are reported by others and not yet checked at ranks by RankUp, and the
- *   page says so. Verified guides replace them later.
+ *   page says so. The sources are kept here (not shown on the page, owner's choice
+ *   2026-12-07) so every sign can be traced back.
  *
  * Checked against the sources on 7 December 2026. Left out because no source could
  * be found: train station, shopping mall, T-junction, Sebenza.

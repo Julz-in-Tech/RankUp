@@ -242,6 +242,15 @@ export function useFares() {
   });
 }
 
+/** Approved minibus-taxi fares from one rank (the card that opens when you tap a rank). */
+export function useRankFares(placeId: string | undefined) {
+  return useQuery({
+    queryKey: ["taxi-fares", "from", placeId],
+    queryFn: ({ signal }) => apiGet<TaxiFare[]>("/fares/taxi", { origin_place_id: placeId }, signal),
+    enabled: Boolean(placeId),
+  });
+}
+
 /** Approved minibus-taxi fares (D25), optionally filtered by destination. */
 export function useTaxiFares(destination: string) {
   const q = destination.trim();

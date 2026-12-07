@@ -63,7 +63,7 @@ export function HelpPage() {
 
   return (
     <>
-      <PageHeader title="How can we help?" intro="New to getting around without a car? Start here." />
+      <PageHeader title="How can we help?" intro="New here? Start with these." />
       <div className="max-w-3xl space-y-4">
         <div className="relative">
           <label htmlFor="faq-search" className="sr-only">

@@ -30,7 +30,7 @@ export function AlertsPage() {
     <>
       <PageHeader
         title="Live alerts"
-        intro="See strikes, closed roads and closed ranks reported by passengers near you, and report what you see."
+        intro="Strikes, closures and delays near you."
       />
       <div className="space-y-6">
         <section className="card space-y-3">

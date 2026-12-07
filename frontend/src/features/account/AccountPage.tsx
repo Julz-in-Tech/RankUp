@@ -73,7 +73,7 @@ function SignedOut() {
     <>
       <PageHeader
         title={mode === "signin" ? "Sign in" : "Create an account"}
-        intro="You don't need an account to find transport. An account lets you save places, follow up on your reports and report safety problems."
+        intro="Optional. Save places and follow up on your reports."
       />
       <div className="mx-auto max-w-md space-y-4">
         <div className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-white/[0.03] p-1" role="tablist" aria-label="Account">

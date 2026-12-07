@@ -60,6 +60,7 @@ vi.mock("react-leaflet", () => {
     Polyline: Nothing,
     Circle: Nothing,
     CircleMarker: Nothing,
+    Tooltip: Nothing,
     useMap: () => fakeMap,
     useMapEvents: () => fakeMap,
   };

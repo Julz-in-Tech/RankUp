@@ -1,4 +1,4 @@
-import { Menu, PanelLeftClose, PanelLeftOpen, Phone, WifiOff, X } from "lucide-react";
+import { Menu, PanelLeftClose, PanelLeftOpen, Phone, WifiOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
@@ -7,7 +7,7 @@ import { AssistantChat } from "../features/assistant/AssistantChat";
 import { useIsOffline } from "../pwa";
 import { useSession } from "../api/auth";
 import { FirstLoginTour } from "../features/account/FirstLoginTour";
-import { ACCOUNT_PATH, ADMIN_ITEM, BOTTOM_NAV, HOME_BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, type NavItem } from "./navigation";
+import { ACCOUNT_PATH, ADMIN_ITEM, BOTTOM_NAV, HOME_BOTTOM_NAV, NAV_GROUPS, NAV_ITEMS, SERVICES_ITEM, type NavItem } from "./navigation";
 
 const byPath = new Map(NAV_ITEMS.map((item) => [item.to, item]));
 
@@ -34,7 +34,7 @@ function useSidebarOpen(): [boolean, (open: boolean) => void] {
   return [open, update];
 }
 
-/** One link in the desktop sidebar: icon + label, with a glass highlight when active. */
+/** One link in the desktop sidebar: icon + label, with a soft pink highlight when active. */
 function SidebarLink({ to, label, Icon }: NavItem) {
   return (
     <NavLink
@@ -43,15 +43,15 @@ function SidebarLink({ to, label, Icon }: NavItem) {
       className={({ isActive }) =>
         `group relative flex items-center gap-3 rounded-btn px-3 py-2.5 text-sm font-medium transition ${
           isActive
-            ? "bg-gradient-to-r from-brand-500/25 to-brand-500/5 text-white shadow-glass ring-1 ring-inset ring-brand-300/20"
-            : "text-fg-2 hover:bg-white/10 hover:text-fg"
+            ? "bg-accent-100 text-fg"
+            : "text-fg-2 hover:bg-white/5 hover:text-fg"
         }`
       }
     >
       {({ isActive }) => (
         <>
           <Icon
-            className={`h-5 w-5 shrink-0 transition ${isActive ? "text-brand-300" : "text-fg-3 group-hover:text-fg"}`}
+            className={`h-5 w-5 shrink-0 transition ${isActive ? "text-accent-300" : "text-fg-3 group-hover:text-fg"}`}
             aria-hidden="true"
           />
           {label}
@@ -79,7 +79,7 @@ export function AppShell() {
   // bottom bar shows destinations instead of a "Home" tab for the page you're on.
   const isMapHome = location.pathname === "/";
   const bottomPaths = isMapHome ? HOME_BOTTOM_NAV : BOTTOM_NAV;
-  const bottomItems = bottomPaths.map((path) => byPath.get(path)!);
+  const bottomItems = bottomPaths.map((path) => (path === SERVICES_ITEM.to ? SERVICES_ITEM : byPath.get(path)!));
   const moreItems = NAV_ITEMS.filter((item) => !bottomPaths.includes(item.to));
   const account = byPath.get(ACCOUNT_PATH)!;
   // Staff see the moderation dashboard in the menu (the server checks their rights again).
@@ -196,14 +196,14 @@ export function AppShell() {
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-[1100] border-t border-line bg-ink-950/80 backdrop-blur-2xl pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-4">
           {bottomItems.map(({ to, short, Icon }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 end={to === "/"}
                 className={({ isActive }) =>
-                  `flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive ? "text-brand-300" : "text-fg-3"}`
+                  `flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive ? "text-accent-300" : "text-fg-3"}`
                 }
               >
                 <Icon className="h-6 w-6" aria-hidden="true" />
@@ -211,23 +211,12 @@ export function AppShell() {
               </NavLink>
             </li>
           ))}
-          <li>
-            <button
-              type="button"
-              aria-expanded={moreOpen}
-              onClick={() => setMoreOpen(!moreOpen)}
-              className={`flex w-full flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${moreOpen ? "text-brand-300" : "text-fg-3"}`}
-            >
-              {moreOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-              More
-            </button>
-          </li>
         </ul>
       </nav>
 
       {/* "More" sheet (mobile) / menu (tablet) */}
       {moreOpen && (
-        <div className={`fixed inset-0 z-[1050] bg-black/60 backdrop-blur-sm ${sidebarOpen ? "lg:hidden" : ""}`} onClick={() => setMoreOpen(false)}>
+        <div className={`fixed inset-0 z-[1050] bg-black/30 ${sidebarOpen ? "lg:hidden" : ""}`} onClick={() => setMoreOpen(false)}>
           <nav
             aria-label="More"
             className="absolute inset-x-0 bottom-16 glass-solid rounded-t-card-lg p-4 md:bottom-auto md:left-auto md:right-4 md:top-20 md:w-72 md:rounded-card"
@@ -240,7 +229,7 @@ export function AppShell() {
                     to={to}
                     end={to === "/"}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-btn px-3 py-3 font-medium ${isActive ? "bg-brand-400/15 text-brand-300" : "text-fg hover:bg-white/10"}`
+                      `flex items-center gap-3 rounded-btn px-3 py-3 font-medium ${isActive ? "bg-accent-100 text-accent-300" : "text-fg hover:bg-white/5"}`
                     }
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />

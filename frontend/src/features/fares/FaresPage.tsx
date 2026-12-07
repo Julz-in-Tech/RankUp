@@ -26,7 +26,7 @@ export function FaresPage() {
   const fares = useFares();
   return (
     <>
-      <PageHeader title="Fares" intro="What a trip costs, from the operators' own published fares, so you can have the right amount ready." />
+      <PageHeader title="Fares" intro="Know what to pay before you go." />
       <div className="space-y-6">
         {fares.isPending ? (
           <LoadingState label="Loading fares…" />

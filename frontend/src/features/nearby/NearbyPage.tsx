@@ -5,8 +5,8 @@ export function NearbyPage() {
   return (
     <>
       <PageHeader
-        title="Nearby Transport"
-        intro="Taxi ranks, bus stops, train and Gautrain stations, metered taxis and more, closest first."
+        title="Nearby transport"
+        intro="All transport near you, closest first."
       />
       <TransportExplorer />
     </>

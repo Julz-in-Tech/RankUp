@@ -7,8 +7,8 @@ export function RankFinderPage() {
   return (
     <>
       <PageHeader
-        title="Taxi Ranks"
-        intro="Find ranks near you, or anywhere you're planning to go. Search by area or by rank name."
+        title="Taxi ranks"
+        intro="Near you, or by area or name."
       />
       <TransportExplorer
         fixedCategories={TAXI_RANKS}

@@ -24,9 +24,9 @@ export interface AlertStyle {
   bg: string;
 }
 
-const CAUTION = "#DCAE63"; // disruptions
-const DANGER = "#CF6A5F"; // personal safety
-const NEUTRAL = "#C4BBD3"; // traffic and waiting
+const CAUTION = "#F2C46D"; // disruptions
+const DANGER = "#F08A82"; // personal safety
+const NEUTRAL = "#C9D0DE"; // traffic and waiting
 
 const STYLES: Record<string, AlertStyle> = {
   taxi_strike: { Icon: Ban, bg: CAUTION },

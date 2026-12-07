@@ -14,7 +14,7 @@ export function StaffMfa({ user }: { user: SessionUser }) {
   const logout = useLogout();
   return (
     <>
-      <PageHeader title="Two-step verification" intro="Staff accounts need a code from an authenticator app (such as Google Authenticator or Microsoft Authenticator) every time they sign in." />
+      <PageHeader title="Two-step verification" intro="Staff sign-ins need a code from an authenticator app." />
       <div className="mx-auto max-w-md space-y-4">
         {user.mfa_enabled ? <VerifyCode /> : <SetUp />}
         <button type="button" className="btn-ghost" onClick={() => logout.mutate()}>

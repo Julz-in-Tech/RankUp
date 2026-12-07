@@ -6,15 +6,15 @@
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="14" fill="#3A2531" />
+      <rect width="64" height="64" rx="14" fill="#14213D" />
       <path
         d="M32 9c-9.9 0-18 7.8-18 17.5C14 39.6 32 55 32 55s18-15.4 18-28.5C50 16.8 41.9 9 32 9z"
-        fill="#ECE4DA"
+        fill="#FFFFFF"
       />
       <path
         d="M23.5 29 32 20.5 40.5 29M23.5 37 32 28.5 40.5 37"
         fill="none"
-        stroke="#C98C62"
+        stroke="#E5487F"
         strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"

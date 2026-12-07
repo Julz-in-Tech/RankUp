@@ -43,8 +43,8 @@ export function PickupInfoPage() {
   return (
     <>
       <PageHeader
-        title="E-hailing pickup information"
-        intro="Places where Uber, Bolt and other e-hailing drivers may not be able to pick you up, and where to meet them instead."
+        title="E-hailing pickups"
+        intro="Where to meet your Uber or Bolt driver."
       />
       <div className="space-y-6">
         <section className="card space-y-4">

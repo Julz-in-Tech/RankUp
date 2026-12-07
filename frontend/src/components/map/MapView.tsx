@@ -12,7 +12,7 @@ import L from "leaflet";
 import { Crosshair, Layers, LocateFixed, MapPin, Maximize2, Minimize2, Navigation } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 
 import type { Alert, LatLng, Place, WalkingRoute } from "../../api/types";
 import { useGeolocation } from "../../hooks/useGeolocation";
@@ -48,6 +48,8 @@ export interface MapViewProps {
   onSelectAlert?: (id: string) => void;
   /** For maps that already fill the screen (home): no full-screen button. */
   hideFullScreen?: boolean;
+  /** Show each place's name beside its pin (home map). */
+  showLabels?: boolean;
 }
 
 /** Places that haven't been mapped yet have no location, so they get no marker. */
@@ -64,8 +66,8 @@ let youAreHereIcon: L.DivIcon | null = null;
 function userPinIcon(): L.DivIcon {
   if (youAreHereIcon) return youAreHereIcon;
   const html = renderToStaticMarkup(
-    <span style={{ display: "block", filter: "drop-shadow(0 3px 6px rgba(0,0,0,.6))" }}>
-      <MapPin width={40} height={40} color="#19151B" fill="#ECE4DA" strokeWidth={1.75} />
+    <span style={{ display: "block", filter: "drop-shadow(0 2px 4px rgba(20,33,61,.35))" }}>
+      <MapPin width={40} height={40} color="#FFFFFF" fill="#14213D" strokeWidth={1.75} />
     </span>,
   );
   youAreHereIcon = L.divIcon({ html, className: "", iconSize: [40, 40], iconAnchor: [20, 38] });
@@ -91,9 +93,9 @@ function alertIcon(alertType: string, selected: boolean): L.DivIcon {
         height: size,
         borderRadius: "50%",
         background: bg,
-        color: "#19151B",
-        border: `3px solid ${selected ? "#ECE4DA" : "#19151B"}`,
-        boxShadow: "0 2px 10px rgba(5,3,6,.6)",
+        color: "#14213D",
+        border: `3px solid ${selected ? "#14213D" : "#FFFFFF"}`,
+        boxShadow: "0 1px 4px rgba(20,33,61,.3)",
       }}
     >
       <Icon width={selected ? 20 : 17} height={selected ? 20 : 17} strokeWidth={2.25} />
@@ -119,12 +121,12 @@ function markerIcon(iconKey: string, selected: boolean): L.DivIcon {
         justifyContent: "center",
         width: size,
         height: size,
-        borderRadius: 12,
+        borderRadius: "50%",
         background: bg,
         color: fg,
-        // On the dark map the selected marker gets a sand ring.
-        border: `3px solid ${selected ? "#ECE4DA" : "#19151B"}`,
-        boxShadow: selected ? "0 0 0 4px rgba(236,228,218,.22), 0 4px 14px rgba(5,3,6,.6)" : "0 2px 8px rgba(5,3,6,.55)",
+        // White ring normally; the selected marker gets a navy ring.
+        border: `3px solid ${selected ? "#14213D" : "#FFFFFF"}`,
+        boxShadow: selected ? "0 0 0 3px rgba(20,33,61,.18), 0 3px 10px rgba(20,33,61,.3)" : "0 1px 4px rgba(20,33,61,.3)",
       }}
     >
       <Icon width={selected ? 22 : 18} height={selected ? 22 : 18} />
@@ -145,10 +147,12 @@ const RankMarker = memo(function RankMarker({
   place,
   selected,
   onSelect,
+  label,
 }: {
   place: Place & { location: LatLng };
   selected: boolean;
   onSelect: (id: string) => void;
+  label: boolean;
 }) {
   const { lat, lng } = place.location;
   const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
@@ -162,7 +166,14 @@ const RankMarker = memo(function RankMarker({
       keyboard
       zIndexOffset={selected ? 1000 : 0}
       eventHandlers={eventHandlers}
-    />
+    >
+      {/* React escapes the name, so API text never becomes HTML. */}
+      {label && (
+        <Tooltip permanent direction="right" offset={[18, 0]} className="rank-label">
+          {place.name}
+        </Tooltip>
+      )}
+    </Marker>
   );
 });
 
@@ -252,6 +263,7 @@ export default function MapView({
   alerts = [],
   selectedAlertId = null,
   onSelectAlert,
+  showLabels = false,
 }: MapViewProps) {
   const [map, setMap] = useState<L.Map | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -304,8 +316,8 @@ export default function MapView({
     () =>
       places
         .filter(isMapped)
-        .map((place) => <RankMarker key={place.id} place={place} selected={place.id === selectedId} onSelect={onSelect} />),
-    [places, selectedId, onSelect],
+        .map((place) => <RankMarker key={place.id} place={place} selected={place.id === selectedId} onSelect={onSelect} label={showLabels} />),
+    [places, selectedId, onSelect, showLabels],
   );
 
   const alertMarkers = useMemo(
@@ -348,16 +360,16 @@ export default function MapView({
           />
         ))}
         {trailLine.length > 1 && (
-          <Polyline positions={trailLine} pathOptions={{ color: "#E0B48F", weight: 5, opacity: 0.9, lineCap: "round", lineJoin: "round" }} />
+          <Polyline positions={trailLine} pathOptions={{ color: "#E5487F", weight: 5, opacity: 0.9, lineCap: "round", lineJoin: "round" }} />
         )}
         {routeLine.length > 1 && (
           <>
             {/* A dark edge under the mauve line keeps the route visible on every map view. */}
-            <Polyline positions={routeLine} pathOptions={{ color: "#19151B", weight: 9, opacity: 0.85 }} />
-            <Polyline positions={routeLine} pathOptions={{ color: "#D3A2BD", weight: 5, opacity: 1 }} />
+            <Polyline positions={routeLine} pathOptions={{ color: "#FFFFFF", weight: 9, opacity: 0.9 }} />
+            <Polyline positions={routeLine} pathOptions={{ color: "#E5487F", weight: 5, opacity: 1 }} />
             {/* Where the walk starts (hidden while walking: the live dot shows where you are). */}
             {!livePosition && (
-              <CircleMarker center={routeLine[0]!} radius={7} pathOptions={{ color: "#D3A2BD", weight: 3, fillColor: "#19151B", fillOpacity: 1 }} />
+              <CircleMarker center={routeLine[0]!} radius={7} pathOptions={{ color: "#E5487F", weight: 3, fillColor: "#FFFFFF", fillOpacity: 1 }} />
             )}
           </>
         )}
@@ -368,7 +380,7 @@ export default function MapView({
               <Circle
                 center={[userPosition.lat, userPosition.lng]}
                 radius={userAccuracyM}
-                pathOptions={{ color: "#ECE4DA", weight: 1, fillColor: "#ECE4DA", fillOpacity: 0.12 }}
+                pathOptions={{ color: "#14213D", weight: 1, fillColor: "#14213D", fillOpacity: 0.08 }}
               />
             )}
             <Marker
@@ -384,7 +396,7 @@ export default function MapView({
           <CircleMarker
             center={[origin.lat, origin.lng]}
             radius={9}
-            pathOptions={{ color: "#19151B", weight: 3, fillColor: "#D3A2BD", fillOpacity: 1 }}
+            pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#E5487F", fillOpacity: 1 }}
           />
         )}
         {markers}
@@ -394,12 +406,12 @@ export default function MapView({
             <CircleMarker
               center={[youAreHere.lat, youAreHere.lng]}
               radius={18}
-              pathOptions={{ stroke: false, fillColor: "#ECE4DA", fillOpacity: 0.18 }}
+              pathOptions={{ stroke: false, fillColor: "#14213D", fillOpacity: 0.12 }}
             />
             <CircleMarker
               center={[youAreHere.lat, youAreHere.lng]}
               radius={8}
-              pathOptions={{ color: "#19151B", weight: 3, fillColor: "#ECE4DA", fillOpacity: 1 }}
+              pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#14213D", fillOpacity: 1 }}
             />
           </>
         )}

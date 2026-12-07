@@ -51,10 +51,13 @@ Files: `public/logo.svg` (full logo), `public/favicon.svg` (browser tab icon), `
 3. Same address = cookies stay first-party and **no CORS setup is needed**.
 4. When the backend API changes: `npm run api:types` regenerates `src/api/schema.d.ts`, and TypeScript shows every place that needs updating. CI fails if you forget.
 
-## Look and feel: Aubergine & Sand
-RankUp has **one** look, chosen by the owner on 2026-11-26 from three options shown side by side: dark plum with a soft mauve accent, clay-coloured rank pins and warm sand text. **No blue, no bright green, no pure white.** There is no light/dark switch, so never add `dark:` classes.
-- Flat colour only: no gradients or neon glows on buttons. Panels are quiet frosted glass (a faint sand fill, a hairline border and a little blur).
-- `white` is redefined in `tailwind.config.js` as the sand off-white `#ECE4DA`, so `bg-white/5`, `border-white/10` and `text-white` all follow the palette. Never hard-code `#FFFFFF`.
+## Look and feel: navy, white and a touch of pink
+RankUp has **one** look, chosen by the owner on 2026-12-07 (decision D23): minimal and light. There is no light/dark switch, so never add `dark:` classes.
+- **White page, navy text and actions.** Panels are flat white with a hairline border, not shadows, blur or gradients.
+- **Pink is rare on purpose:** taxi rank pins, the active tab, the logo, walking routes and fare amounts. Everything else is navy or grey.
+- **Few words:** page intros are one short line. Let buttons and icons explain the screen.
+- **Phone navigation:** four tabs (Home · Services · Alerts · Account). Every other feature is a tile on the Services page (`SERVICE_ITEMS` in `src/app/navigation.ts`).
+- `white` in `tailwind.config.js` is the **tint** colour for hairlines and quiet fills (`bg-white/5`, `border-white/10`), so on this light page it is navy. For a real white fill use `bg-ink-950`.
 - Use the shared classes in `src/index.css` instead of picking colours by hand:
 
 | Class | Use |
@@ -65,22 +68,22 @@ RankUp has **one** look, chosen by the owner on 2026-11-26 from three options sh
 | `.input` | Text inputs, selects and text areas |
 | `.btn-primary` / `.btn-secondary` / `.btn-ghost` / `.chip` / `.link` | Buttons, filter chips and links |
 
-- Text tokens: `fg` (headings), `fg-2` (body, secondary), `fg-3` (hints); `line` for hairline borders; `.num` for numbers that line up.
-- The street map tiles are inverted and tinted plum with a CSS filter (`.rankup-tiles-dark` in `src/index.css`). The tile provider itself is unchanged (decision D5).
+- Text tokens: `fg` (headings), `fg-2` (secondary), `fg-3` (hints); `line` for hairline borders; `.num` for numbers that line up.
+- Street map tiles are softened to grey with a CSS filter (`.rankup-tiles-dark` in `src/index.css`, name kept from the earlier look) so the pink rank pins stand out. The tile provider is unchanged (decision D5).
 - Map pin colours live in `src/components/map/categoryStyle.tsx` (transport types) and `alertStyle.tsx` (live alerts).
 
 ## Design tokens
 | Token | Colour | Use |
 |---|---|---|
-| `ink-950` | Dark plum `#19151B` | Page background (`ink-700`–`900` for raised surfaces and chrome) |
-| `fg` / `fg-2` / `fg-3` | Sand `#ECE4DA` / `#B5AAA3` / `#8F8480` | Text: headings / body / hints |
-| `brand-500` | Mauve `#A7708F` | Primary buttons (dark text on top) |
-| `brand-300` | Light mauve `#D3A2BD` | Links, active navigation, icons |
-| `accent-500` | Clay `#C98C62` | Taxi rank pins, the Report button, "show my location" (`accent-300` for clay text) |
-| `verified-300` | Olive `#C9C59A` | Verified / official badges |
-| `caution-300` | Amber `#E6C07C` | Unconfirmed, may be out of date, live alerts |
-| `danger-300` / `danger-600` | Brick `#E39087` / `#AC3D36` | Error text / emergency button |
-| `info-300` | Lavender grey `#C4BBD3` | Information notes |
+| `ink-950` / `ink-800` / `ink-700` | White `#FFFFFF` / mist `#F3F5F9` / `#E3E7EE` | Page and panels / quiet fills / strong hairlines |
+| `fg` / `fg-2` / `fg-3` | Navy `#14213D` / `#4A5570` / `#677189` | Text: headings / secondary / hints (all WCAG AA on white) |
+| `brand-500` | Navy `#14213D` | Primary buttons and selected chips (white text) |
+| `brand-300` | Navy `#24365F` | Links and icons |
+| `accent-500` / `accent-300` | Pink `#E5487F` / `#C9306A` | Rank pins, active tab, logo / pink text (fares) |
+| `verified-300` | Green `#2F6B4A` | Verified / official badges |
+| `caution-300` | Amber `#8A5A0B` | Unconfirmed, may be out of date, live alerts |
+| `danger-300` / `danger-600` | Red `#B42F27` / `#C0362D` | Error text / emergency button |
+| `info-300` | Slate `#4A5570` | Information notes |
 
 Status colours: use the **300** shade for text and icons, and the **400** shade at low opacity for tints (for example `bg-verified-400/10`).
 
