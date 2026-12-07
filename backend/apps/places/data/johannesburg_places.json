@@ -1,5 +1,5 @@
 {
-  "about": "Johannesburg transport places for RankUp. Built 2026-11-02 from OpenStreetMap (Overpass API) and checked by hand. Load with: python manage.py import_places. Re-running updates records by external_ref.",
+  "about": "Gauteng transport places for RankUp (the file name is historical: it started with Johannesburg). Built 2026-11-02 from OpenStreetMap (Overpass API) and checked by hand; on 2026-12-07 every taxi rank OpenStreetMap has inside Gauteng was added (unnamed ones are named after their street, from Nominatim). Load with: python manage.py import_places. Re-running updates records by external_ref.",
   "sources": {
     "openstreetmap": {
       "name": "OpenStreetMap",
@@ -36,7 +36,8 @@
       "address_text": "Bree Street, Johannesburg CBD",
       "aliases": [
         "Bree Taxi Rank",
-        "Bree"
+        "Bree",
+        "Metro Mall"
       ],
       "name": "Bree Street Taxi Rank",
       "category": "taxi_rank",
@@ -591,6 +592,1222 @@
         "Diepsloot"
       ],
       "name": "Taxi rank, Zonki'Zizwe Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/601354605",
+      "lat": -25.8565529,
+      "lng": 28.1421644,
+      "description": "Named \"Wierdapark Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Ruimte Road, Wierdapark",
+      "aliases": [],
+      "name": "Wierdapark Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/893276355",
+      "lat": -26.3040638,
+      "lng": 28.4476075,
+      "description": "Named \"Selcourt Taxi\" on OpenStreetMap.",
+      "address_text": "Charterland Avenue, Selcourt",
+      "aliases": [],
+      "name": "Selcourt Taxi",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/931684229",
+      "lat": -25.7887572,
+      "lng": 28.3280726,
+      "description": "Named \"Faerie Glen Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Solomon Mahlangu Drive, Wapadrand",
+      "aliases": [],
+      "name": "Faerie Glen Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/2407414803",
+      "lat": -26.142807,
+      "lng": 28.0415396,
+      "description": "Named \"Rosebank Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Cradock Avenue, Rosebank",
+      "aliases": [],
+      "name": "Rosebank Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/2430177941",
+      "lat": -25.4887247,
+      "lng": 28.0078162,
+      "description": "Named \"Klipgat Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Klipgat Main Road",
+      "aliases": [],
+      "name": "Klipgat Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/2964517181",
+      "lat": -26.5041725,
+      "lng": 27.8757839,
+      "description": "Named \"Naledi Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Palm Drive",
+      "aliases": [],
+      "name": "Naledi Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/3807927246",
+      "lat": -26.4647354,
+      "lng": 27.8473483,
+      "description": "Named \"Driezik Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Drieziek",
+      "aliases": [],
+      "name": "Driezik Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/5491750195",
+      "lat": -26.252685,
+      "lng": 28.3338109,
+      "description": "Named \"Taxi Rank ER011\" on OpenStreetMap.",
+      "address_text": "Karee Street, Larrendale",
+      "aliases": [],
+      "name": "Taxi Rank ER011",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6909603621",
+      "lat": -26.1661282,
+      "lng": 28.0530128,
+      "description": "Named \"Killarney Taxi Rank - JR069\" on OpenStreetMap.",
+      "address_text": "1st Street, Killarney",
+      "aliases": [
+        "Killarney Taxi Rank"
+      ],
+      "name": "Killarney Taxi Rank - JR069",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6909629863",
+      "lat": -26.1755048,
+      "lng": 28.043064,
+      "description": "Named \"Parktown Taxi Rank - JR068\" on OpenStreetMap.",
+      "address_text": "Queens Road, Parktown",
+      "aliases": [
+        "Parktown Taxi Rank"
+      ],
+      "name": "Parktown Taxi Rank - JR068",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7077937742",
+      "lat": -25.7745423,
+      "lng": 28.0519097,
+      "description": "Named \"Atteridgeville Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Masopha Street, Saulsville",
+      "aliases": [],
+      "name": "Atteridgeville Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7504053998",
+      "lat": -26.3193781,
+      "lng": 27.8244907,
+      "description": "Named \"Lenasia Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Station Place, Lenasia",
+      "aliases": [],
+      "name": "Lenasia Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7578507925",
+      "lat": -26.3426107,
+      "lng": 28.2184466,
+      "description": "Named \"Vosloorus Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Biermann Avenue, Vosloorus",
+      "aliases": [],
+      "name": "Vosloorus Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/9611917250",
+      "lat": -25.739367,
+      "lng": 28.1735131,
+      "description": "Named \"Marabastad\" on OpenStreetMap.",
+      "address_text": "2nd Street, Pretoria",
+      "aliases": [
+        "Marabastad"
+      ],
+      "name": "Marabastad Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/10295951636",
+      "lat": -26.1805015,
+      "lng": 27.698974,
+      "description": "Named \"Randfontein Station Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Railway Street, West Porges",
+      "aliases": [],
+      "name": "Randfontein Station Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/12888338681",
+      "lat": -25.7707935,
+      "lng": 28.2353321,
+      "description": "Named \"Brooklyn Mall Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Fehrsen Street, New Muckleneuk",
+      "aliases": [],
+      "name": "Brooklyn Mall Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13018451367",
+      "lat": -25.7434764,
+      "lng": 28.195254,
+      "description": "Named \"Moreleta taxi 1\" on OpenStreetMap.",
+      "address_text": "Sisulu Street, Pretoria",
+      "aliases": [],
+      "name": "Moreleta taxi 1",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13018468070",
+      "lat": -25.7445354,
+      "lng": 28.1927605,
+      "description": "Named \"Danville taxi\" on OpenStreetMap.",
+      "address_text": "Lilian Ngoyi Street, Pretoria",
+      "aliases": [],
+      "name": "Danville taxi",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13185393901",
+      "lat": -25.7464321,
+      "lng": 28.1855229,
+      "description": "Named \"Danville taxi\" on OpenStreetMap.",
+      "address_text": "Bosman Street, Pretoria",
+      "aliases": [],
+      "name": "Danville taxi",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13414969901",
+      "lat": -25.808317,
+      "lng": 28.2991138,
+      "description": "Named \"Taxi to wekker\" on OpenStreetMap.",
+      "address_text": "Rubenstein Drive, Constantia Park",
+      "aliases": [],
+      "name": "Taxi to wekker",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13911512601",
+      "lat": -25.7459735,
+      "lng": 28.192883,
+      "description": "Named \"Taxi to Hatfield\" on OpenStreetMap.",
+      "address_text": "Lilian Ngoyi Street, Pretoria",
+      "aliases": [],
+      "name": "Taxi to Hatfield",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/130423204",
+      "lat": -26.1075288,
+      "lng": 28.0559228,
+      "description": "Named \"Sandton (Gautrain) Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Nelson Boulevard, Sandown",
+      "aliases": [],
+      "name": "Sandton (Gautrain) Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/151365729",
+      "lat": -25.7385744,
+      "lng": 28.1807951,
+      "description": "Named \"Marabastad to Midrand\" on OpenStreetMap.",
+      "address_text": "Kgosi Mampuru Street, Pretoria",
+      "aliases": [],
+      "name": "Marabastad to Midrand",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/235097748",
+      "lat": -25.7560153,
+      "lng": 28.1839972,
+      "description": "Named \"Bosman Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Jeff Masemola Street, Pretoria",
+      "aliases": [],
+      "name": "Bosman Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/236241297",
+      "lat": -26.1064096,
+      "lng": 28.0581099,
+      "description": "Named \"Sandton (Stella Str) Taxi Cabs\" on OpenStreetMap.",
+      "address_text": "Stella Street, Sandown",
+      "aliases": [],
+      "name": "Sandton (Stella Str) Taxi Cabs",
+      "category": "metered_taxi",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/422239066",
+      "lat": -26.1997945,
+      "lng": 28.0368069,
+      "description": "Named \"Taxi Rank - JR107\" on OpenStreetMap.",
+      "address_text": "Newtown",
+      "aliases": [
+        "Taxi Rank"
+      ],
+      "name": "Taxi Rank - JR107",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/444254259",
+      "lat": -26.133189,
+      "lng": 28.1629303,
+      "description": "Named \"Eastleigh Commuter Centre\" on OpenStreetMap.",
+      "address_text": "Edendale Road East, Edenvale",
+      "aliases": [],
+      "name": "Eastleigh Commuter Centre",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/668897308",
+      "lat": -26.0954497,
+      "lng": 28.0069393,
+      "description": "Named \"Randburg Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Jan Smuts Avenue, Bordeaux",
+      "aliases": [],
+      "name": "Randburg Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/697070092",
+      "lat": -25.4044731,
+      "lng": 28.2835463,
+      "description": "Named \"Hammanskraal Taxi Rank\" on OpenStreetMap.",
+      "address_text": "R101, Hammanskraal",
+      "aliases": [],
+      "name": "Hammanskraal Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/738148047",
+      "lat": -26.210237,
+      "lng": 28.0350721,
+      "description": "Named \"Westgate Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Anderson Street, Marshalltown",
+      "aliases": [],
+      "name": "Westgate Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/779476870",
+      "lat": -26.2594489,
+      "lng": 27.942013,
+      "description": "Named \"Bara Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Motsoaledi View",
+      "aliases": [],
+      "name": "Bara Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/882152864",
+      "lat": -26.1817457,
+      "lng": 28.1189528,
+      "description": "Named \"Eastgate Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Eastgate Lane, Morninghill",
+      "aliases": [],
+      "name": "Eastgate Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1010779232",
+      "lat": -26.2601608,
+      "lng": 27.9031332,
+      "description": "Named \"Maponya Mall Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Chris Hani Road, Klipspruit",
+      "aliases": [],
+      "name": "Maponya Mall Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1047401772",
+      "lat": -26.0350256,
+      "lng": 28.1924395,
+      "description": "Named \"Taxi Rank Shopping mall\" on OpenStreetMap.",
+      "address_text": "Zuurfontein Street, Thembisa",
+      "aliases": [],
+      "name": "Taxi Rank Shopping mall",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1143880273",
+      "lat": -26.3576544,
+      "lng": 28.2214301,
+      "description": "Named \"Thelle Mogoerane Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Vosloorus",
+      "aliases": [],
+      "name": "Thelle Mogoerane Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1313400350",
+      "lat": -26.378294,
+      "lng": 27.8865473,
+      "description": "Named \"Vlakfontein Public Transport Facility\" on OpenStreetMap.",
+      "address_text": "Vlakfontein",
+      "aliases": [],
+      "name": "Vlakfontein Public Transport Facility",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1423904106",
+      "lat": -26.0970199,
+      "lng": 27.7709434,
+      "description": "Named \"Krugersdorp Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Pretoria Street, Olivanna",
+      "aliases": [],
+      "name": "Krugersdorp Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565029988",
+      "lat": -26.2124728,
+      "lng": 28.0456804,
+      "description": "Named \"Faraday Taxi Rank\" on OpenStreetMap.",
+      "address_text": "M2, Marshalltown",
+      "aliases": [],
+      "name": "Faraday Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1567539144",
+      "lat": -26.2434086,
+      "lng": 27.9490742,
+      "description": "Named \"Diepkloof Square Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Immink Drive, Johannesburg",
+      "aliases": [],
+      "name": "Diepkloof Square Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1568244634",
+      "lat": -26.2114817,
+      "lng": 28.169336,
+      "description": "Named \"Germiston Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Institute Street, Georgetown",
+      "aliases": [
+        "ER090"
+      ],
+      "name": "Germiston Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1570191172",
+      "lat": -25.7385964,
+      "lng": 28.1959988,
+      "description": "Named \"Embalenhle Taxi Rank (TR067)\" on OpenStreetMap.",
+      "address_text": "Soutpansberg Road, Pretoria",
+      "aliases": [],
+      "name": "Embalenhle Taxi Rank (TR067)",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571452094",
+      "lat": -26.0206111,
+      "lng": 28.2013743,
+      "description": "Named \"Thembisa Taxi Rank - ER019, Esangweni\" on OpenStreetMap.",
+      "address_text": "Thiteng",
+      "aliases": [
+        "Thembisa Taxi Rank"
+      ],
+      "name": "Thembisa Taxi Rank - ER019, Esangweni",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571478063",
+      "lat": -25.8580581,
+      "lng": 28.1825843,
+      "description": "Named \"Centurion Taxi Rank-TR033\" on OpenStreetMap.",
+      "address_text": "Hendrik Verwoerd Drive, Lyttelton L.H.",
+      "aliases": [],
+      "name": "Centurion Taxi Rank-TR033",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571638761",
+      "lat": -26.0058913,
+      "lng": 28.2493176,
+      "description": "Named \"Oakmoor East Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Pretoria Road, Thembisa",
+      "aliases": [],
+      "name": "Oakmoor East Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571638772",
+      "lat": -26.0060686,
+      "lng": 28.2478214,
+      "description": "Named \"Oakwood Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Caleni",
+      "aliases": [],
+      "name": "Oakwood Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571651627",
+      "lat": -25.8351871,
+      "lng": 28.2100091,
+      "description": "Named \"TR048\" on OpenStreetMap.",
+      "address_text": "Botha Avenue, Lyttelton Manor",
+      "aliases": [],
+      "name": "Taxi Rank TR048",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1572495261",
+      "lat": -26.2592868,
+      "lng": 27.9400325,
+      "description": "Named \"Taxi Rank JR288\" on OpenStreetMap.",
+      "address_text": "Motsoaledi View",
+      "aliases": [],
+      "name": "Taxi Rank JR288",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1574173032",
+      "lat": -26.1605793,
+      "lng": 27.8702411,
+      "description": "Named \"Roodepoort Station Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Kroon Street, Roodepoort-Noord",
+      "aliases": [],
+      "name": "Roodepoort Station Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1574192286",
+      "lat": -26.1633737,
+      "lng": 27.8679609,
+      "description": "Named \"Roodepoort Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Nefdt Street, Roodepoort-Noord",
+      "aliases": [],
+      "name": "Roodepoort Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1574194060",
+      "lat": -26.1195359,
+      "lng": 27.8133615,
+      "description": "Named \"Luipaardsvlei Station Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Barratt Road, Lewisham",
+      "aliases": [],
+      "name": "Luipaardsvlei Station Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1579726892",
+      "lat": -26.0161122,
+      "lng": 27.938224,
+      "description": "Named \"Cosmo City Mall Taxi Rank\" on OpenStreetMap.",
+      "address_text": "South Dakota Crescent, Cosmo City",
+      "aliases": [],
+      "name": "Cosmo City Mall Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21855931",
+      "lat": -26.1579705,
+      "lng": 27.8705839,
+      "description": "Named \"Roodepoort Taxi Rank JR381\" on OpenStreetMap.",
+      "address_text": "5th Avenue, Manufacta",
+      "aliases": [],
+      "name": "Roodepoort Taxi Rank JR381",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/558589617",
+      "lat": -26.0664727,
+      "lng": 28.0751343,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Bowling Avenue, Gallo Manor",
+      "aliases": [
+        "Gallo Manor"
+      ],
+      "name": "Taxi rank, Bowling Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1137617924",
+      "lat": -26.1873843,
+      "lng": 27.9737069,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Fuel Road, Westbury Ext 3",
+      "aliases": [
+        "Westbury Ext 3"
+      ],
+      "name": "Taxi rank, Fuel Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1300616559",
+      "lat": -25.8399234,
+      "lng": 28.3274593,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Jollify Main Road, Mooikloof",
+      "aliases": [
+        "Mooikloof"
+      ],
+      "name": "Taxi rank, Jollify Main Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1330392901",
+      "lat": -26.1592864,
+      "lng": 28.2805378,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Reier Road, Atlasville",
+      "aliases": [
+        "Atlasville"
+      ],
+      "name": "Taxi rank, Reier Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1526145070",
+      "lat": -26.1836972,
+      "lng": 28.3186264,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Voortrekker Road, Kleinfontein Lake",
+      "aliases": [
+        "Kleinfontein Lake"
+      ],
+      "name": "Taxi rank, Voortrekker Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6172101166",
+      "lat": -26.3404462,
+      "lng": 27.47417,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Terrier Avenue, Blybank",
+      "aliases": [
+        "Blybank"
+      ],
+      "name": "Taxi rank, Terrier Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7477582978",
+      "lat": -26.1871496,
+      "lng": 28.3973448,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Isibusiso Street, Modderbee",
+      "aliases": [
+        "Modderbee"
+      ],
+      "name": "Taxi rank, Isibusiso Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7477841940",
+      "lat": -26.4094678,
+      "lng": 28.1788132,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "14th Avenue, Magagula",
+      "aliases": [
+        "Magagula"
+      ],
+      "name": "Taxi rank, 14th Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7496984604",
+      "lat": -26.2497302,
+      "lng": 28.4388426,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "1st Street, Oranjehof",
+      "aliases": [
+        "Oranjehof"
+      ],
+      "name": "Taxi rank, 1st Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7496984692",
+      "lat": -26.2536669,
+      "lng": 28.4381439,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "1st Street, Oranjehof",
+      "aliases": [
+        "Oranjehof"
+      ],
+      "name": "Taxi rank, 1st Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7661576728",
+      "lat": -26.218636,
+      "lng": 28.2451898,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Railway Street, Plantation",
+      "aliases": [
+        "Plantation"
+      ],
+      "name": "Taxi rank, Railway Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7661577320",
+      "lat": -26.2093006,
+      "lng": 28.2873595,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Commissioner Street, Benoni",
+      "aliases": [
+        "Benoni"
+      ],
+      "name": "Taxi rank, Commissioner Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7741737514",
+      "lat": -26.240461,
+      "lng": 28.3615789,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Station Road, Anzac",
+      "aliases": [
+        "Anzac"
+      ],
+      "name": "Taxi rank, Station Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7745711805",
+      "lat": -26.167557,
+      "lng": 28.2056265,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Jet Park Road, Elandsfontein Rail",
+      "aliases": [
+        "Elandsfontein Rail"
+      ],
+      "name": "Taxi rank, Jet Park Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/8132680212",
+      "lat": -26.2628737,
+      "lng": 27.8478017,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Mabalane Street, Mapetla",
+      "aliases": [
+        "Mapetla"
+      ],
+      "name": "Taxi rank, Mabalane Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/8243931965",
+      "lat": -26.2740074,
+      "lng": 28.1234685,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Ring Road East, Raceview",
+      "aliases": [
+        "Raceview"
+      ],
+      "name": "Taxi rank, Ring Road East",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/8887736990",
+      "lat": -26.6729462,
+      "lng": 27.9346715,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Union Street, Peacehaven",
+      "aliases": [
+        "Peacehaven"
+      ],
+      "name": "Taxi rank, Union Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/9258046700",
+      "lat": -26.0701864,
+      "lng": 27.8345172,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Krugersdorp",
+      "aliases": [
+        "Krugersdorp"
+      ],
+      "name": "Taxi rank, Krugersdorp",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/11883661458",
+      "lat": -26.3199659,
+      "lng": 27.6515552,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Davies Street, Westonaria",
+      "aliases": [
+        "Westonaria"
+      ],
+      "name": "Taxi rank, Davies Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/12556088503",
+      "lat": -26.1886427,
+      "lng": 28.1213686,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Bradford Road, Oriel",
+      "aliases": [
+        "Oriel"
+      ],
+      "name": "Taxi rank, Bradford Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/12615427125",
+      "lat": -26.5040037,
+      "lng": 27.8591313,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Link Road, Midvaal Local Municipality",
+      "aliases": [],
+      "name": "Taxi rank, Link Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/14274221341",
+      "lat": -26.260811,
+      "lng": 27.9000418,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Chris Hani Road, Klipspruit",
+      "aliases": [
+        "Klipspruit"
+      ],
+      "name": "Taxi rank, Chris Hani Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/148254570",
+      "lat": -25.4094327,
+      "lng": 28.2813213,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Douglas Rens Road, Hammanskraal",
+      "aliases": [
+        "Hammanskraal"
+      ],
+      "name": "Taxi rank, Douglas Rens Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/230195883",
+      "lat": -26.0384859,
+      "lng": 28.0656885,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Witkoppen Road, Sunninghill",
+      "aliases": [
+        "Sunninghill"
+      ],
+      "name": "Taxi rank, Witkoppen Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/433801457",
+      "lat": -25.7509542,
+      "lng": 28.1824293,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Nana Sita Street, Salvokop",
+      "aliases": [
+        "Salvokop"
+      ],
+      "name": "Taxi rank, Nana Sita Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/478689677",
+      "lat": -26.6776337,
+      "lng": 27.9338305,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Union Street, Leeuhof",
+      "aliases": [
+        "Leeuhof"
+      ],
+      "name": "Taxi rank, Union Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/667689507",
+      "lat": -26.3468711,
+      "lng": 27.8901063,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Azalia Street, Lehae",
+      "aliases": [
+        "Lehae"
+      ],
+      "name": "Taxi rank, Azalia Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/754718239",
+      "lat": -26.6912112,
+      "lng": 27.7970212,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Dube Street, Bophelong",
+      "aliases": [
+        "Bophelong"
+      ],
+      "name": "Taxi rank, Dube Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/754718244",
+      "lat": -26.6895527,
+      "lng": 27.7971307,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Amed Kathrada Avenue, Emfuleni",
+      "aliases": [],
+      "name": "Taxi rank, Amed Kathrada Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/810545632",
+      "lat": -26.2356729,
+      "lng": 27.9016059,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Ndlovu Street, Johannesburg",
+      "aliases": [],
+      "name": "Taxi rank, Ndlovu Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/810556250",
+      "lat": -26.3554246,
+      "lng": 28.1969595,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M C Botha Drive, Ekurhuleni",
+      "aliases": [],
+      "name": "Taxi rank, M C Botha Drive",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/810828259",
+      "lat": -26.471835,
+      "lng": 27.8698271,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Link Road, Ennerdale",
+      "aliases": [
+        "Ennerdale"
+      ],
+      "name": "Taxi rank, Link Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/812512821",
+      "lat": -26.3262591,
+      "lng": 28.1846151,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Moagi Street",
+      "aliases": [],
+      "name": "Taxi rank, Moagi Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/812524414",
+      "lat": -26.3281476,
+      "lng": 28.1438766,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Rakoma Street, Maphanga",
+      "aliases": [
+        "Maphanga"
+      ],
+      "name": "Taxi rank, Rakoma Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/846201029",
+      "lat": -26.1988875,
+      "lng": 28.0390331,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Harrison Street, Braamfontein",
+      "aliases": [
+        "Braamfontein"
+      ],
+      "name": "Taxi rank, Harrison Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1010779221",
+      "lat": -26.2586583,
+      "lng": 27.9033632,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Sifotho Street, Klipspruit",
+      "aliases": [
+        "Klipspruit"
+      ],
+      "name": "Taxi rank, Sifotho Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1010820903",
+      "lat": -26.1790544,
+      "lng": 28.1181363,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Morninghill",
+      "aliases": [
+        "Morninghill"
+      ],
+      "name": "Taxi rank, Morninghill",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1185727789",
+      "lat": -26.3115309,
+      "lng": 28.3895257,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Nongoma Street, White City",
+      "aliases": [
+        "White City"
+      ],
+      "name": "Taxi rank, Nongoma Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1231587368",
+      "lat": -26.3328836,
+      "lng": 27.8656206,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Capella Street, Lehae",
+      "aliases": [
+        "Lehae"
+      ],
+      "name": "Taxi rank, Capella Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1456854233",
+      "lat": -26.174324,
+      "lng": 27.9113563,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Dan Street, Florida",
+      "aliases": [
+        "Florida"
+      ],
+      "name": "Taxi rank, Dan Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1566578893",
+      "lat": -25.7507911,
+      "lng": 28.1849545,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Nana Sita Street, Salvokop",
+      "aliases": [
+        "Salvokop"
+      ],
+      "name": "Taxi rank, Nana Sita Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1568244678",
+      "lat": -26.214593,
+      "lng": 28.1690033,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Rand Road, Georgetown",
+      "aliases": [
+        "Georgetown"
+      ],
+      "name": "Taxi rank, Rand Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942076",
+      "lat": -25.4952826,
+      "lng": 28.0880673,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M17, Tshwane",
+      "aliases": [],
+      "name": "Taxi rank, M17",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942077",
+      "lat": -25.4940047,
+      "lng": 28.0885893,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M17, Tshwane",
+      "aliases": [],
+      "name": "Taxi rank, M17",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942110",
+      "lat": -25.4978277,
+      "lng": 28.090841,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M20, Tshwane",
+      "aliases": [],
+      "name": "Taxi rank, M20",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942111",
+      "lat": -25.4959427,
+      "lng": 28.0912276,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Buitekant Road",
+      "aliases": [],
+      "name": "Taxi rank, Buitekant Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1572495307",
+      "lat": -26.259171,
+      "lng": 27.9380266,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Chris Hani Road, Power Park",
+      "aliases": [
+        "Power Park"
+      ],
+      "name": "Taxi rank, Chris Hani Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1572495325",
+      "lat": -26.258993,
+      "lng": 27.9359649,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Chris Hani Road, Power Park",
+      "aliases": [
+        "Power Park"
+      ],
+      "name": "Taxi rank, Chris Hani Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1573423045",
+      "lat": -26.2244911,
+      "lng": 28.252618,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Trichardts Road, Parkdene",
+      "aliases": [
+        "Parkdene"
+      ],
+      "name": "Taxi rank, Trichardts Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1576044609",
+      "lat": -25.6777228,
+      "lng": 28.1835677,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Paul Kruger Street, Annlin-Wes",
+      "aliases": [
+        "Annlin-Wes"
+      ],
+      "name": "Taxi rank, Paul Kruger Street",
       "category": "taxi_rank",
       "source": "openstreetmap"
     }

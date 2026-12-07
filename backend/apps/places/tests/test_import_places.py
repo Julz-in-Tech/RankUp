@@ -120,6 +120,21 @@ def test_bundled_johannesburg_file_loads():
     assert TransportPlace.objects.filter(location__isnull=True).count() == 5
 
 
+def test_bundled_file_covers_gauteng_taxi_ranks():
+    """Every Gauteng taxi rank on OpenStreetMap was added on 2026-12-07 (Pretoria, East and West Rand, Vaal)."""
+    call_command("import_places", file=DEFAULT_FILE)
+    ranks = TransportPlace.objects.filter(category__code="taxi_rank")
+    names = set(ranks.values_list("name", flat=True))
+    assert {"Bosman Taxi Rank", "Marabastad Taxi Rank", "Germiston Taxi Rank", "Krugersdorp Taxi Rank"} <= names
+    assert ranks.count() >= 100
+    # Unnamed ranks are named after their street, never after a council ward.
+    assert not any("Ward" in name for name in names)
+    # Metro Mall is the same place as Bree Street Taxi Rank, not a second rank.
+    bree = TransportPlace.objects.get(external_ref="osm:node/7886257586")
+    assert "Metro Mall" in bree.aliases.values_list("alias", flat=True)
+    assert not TransportPlace.objects.filter(name__startswith="Metro Mall").exists()
+
+
 def test_mtn_and_noord_are_different_ranks():
     """MTN Taxi Rank is not Noord Taxi Rank (owner, 2026-11-29), despite OSM's alt_name."""
     call_command("import_places", file=DEFAULT_FILE)
