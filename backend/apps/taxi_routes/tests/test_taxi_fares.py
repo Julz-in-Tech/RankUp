@@ -39,11 +39,13 @@ def test_reimport_moves_the_mtn_routes_and_fares_off_noord(tmp_path):
     old = tmp_path / "routes.json"
     old.write_text(json.dumps(data), encoding="utf-8")
     call_command("import_routes", file=old)
-    assert TaxiRoute.objects.filter(origin_place=noord()).count() == 7
+    # The owner's routes only: the NLTIS register has its own routes from Noord.
+    owner = TaxiRoute.objects.filter(external_ref__startswith="rankup:owner:")
+    assert owner.filter(origin_place=noord()).count() == 7
 
     call_command("import_routes")
-    assert TaxiRoute.objects.filter(origin_place=noord()).count() == 0
-    assert TaxiRoute.objects.filter(origin_place=mtn()).count() == 7
+    assert owner.filter(origin_place=noord()).count() == 0
+    assert owner.filter(origin_place=mtn()).count() == 7
     assert TaxiFare.objects.filter(origin_place=noord()).count() == 0
     moved = TaxiFare.objects.filter(origin_place=mtn()).values_list("destination_label", flat=True)
     assert set(moved) == {
@@ -129,3 +131,25 @@ def test_five_fares_a_day_per_phone(owner_data):
     body = {"origin_place_id": str(noord().id), "destination": "Sandton", "amount": "23"}
     codes = [phone.post("/api/v1/fares/taxi", body, format="json").status_code for _ in range(6)]
     assert codes == [201] * 5 + [429]
+
+
+def test_nltis_register_routes_are_official_source_but_not_yet_verified(owner_data):
+    """Registered routes (NLTIS) come from an official register, but registered is not running."""
+    register = TaxiRoute.objects.filter(external_ref__startswith="nltis:route:")
+    assert register.count() >= 1000
+    assert set(register.values_list("verification_status", flat=True)) == {"unverified"}
+    assert register.first().source.kind == "official"
+    # Routes from ranks the app already has on the map, e.g. Bara (Baragwanath) and Bosman.
+    assert register.filter(origin_place__external_ref="osm:way/779476870").exists()
+    assert register.filter(origin_place__external_ref="osm:way/235097748").exists()
+
+
+def test_import_refuses_to_mark_routes_official(tmp_path):
+    """Only admins set "official": a data file can't."""
+    call_command("import_places")
+    data = json.loads(DEFAULT_ROUTES.read_text(encoding="utf-8"))
+    data["sources"]["nltis"]["status"] = "official"
+    bad = tmp_path / "routes.json"
+    bad.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(Exception, match="can't import routes as 'official'"):
+        call_command("import_routes", file=bad)

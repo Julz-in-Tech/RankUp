@@ -7,7 +7,7 @@ The default file (apps/places/data/johannesburg_places.json) was built from
 OpenStreetMap and checked by hand. Rules (docs/features/12-data-sources-and-verification.md):
 - OpenStreetMap places are "source_imported": shown with the label
   "Public map data – not yet verified" until someone verifies them.
-- Placeholders are real places we haven't mapped yet. They have no location,
+- Placeholders (and ranks from the NLTIS register) are real places we haven't mapped yet. They have no location,
   are "unverified", and can only be found by name.
 - Running it again updates places by external_ref instead of duplicating them.
   A place that staff have since reviewed (its status changed) or deleted is left
@@ -30,6 +30,9 @@ DEFAULT_FILE = Path(__file__).resolve().parents[2] / "data" / "johannesburg_plac
 SOURCE_KINDS = {
     "openstreetmap": (DataSource.Kind.OPENSTREETMAP, VerificationStatus.SOURCE_IMPORTED),
     "placeholder": (DataSource.Kind.COMMUNITY, VerificationStatus.UNVERIFIED),
+    # Ranks named in the national taxi association routes register (NLTIS). The register
+    # gives no location, so they are placeholders too: official name, unverified place.
+    "nltis": (DataSource.Kind.OFFICIAL, VerificationStatus.UNVERIFIED),
 }
 
 
