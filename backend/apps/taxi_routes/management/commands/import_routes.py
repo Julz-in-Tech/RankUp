@@ -4,9 +4,11 @@
     python manage.py import_routes --file path.json
 
 Routes from the owner are "community_reported": shown with the label "Reported by
-the community – not confirmed" until someone checks them at the rank. Running it
-again updates routes by external_ref, but never touches a route that staff have
-reviewed (its status changed) or deleted.
+the community – not confirmed" until someone checks them at the rank. A source can
+set its own "kind" (for example "official" for the national taxi association register)
+and "status" ("community_reported" or "unverified"; never "official", which only
+admins set). Running it again updates routes by external_ref, but never touches a
+route that staff have reviewed (its status changed) or deleted.
 """
 
 import json
@@ -23,7 +25,17 @@ from apps.places.models import TransportPlace
 from apps.taxi_routes.models import TaxiFare, TaxiRoute
 
 DEFAULT_FILE = Path(__file__).resolve().parents[2] / "data" / "routes.json"
-IMPORT_STATUS = VerificationStatus.COMMUNITY_REPORTED
+# What a source in the data file may declare. "official" is never an import status (admins only).
+SOURCE_KINDS = {
+    "community": DataSource.Kind.COMMUNITY,
+    "official": DataSource.Kind.OFFICIAL,
+    "news": DataSource.Kind.NEWS,
+    "research": DataSource.Kind.RESEARCH,
+}
+SOURCE_STATUSES = {
+    "community_reported": VerificationStatus.COMMUNITY_REPORTED,
+    "unverified": VerificationStatus.UNVERIFIED,
+}
 
 
 class Command(BaseCommand):
@@ -39,13 +51,20 @@ class Command(BaseCommand):
         except (OSError, ValueError) as exc:
             raise CommandError(f"Could not read {options['file']}: {exc}") from exc
 
-        sources = {}
+        sources, statuses = {}, {}
         for key, info in data["sources"].items():
+            kind = info.get("kind", "community")
+            status = info.get("status", "community_reported")
+            if kind not in SOURCE_KINDS:
+                raise CommandError(f"Unknown kind '{kind}' for source '{key}'.")
+            if status not in SOURCE_STATUSES:
+                raise CommandError(f"Source '{key}' can't import routes as '{status}'.")
             sources[key], _ = DataSource.objects.update_or_create(
                 name=info["name"],
-                kind=DataSource.Kind.COMMUNITY,
-                defaults={"notes": info.get("notes", "")},
+                kind=SOURCE_KINDS[kind],
+                defaults={"notes": info.get("notes", ""), "url": info.get("url", "")},
             )
+            statuses[key] = SOURCE_STATUSES[status]
 
         created = updated = skipped = fares = 0
         for item in data["routes"]:
@@ -54,7 +73,8 @@ class Command(BaseCommand):
                 ref = item["origin_place_ref"]
                 raise CommandError(f"No place with external_ref {ref}: run import_places first.")
             existing = TaxiRoute.objects.filter(external_ref=item["external_ref"]).first()
-            if existing and (existing.deleted_at or existing.verification_status != IMPORT_STATUS):
+            status = statuses[item["source"]]
+            if existing and (existing.deleted_at or existing.verification_status != status):
                 skipped += 1
                 continue
             route, was_created = TaxiRoute.objects.update_or_create(
@@ -65,7 +85,7 @@ class Command(BaseCommand):
                     "direction_notes": item.get("direction_notes", ""),
                     "passenger_instructions": item.get("passenger_instructions", ""),
                     "source": sources[item["source"]],
-                    "verification_status": IMPORT_STATUS,
+                    "verification_status": status,
                     "is_published": True,
                     "is_dev_fixture": False,
                 },

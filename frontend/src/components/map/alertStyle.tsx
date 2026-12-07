@@ -20,7 +20,7 @@ import {
 
 export interface AlertStyle {
   Icon: LucideIcon;
-  /** Marker fill on the dark map; the icon is drawn in dark plum on top. */
+  /** Marker fill on the map; the icon is drawn on top in a contrasting colour. */
   bg: string;
 }
 

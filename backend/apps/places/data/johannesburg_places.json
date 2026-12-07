@@ -1,5 +1,5 @@
 {
-  "about": "Johannesburg transport places for RankUp. Built 2026-11-02 from OpenStreetMap (Overpass API) and checked by hand. Load with: python manage.py import_places. Re-running updates records by external_ref.",
+  "about": "Gauteng transport places for RankUp (the file name is historical: it started with Johannesburg). Built 2026-11-02 from OpenStreetMap (Overpass API) and checked by hand; on 2026-12-07 every taxi rank OpenStreetMap has inside Gauteng was added (unnamed ones are named after their street, from Nominatim). Load with: python manage.py import_places. Re-running updates records by external_ref.",
   "sources": {
     "openstreetmap": {
       "name": "OpenStreetMap",
@@ -12,6 +12,12 @@
       "url": "",
       "licence": "",
       "attribution_text": ""
+    },
+    "nltis": {
+      "name": "National Land Transport Information System (NLTIS) – taxi association routes register",
+      "url": "https://nltis.transport.gov.za/",
+      "licence": "",
+      "attribution_text": "Source: NLTIS, National Department of Transport"
     }
   },
   "places": [
@@ -36,7 +42,8 @@
       "address_text": "Bree Street, Johannesburg CBD",
       "aliases": [
         "Bree Taxi Rank",
-        "Bree"
+        "Bree",
+        "Metro Mall"
       ],
       "name": "Bree Street Taxi Rank",
       "category": "taxi_rank",
@@ -593,6 +600,4299 @@
       "name": "Taxi rank, Zonki'Zizwe Street",
       "category": "taxi_rank",
       "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/601354605",
+      "lat": -25.8565529,
+      "lng": 28.1421644,
+      "description": "Named \"Wierdapark Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Ruimte Road, Wierdapark",
+      "aliases": [],
+      "name": "Wierdapark Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/893276355",
+      "lat": -26.3040638,
+      "lng": 28.4476075,
+      "description": "Named \"Selcourt Taxi\" on OpenStreetMap.",
+      "address_text": "Charterland Avenue, Selcourt",
+      "aliases": [],
+      "name": "Selcourt Taxi",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/931684229",
+      "lat": -25.7887572,
+      "lng": 28.3280726,
+      "description": "Named \"Faerie Glen Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Solomon Mahlangu Drive, Wapadrand",
+      "aliases": [],
+      "name": "Faerie Glen Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/2407414803",
+      "lat": -26.142807,
+      "lng": 28.0415396,
+      "description": "Named \"Rosebank Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Cradock Avenue, Rosebank",
+      "aliases": [],
+      "name": "Rosebank Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/2430177941",
+      "lat": -25.4887247,
+      "lng": 28.0078162,
+      "description": "Named \"Klipgat Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Klipgat Main Road",
+      "aliases": [],
+      "name": "Klipgat Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/2964517181",
+      "lat": -26.5041725,
+      "lng": 27.8757839,
+      "description": "Named \"Naledi Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Palm Drive",
+      "aliases": [],
+      "name": "Naledi Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/3807927246",
+      "lat": -26.4647354,
+      "lng": 27.8473483,
+      "description": "Named \"Driezik Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Drieziek",
+      "aliases": [],
+      "name": "Driezik Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/5491750195",
+      "lat": -26.252685,
+      "lng": 28.3338109,
+      "description": "Named \"Taxi Rank ER011\" on OpenStreetMap.",
+      "address_text": "Karee Street, Larrendale",
+      "aliases": [],
+      "name": "Taxi Rank ER011",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6909603621",
+      "lat": -26.1661282,
+      "lng": 28.0530128,
+      "description": "Named \"Killarney Taxi Rank - JR069\" on OpenStreetMap.",
+      "address_text": "1st Street, Killarney",
+      "aliases": [
+        "Killarney Taxi Rank"
+      ],
+      "name": "Killarney Taxi Rank - JR069",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6909629863",
+      "lat": -26.1755048,
+      "lng": 28.043064,
+      "description": "Named \"Parktown Taxi Rank - JR068\" on OpenStreetMap.",
+      "address_text": "Queens Road, Parktown",
+      "aliases": [
+        "Parktown Taxi Rank"
+      ],
+      "name": "Parktown Taxi Rank - JR068",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7077937742",
+      "lat": -25.7745423,
+      "lng": 28.0519097,
+      "description": "Named \"Atteridgeville Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Masopha Street, Saulsville",
+      "aliases": [],
+      "name": "Atteridgeville Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7504053998",
+      "lat": -26.3193781,
+      "lng": 27.8244907,
+      "description": "Named \"Lenasia Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Station Place, Lenasia",
+      "aliases": [],
+      "name": "Lenasia Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7578507925",
+      "lat": -26.3426107,
+      "lng": 28.2184466,
+      "description": "Named \"Vosloorus Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Biermann Avenue, Vosloorus",
+      "aliases": [],
+      "name": "Vosloorus Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/9611917250",
+      "lat": -25.739367,
+      "lng": 28.1735131,
+      "description": "Named \"Marabastad\" on OpenStreetMap.",
+      "address_text": "2nd Street, Pretoria",
+      "aliases": [
+        "Marabastad"
+      ],
+      "name": "Marabastad Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/10295951636",
+      "lat": -26.1805015,
+      "lng": 27.698974,
+      "description": "Named \"Randfontein Station Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Railway Street, West Porges",
+      "aliases": [],
+      "name": "Randfontein Station Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/12888338681",
+      "lat": -25.7707935,
+      "lng": 28.2353321,
+      "description": "Named \"Brooklyn Mall Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Fehrsen Street, New Muckleneuk",
+      "aliases": [],
+      "name": "Brooklyn Mall Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13018451367",
+      "lat": -25.7434764,
+      "lng": 28.195254,
+      "description": "Named \"Moreleta taxi 1\" on OpenStreetMap.",
+      "address_text": "Sisulu Street, Pretoria",
+      "aliases": [],
+      "name": "Moreleta taxi 1",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13018468070",
+      "lat": -25.7445354,
+      "lng": 28.1927605,
+      "description": "Named \"Danville taxi\" on OpenStreetMap.",
+      "address_text": "Lilian Ngoyi Street, Pretoria",
+      "aliases": [],
+      "name": "Danville taxi",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13185393901",
+      "lat": -25.7464321,
+      "lng": 28.1855229,
+      "description": "Named \"Danville taxi\" on OpenStreetMap.",
+      "address_text": "Bosman Street, Pretoria",
+      "aliases": [],
+      "name": "Danville taxi",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13414969901",
+      "lat": -25.808317,
+      "lng": 28.2991138,
+      "description": "Named \"Taxi to wekker\" on OpenStreetMap.",
+      "address_text": "Rubenstein Drive, Constantia Park",
+      "aliases": [],
+      "name": "Taxi to wekker",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/13911512601",
+      "lat": -25.7459735,
+      "lng": 28.192883,
+      "description": "Named \"Taxi to Hatfield\" on OpenStreetMap.",
+      "address_text": "Lilian Ngoyi Street, Pretoria",
+      "aliases": [],
+      "name": "Taxi to Hatfield",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/130423204",
+      "lat": -26.1075288,
+      "lng": 28.0559228,
+      "description": "Named \"Sandton (Gautrain) Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Nelson Boulevard, Sandown",
+      "aliases": [],
+      "name": "Sandton (Gautrain) Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/151365729",
+      "lat": -25.7385744,
+      "lng": 28.1807951,
+      "description": "Named \"Marabastad to Midrand\" on OpenStreetMap.",
+      "address_text": "Kgosi Mampuru Street, Pretoria",
+      "aliases": [],
+      "name": "Marabastad to Midrand",
+      "category": "taxi_stop",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/235097748",
+      "lat": -25.7560153,
+      "lng": 28.1839972,
+      "description": "Named \"Bosman Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Jeff Masemola Street, Pretoria",
+      "aliases": [],
+      "name": "Bosman Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/236241297",
+      "lat": -26.1064096,
+      "lng": 28.0581099,
+      "description": "Named \"Sandton (Stella Str) Taxi Cabs\" on OpenStreetMap.",
+      "address_text": "Stella Street, Sandown",
+      "aliases": [],
+      "name": "Sandton (Stella Str) Taxi Cabs",
+      "category": "metered_taxi",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/422239066",
+      "lat": -26.1997945,
+      "lng": 28.0368069,
+      "description": "Named \"Taxi Rank - JR107\" on OpenStreetMap.",
+      "address_text": "Newtown",
+      "aliases": [
+        "Taxi Rank"
+      ],
+      "name": "Taxi Rank - JR107",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/444254259",
+      "lat": -26.133189,
+      "lng": 28.1629303,
+      "description": "Named \"Eastleigh Commuter Centre\" on OpenStreetMap.",
+      "address_text": "Edendale Road East, Edenvale",
+      "aliases": [],
+      "name": "Eastleigh Commuter Centre",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/668897308",
+      "lat": -26.0954497,
+      "lng": 28.0069393,
+      "description": "Named \"Randburg Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Jan Smuts Avenue, Bordeaux",
+      "aliases": [],
+      "name": "Randburg Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/697070092",
+      "lat": -25.4044731,
+      "lng": 28.2835463,
+      "description": "Named \"Hammanskraal Taxi Rank\" on OpenStreetMap.",
+      "address_text": "R101, Hammanskraal",
+      "aliases": [],
+      "name": "Hammanskraal Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/738148047",
+      "lat": -26.210237,
+      "lng": 28.0350721,
+      "description": "Named \"Westgate Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Anderson Street, Marshalltown",
+      "aliases": [],
+      "name": "Westgate Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/779476870",
+      "lat": -26.2594489,
+      "lng": 27.942013,
+      "description": "Named \"Bara Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Motsoaledi View",
+      "aliases": [],
+      "name": "Bara Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/882152864",
+      "lat": -26.1817457,
+      "lng": 28.1189528,
+      "description": "Named \"Eastgate Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Eastgate Lane, Morninghill",
+      "aliases": [],
+      "name": "Eastgate Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1010779232",
+      "lat": -26.2601608,
+      "lng": 27.9031332,
+      "description": "Named \"Maponya Mall Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Chris Hani Road, Klipspruit",
+      "aliases": [],
+      "name": "Maponya Mall Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1047401772",
+      "lat": -26.0350256,
+      "lng": 28.1924395,
+      "description": "Named \"Taxi Rank Shopping mall\" on OpenStreetMap.",
+      "address_text": "Zuurfontein Street, Thembisa",
+      "aliases": [],
+      "name": "Taxi Rank Shopping mall",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1143880273",
+      "lat": -26.3576544,
+      "lng": 28.2214301,
+      "description": "Named \"Thelle Mogoerane Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Vosloorus",
+      "aliases": [],
+      "name": "Thelle Mogoerane Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1313400350",
+      "lat": -26.378294,
+      "lng": 27.8865473,
+      "description": "Named \"Vlakfontein Public Transport Facility\" on OpenStreetMap.",
+      "address_text": "Vlakfontein",
+      "aliases": [],
+      "name": "Vlakfontein Public Transport Facility",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1423904106",
+      "lat": -26.0970199,
+      "lng": 27.7709434,
+      "description": "Named \"Krugersdorp Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Pretoria Street, Olivanna",
+      "aliases": [],
+      "name": "Krugersdorp Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1565029988",
+      "lat": -26.2124728,
+      "lng": 28.0456804,
+      "description": "Named \"Faraday Taxi Rank\" on OpenStreetMap.",
+      "address_text": "M2, Marshalltown",
+      "aliases": [],
+      "name": "Faraday Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1567539144",
+      "lat": -26.2434086,
+      "lng": 27.9490742,
+      "description": "Named \"Diepkloof Square Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Immink Drive, Johannesburg",
+      "aliases": [],
+      "name": "Diepkloof Square Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1568244634",
+      "lat": -26.2114817,
+      "lng": 28.169336,
+      "description": "Named \"Germiston Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Institute Street, Georgetown",
+      "aliases": [
+        "ER090"
+      ],
+      "name": "Germiston Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1570191172",
+      "lat": -25.7385964,
+      "lng": 28.1959988,
+      "description": "Named \"Embalenhle Taxi Rank (TR067)\" on OpenStreetMap.",
+      "address_text": "Soutpansberg Road, Pretoria",
+      "aliases": [],
+      "name": "Embalenhle Taxi Rank (TR067)",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571452094",
+      "lat": -26.0206111,
+      "lng": 28.2013743,
+      "description": "Named \"Thembisa Taxi Rank - ER019, Esangweni\" on OpenStreetMap.",
+      "address_text": "Thiteng",
+      "aliases": [
+        "Thembisa Taxi Rank"
+      ],
+      "name": "Thembisa Taxi Rank - ER019, Esangweni",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571478063",
+      "lat": -25.8580581,
+      "lng": 28.1825843,
+      "description": "Named \"Centurion Taxi Rank-TR033\" on OpenStreetMap.",
+      "address_text": "Hendrik Verwoerd Drive, Lyttelton L.H.",
+      "aliases": [],
+      "name": "Centurion Taxi Rank-TR033",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571638761",
+      "lat": -26.0058913,
+      "lng": 28.2493176,
+      "description": "Named \"Oakmoor East Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Pretoria Road, Thembisa",
+      "aliases": [],
+      "name": "Oakmoor East Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571638772",
+      "lat": -26.0060686,
+      "lng": 28.2478214,
+      "description": "Named \"Oakwood Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Caleni",
+      "aliases": [],
+      "name": "Oakwood Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571651627",
+      "lat": -25.8351871,
+      "lng": 28.2100091,
+      "description": "Named \"TR048\" on OpenStreetMap.",
+      "address_text": "Botha Avenue, Lyttelton Manor",
+      "aliases": [],
+      "name": "Taxi Rank TR048",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1572495261",
+      "lat": -26.2592868,
+      "lng": 27.9400325,
+      "description": "Named \"Taxi Rank JR288\" on OpenStreetMap.",
+      "address_text": "Motsoaledi View",
+      "aliases": [],
+      "name": "Taxi Rank JR288",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1574173032",
+      "lat": -26.1605793,
+      "lng": 27.8702411,
+      "description": "Named \"Roodepoort Station Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Kroon Street, Roodepoort-Noord",
+      "aliases": [],
+      "name": "Roodepoort Station Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1574192286",
+      "lat": -26.1633737,
+      "lng": 27.8679609,
+      "description": "Named \"Roodepoort Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Nefdt Street, Roodepoort-Noord",
+      "aliases": [],
+      "name": "Roodepoort Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1574194060",
+      "lat": -26.1195359,
+      "lng": 27.8133615,
+      "description": "Named \"Luipaardsvlei Station Taxi Rank\" on OpenStreetMap.",
+      "address_text": "Barratt Road, Lewisham",
+      "aliases": [],
+      "name": "Luipaardsvlei Station Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1579726892",
+      "lat": -26.0161122,
+      "lng": 27.938224,
+      "description": "Named \"Cosmo City Mall Taxi Rank\" on OpenStreetMap.",
+      "address_text": "South Dakota Crescent, Cosmo City",
+      "aliases": [],
+      "name": "Cosmo City Mall Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:relation/21855931",
+      "lat": -26.1579705,
+      "lng": 27.8705839,
+      "description": "Named \"Roodepoort Taxi Rank JR381\" on OpenStreetMap.",
+      "address_text": "5th Avenue, Manufacta",
+      "aliases": [],
+      "name": "Roodepoort Taxi Rank JR381",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/558589617",
+      "lat": -26.0664727,
+      "lng": 28.0751343,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Bowling Avenue, Gallo Manor",
+      "aliases": [
+        "Gallo Manor"
+      ],
+      "name": "Taxi rank, Bowling Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1137617924",
+      "lat": -26.1873843,
+      "lng": 27.9737069,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Fuel Road, Westbury Ext 3",
+      "aliases": [
+        "Westbury Ext 3"
+      ],
+      "name": "Taxi rank, Fuel Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1300616559",
+      "lat": -25.8399234,
+      "lng": 28.3274593,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Jollify Main Road, Mooikloof",
+      "aliases": [
+        "Mooikloof"
+      ],
+      "name": "Taxi rank, Jollify Main Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1330392901",
+      "lat": -26.1592864,
+      "lng": 28.2805378,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Reier Road, Atlasville",
+      "aliases": [
+        "Atlasville"
+      ],
+      "name": "Taxi rank, Reier Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/1526145070",
+      "lat": -26.1836972,
+      "lng": 28.3186264,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Voortrekker Road, Kleinfontein Lake",
+      "aliases": [
+        "Kleinfontein Lake"
+      ],
+      "name": "Taxi rank, Voortrekker Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/6172101166",
+      "lat": -26.3404462,
+      "lng": 27.47417,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Terrier Avenue, Blybank",
+      "aliases": [
+        "Blybank"
+      ],
+      "name": "Taxi rank, Terrier Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7477582978",
+      "lat": -26.1871496,
+      "lng": 28.3973448,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Isibusiso Street, Modderbee",
+      "aliases": [
+        "Modderbee"
+      ],
+      "name": "Taxi rank, Isibusiso Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7477841940",
+      "lat": -26.4094678,
+      "lng": 28.1788132,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "14th Avenue, Magagula",
+      "aliases": [
+        "Magagula"
+      ],
+      "name": "Taxi rank, 14th Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7496984604",
+      "lat": -26.2497302,
+      "lng": 28.4388426,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "1st Street, Oranjehof",
+      "aliases": [
+        "Oranjehof"
+      ],
+      "name": "Taxi rank, 1st Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7496984692",
+      "lat": -26.2536669,
+      "lng": 28.4381439,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "1st Street, Oranjehof",
+      "aliases": [
+        "Oranjehof"
+      ],
+      "name": "Taxi rank, 1st Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7661576728",
+      "lat": -26.218636,
+      "lng": 28.2451898,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Railway Street, Plantation",
+      "aliases": [
+        "Plantation"
+      ],
+      "name": "Taxi rank, Railway Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7661577320",
+      "lat": -26.2093006,
+      "lng": 28.2873595,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Commissioner Street, Benoni",
+      "aliases": [
+        "Benoni"
+      ],
+      "name": "Taxi rank, Commissioner Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7741737514",
+      "lat": -26.240461,
+      "lng": 28.3615789,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Station Road, Anzac",
+      "aliases": [
+        "Anzac"
+      ],
+      "name": "Taxi rank, Station Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/7745711805",
+      "lat": -26.167557,
+      "lng": 28.2056265,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Jet Park Road, Elandsfontein Rail",
+      "aliases": [
+        "Elandsfontein Rail"
+      ],
+      "name": "Taxi rank, Jet Park Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/8132680212",
+      "lat": -26.2628737,
+      "lng": 27.8478017,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Mabalane Street, Mapetla",
+      "aliases": [
+        "Mapetla"
+      ],
+      "name": "Taxi rank, Mabalane Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/8243931965",
+      "lat": -26.2740074,
+      "lng": 28.1234685,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Ring Road East, Raceview",
+      "aliases": [
+        "Raceview"
+      ],
+      "name": "Taxi rank, Ring Road East",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/8887736990",
+      "lat": -26.6729462,
+      "lng": 27.9346715,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Union Street, Peacehaven",
+      "aliases": [
+        "Peacehaven"
+      ],
+      "name": "Taxi rank, Union Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/9258046700",
+      "lat": -26.0701864,
+      "lng": 27.8345172,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Krugersdorp",
+      "aliases": [
+        "Krugersdorp"
+      ],
+      "name": "Taxi rank, Krugersdorp",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/11883661458",
+      "lat": -26.3199659,
+      "lng": 27.6515552,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Davies Street, Westonaria",
+      "aliases": [
+        "Westonaria"
+      ],
+      "name": "Taxi rank, Davies Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/12556088503",
+      "lat": -26.1886427,
+      "lng": 28.1213686,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Bradford Road, Oriel",
+      "aliases": [
+        "Oriel"
+      ],
+      "name": "Taxi rank, Bradford Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/12615427125",
+      "lat": -26.5040037,
+      "lng": 27.8591313,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Link Road, Midvaal Local Municipality",
+      "aliases": [],
+      "name": "Taxi rank, Link Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/14274221341",
+      "lat": -26.260811,
+      "lng": 27.9000418,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Chris Hani Road, Klipspruit",
+      "aliases": [
+        "Klipspruit"
+      ],
+      "name": "Taxi rank, Chris Hani Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/148254570",
+      "lat": -25.4094327,
+      "lng": 28.2813213,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Douglas Rens Road, Hammanskraal",
+      "aliases": [
+        "Hammanskraal"
+      ],
+      "name": "Taxi rank, Douglas Rens Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/230195883",
+      "lat": -26.0384859,
+      "lng": 28.0656885,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Witkoppen Road, Sunninghill",
+      "aliases": [
+        "Sunninghill"
+      ],
+      "name": "Taxi rank, Witkoppen Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/433801457",
+      "lat": -25.7509542,
+      "lng": 28.1824293,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Nana Sita Street, Salvokop",
+      "aliases": [
+        "Salvokop"
+      ],
+      "name": "Taxi rank, Nana Sita Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/478689677",
+      "lat": -26.6776337,
+      "lng": 27.9338305,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Union Street, Leeuhof",
+      "aliases": [
+        "Leeuhof"
+      ],
+      "name": "Taxi rank, Union Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/667689507",
+      "lat": -26.3468711,
+      "lng": 27.8901063,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Azalia Street, Lehae",
+      "aliases": [
+        "Lehae"
+      ],
+      "name": "Taxi rank, Azalia Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/754718239",
+      "lat": -26.6912112,
+      "lng": 27.7970212,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Dube Street, Bophelong",
+      "aliases": [
+        "Bophelong"
+      ],
+      "name": "Taxi rank, Dube Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/754718244",
+      "lat": -26.6895527,
+      "lng": 27.7971307,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Amed Kathrada Avenue, Emfuleni",
+      "aliases": [],
+      "name": "Taxi rank, Amed Kathrada Avenue",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/810545632",
+      "lat": -26.2356729,
+      "lng": 27.9016059,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Ndlovu Street, Johannesburg",
+      "aliases": [],
+      "name": "Taxi rank, Ndlovu Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/810556250",
+      "lat": -26.3554246,
+      "lng": 28.1969595,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M C Botha Drive, Ekurhuleni",
+      "aliases": [],
+      "name": "Taxi rank, M C Botha Drive",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/810828259",
+      "lat": -26.471835,
+      "lng": 27.8698271,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Link Road, Ennerdale",
+      "aliases": [
+        "Ennerdale"
+      ],
+      "name": "Taxi rank, Link Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/812512821",
+      "lat": -26.3262591,
+      "lng": 28.1846151,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Moagi Street",
+      "aliases": [],
+      "name": "Taxi rank, Moagi Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/812524414",
+      "lat": -26.3281476,
+      "lng": 28.1438766,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Rakoma Street, Maphanga",
+      "aliases": [
+        "Maphanga"
+      ],
+      "name": "Taxi rank, Rakoma Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/846201029",
+      "lat": -26.1988875,
+      "lng": 28.0390331,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Harrison Street, Braamfontein",
+      "aliases": [
+        "Braamfontein"
+      ],
+      "name": "Taxi rank, Harrison Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1010779221",
+      "lat": -26.2586583,
+      "lng": 27.9033632,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Sifotho Street, Klipspruit",
+      "aliases": [
+        "Klipspruit"
+      ],
+      "name": "Taxi rank, Sifotho Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1010820903",
+      "lat": -26.1790544,
+      "lng": 28.1181363,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Morninghill",
+      "aliases": [
+        "Morninghill"
+      ],
+      "name": "Taxi rank, Morninghill",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1185727789",
+      "lat": -26.3115309,
+      "lng": 28.3895257,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Nongoma Street, White City",
+      "aliases": [
+        "White City"
+      ],
+      "name": "Taxi rank, Nongoma Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1231587368",
+      "lat": -26.3328836,
+      "lng": 27.8656206,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Capella Street, Lehae",
+      "aliases": [
+        "Lehae"
+      ],
+      "name": "Taxi rank, Capella Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1456854233",
+      "lat": -26.174324,
+      "lng": 27.9113563,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Dan Street, Florida",
+      "aliases": [
+        "Florida"
+      ],
+      "name": "Taxi rank, Dan Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1566578893",
+      "lat": -25.7507911,
+      "lng": 28.1849545,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Nana Sita Street, Salvokop",
+      "aliases": [
+        "Salvokop"
+      ],
+      "name": "Taxi rank, Nana Sita Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1568244678",
+      "lat": -26.214593,
+      "lng": 28.1690033,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Rand Road, Georgetown",
+      "aliases": [
+        "Georgetown"
+      ],
+      "name": "Taxi rank, Rand Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942076",
+      "lat": -25.4952826,
+      "lng": 28.0880673,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M17, Tshwane",
+      "aliases": [],
+      "name": "Taxi rank, M17",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942077",
+      "lat": -25.4940047,
+      "lng": 28.0885893,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M17, Tshwane",
+      "aliases": [],
+      "name": "Taxi rank, M17",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942110",
+      "lat": -25.4978277,
+      "lng": 28.090841,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "M20, Tshwane",
+      "aliases": [],
+      "name": "Taxi rank, M20",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1571942111",
+      "lat": -25.4959427,
+      "lng": 28.0912276,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Buitekant Road",
+      "aliases": [],
+      "name": "Taxi rank, Buitekant Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1572495307",
+      "lat": -26.259171,
+      "lng": 27.9380266,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Chris Hani Road, Power Park",
+      "aliases": [
+        "Power Park"
+      ],
+      "name": "Taxi rank, Chris Hani Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1572495325",
+      "lat": -26.258993,
+      "lng": 27.9359649,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Chris Hani Road, Power Park",
+      "aliases": [
+        "Power Park"
+      ],
+      "name": "Taxi rank, Chris Hani Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1573423045",
+      "lat": -26.2244911,
+      "lng": 28.252618,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Trichardts Road, Parkdene",
+      "aliases": [
+        "Parkdene"
+      ],
+      "name": "Taxi rank, Trichardts Road",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:way/1576044609",
+      "lat": -25.6777228,
+      "lng": 28.1835677,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Paul Kruger Street, Annlin-Wes",
+      "aliases": [
+        "Annlin-Wes"
+      ],
+      "name": "Taxi rank, Paul Kruger Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "nltis:rank:actonville-circle-taxi-rank",
+      "name": "Actonville Circle Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Actonville Circle Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:alberton-taxi-rank",
+      "name": "Alberton Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Alberton Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:alexandra-taxi-rank-at-15th-avenue",
+      "name": "Alexandra Taxi Rank @ 15th Avenue",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Alexandra Main Taxi Rank @ 15th Avenue\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:alra-park-taxi-rank",
+      "name": "Alra Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Alra Park Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:atteridgeville-mphalane-taxi-rank",
+      "name": "Atteridgeville Mphalane Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Atteridgeville Mphalane Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:baragwanath-hospital-taxi-rank",
+      "name": "Baragwanath Hospital Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Baragwanath Hospital Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:baragwanath-hospital-taxi-rank-old-potchefstroom-road",
+      "name": "Baragwanath Hospital Taxi Rank (Old Potchefstroom Road)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Baragwanath Hospital Main Taxi Rank (Old Potchefstroom Road)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:barcelona-taxi-rank",
+      "name": "Barcelona Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Barcelona Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bazaar-taxi-rank",
+      "name": "Bazaar Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bazaar Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bekkersdal-taxi-rank-khomo-ea-hlaba",
+      "name": "Bekkersdal Taxi Rank Khomo-Ea-Hlaba",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bekkersdal Main Taxi Rank Khomo-Ea-Hlaba\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bekkersdal-taxi-rank-westonaria",
+      "name": "Bekkersdal Taxi Rank (Westonaria)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bekkersdal Main Taxi Rank (Westonaria)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:belle-ombre-station-taxi-rank",
+      "name": "Belle Ombre Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Belle Ombre Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:belle-ombre-taxi-rank",
+      "name": "Belle Ombre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Belle Ombre Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:benoni-market-taxi-rank",
+      "name": "Benoni Market Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Benoni Market Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:benoni-station-taxi-rank",
+      "name": "Benoni Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Benoni Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:benoni-taxi-rank",
+      "name": "Benoni Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Benoni Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:betschana-taxi-rank",
+      "name": "Betschana Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Betschana Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bloed-street-retail-park-taxi-rank",
+      "name": "Bloed Street Retail Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bloed Street Retail Park Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bloed-street-taxi-rank",
+      "name": "Bloed Street Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bloed Street Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bloed-street-taxi-rank-pretoria",
+      "name": "Bloed Street Taxi Rank (Pretoria)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bloed Street Taxi Rank (Pretoria)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:boipatong-taxi-rank",
+      "name": "Boipatong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Boipatong Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:boipatong-taxi-rank-boipatong-lekoa-and-thaka-banna",
+      "name": "Boipatong Taxi Rank (Boipatong (Lekoa & Thaka Banna))",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Boipatong Taxi Rank (Boipatong (Lekoa & Thaka Banna))\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:boipatong-tjhabatsatsi-taxi-rank",
+      "name": "Boipatong Tjhabatsatsi Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Boipatong Tjhabatsatsi Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:boitumelo-temporary-allocated-tax-rank",
+      "name": "Boitumelo Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Boitumelo Taxi Rank"
+      ],
+      "description": "Named \"Boitumelo Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:boksburg-town-market-taxi-rank",
+      "name": "Boksburg Town Market Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Boksburg Town Market Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bophelong-extension-18-temporary-allocated-tax-rank-bonani",
+      "name": "Bophelong Extension 18 Taxi Rank (Bonani) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Bophelong Extension 18 Taxi Rank (Bonani)"
+      ],
+      "description": "Named \"Bophelong Extension 18 Temporary Allocated Taxi Rank (Bonani)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bophelong-extension-movhango-temporary-allocated-taxi-rank",
+      "name": "Bophelong Extension (Movhango) Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Bophelong Extension (Movhango) Taxi Rank"
+      ],
+      "description": "Named \"Bophelong Extension (Movhango) Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bophelong-extension-temporary-allocated-taxi-rank",
+      "name": "Bophelong Extension Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Bophelong Extension Taxi Rank"
+      ],
+      "description": "Named \"Bophelong Extension Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bophelong-taxi-rank",
+      "name": "Bophelong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bophelong Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bosman-street-dairy-mall-taxi-rank",
+      "name": "Bosman Street/ Dairy Mall Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bosman Street/ Dairy Mall Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:brakpan-station-taxi-rank",
+      "name": "Brakpan Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Brakpan Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:bronkhorspruit-taxi-rank",
+      "name": "Bronkhorspruit Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Bronkhorspruit Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:carletonville-taxi-rank",
+      "name": "Carletonville Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Carletonville Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:carnival-city-taxi-rank",
+      "name": "Carnival City Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Carnival City Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:corronationville-taxi-rank",
+      "name": "Corronationville Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Corronationville Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:cresta-rank-pendoring-north-pendoring-road",
+      "name": "Cresta Rank (Pendoring-North) (Pendoring Road)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Cresta Rank (Pendoring-North) (Pendoring Road)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:cullinan-shopping-centre-informal-taxi-rank",
+      "name": "Cullinan Shopping Centre Informal Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Cullinan Shopping Centre Informal Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:cullinan-zonderwater-informal-taxi-rank",
+      "name": "Cullinan/Zonderwater Informal Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Cullinan/Zonderwater Informal Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:daveyton-central-taxi-rank",
+      "name": "Daveyton Central Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Daveyton Central Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:daveyton-taxi-rank",
+      "name": "Daveyton Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Daveyton Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:denneboom-mamelodi-east-taxi-rank",
+      "name": "Denneboom/Mamelodi East Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Denneboom/Mamelodi East Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:denneboom-mamelodi-taxi-rank",
+      "name": "Denneboom\\mamelodi Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Denneboom\\mamelodi Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:denneboom-station-taxi-rank",
+      "name": "Denneboom Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Denneboom Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:diepkloof-beer-hall-fourways-immink-and-marthinus-taxi-rank",
+      "name": "Diepkloof/ Beer Hall - Fourways-Immink and Marthinus Taxi Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Diepkloof/ Beer Hall - Fourways-Immink and Marthinus Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:diepkloof-taxi-rank",
+      "name": "Diepkloof Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Diepkloof Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:dobsonville-island-taxi-rank",
+      "name": "Dobsonville (Island) Taxi Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Dobsonville (Island) Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:dobsonville-t-junction-rank",
+      "name": "Dobsonville (T-Junction Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Dobsonville (T-Junction Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:dondonald-taxi-rank",
+      "name": "Dondonald Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Dondonald Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:dr-savage-taxi-rank",
+      "name": "Dr Savage Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Dr Savage Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:duduza-bluegum-view-temporary-allocated-taxi-rank",
+      "name": "Duduza Bluegum View Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Duduza Bluegum View Taxi Rank"
+      ],
+      "description": "Named \"Duduza Bluegum View Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:duduza-nala-taxi-rank",
+      "name": "Duduza Nala Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Duduza Nala Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:dunswart-station-taxi-rank",
+      "name": "Dunswart Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Dunswart Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:east-rand-mall-temporary-allocated-taxi-rank",
+      "name": "East Rand Mall Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "East Rand Mall Taxi Rank"
+      ],
+      "description": "Named \"East Rand Mall Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:east-rand-station-taxi-rank",
+      "name": "East Rand Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"East Rand Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:eastlyn-plaza-taxi-rank",
+      "name": "Eastlyn Plaza Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Eastlyn Plaza Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:edenvale-betschana-taxi-rank",
+      "name": "Edenvale Betschana Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Edenvale Betschana Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:edenvale-edenmall-taxi-rank",
+      "name": "Edenvale Edenmall Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Edenvale Edenmall Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:edenvale-jabula-taxi-rank",
+      "name": "Edenvale Jabula Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Edenvale Jabula Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:edenvale-taxi-rank",
+      "name": "Edenvale Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Edenvale Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:eersterust-taxi-rank",
+      "name": "Eersterust Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Eersterust Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:ekangala-temporary-allocated-rank",
+      "name": "Ekangala Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Ekangala Rank"
+      ],
+      "description": "Named \"Ekangala Temporary Allocated Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:elandsrand-gold-mine-taxi-rank",
+      "name": "Elandsrand Gold Mine Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Elandsrand Gold Mine Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:eldorado-park-ext-9-taxi-rank-kliptown-taxi-rank",
+      "name": "Eldorado Park Extension 9 Taxi Rank / Kliptown Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Eldorado Park Extension 9 Taxi Rank / Kliptown Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:eldorado-park-shopping-center-taxi-rank",
+      "name": "Eldorado Park Shopping Center Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Eldorado Park Shopping Center Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:elsburg-mine-taxi-rank",
+      "name": "Elsburg Mine Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Elsburg Mine Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:ennerdale-taxi-rank-road-and-james-str",
+      "name": "Ennerdale Taxi Rank (Main Road & James Str)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Ennerdale Main Taxi Rank (Main Road & James Str)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:erasmus-taxi-rank",
+      "name": "Erasmus Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Erasmus Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:etwatwa-east-lasvegas-taxi-rank",
+      "name": "Etwatwa East Lasvegas Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Etwatwa East Lasvegas Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:etwatwa-west-taxi-rank",
+      "name": "Etwatwa West Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Etwatwa West Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:evaton-taxi-rank-bus-terminus",
+      "name": "Evaton Taxi Rank (Bus Terminus)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Evaton Main Taxi Rank (Bus Terminus)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:evaton-temporary-allocated-taxi-rank",
+      "name": "Evaton Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Evaton Taxi Rank"
+      ],
+      "description": "Named \"Evaton Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:evaton-terminus-temporary-allocated-taxi-rank",
+      "name": "Evaton Terminus Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Evaton Terminus Taxi Rank"
+      ],
+      "description": "Named \"Evaton Terminus Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:evaton-west-ext-11-temporary-allocated-taxi-rank",
+      "name": "Evaton West Extension 11 ( Taxi Rank) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Evaton West Extension 11 ( Taxi Rank)"
+      ],
+      "description": "Named \"Evaton West Extension 11 (Temporary Allocated Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:evaton-west-ext-15-temporary-allocated-taxi-rank",
+      "name": "Evaton West Extension 15 ( Taxi Rank) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Evaton West Extension 15 ( Taxi Rank)"
+      ],
+      "description": "Named \"Evaton West Extension 15 (Temporary Allocated Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:extension-11-temporary-allocated-taxi-rank",
+      "name": "Extension 11 Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Extension 11 Taxi Rank"
+      ],
+      "description": "Named \"Extension 11 Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:extension-15-temporary-allocated-taxi-rank",
+      "name": "Extension 15 Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Extension 15 Taxi Rank"
+      ],
+      "description": "Named \"Extension 15 Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:fourways-shopping-centre-taxi-rank",
+      "name": "Fourways Shopping Centre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Fourways Shopping Centre Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:freedom-park-shoprite-taxi-rank",
+      "name": "Freedom Park (Shoprite) Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Freedom Park (Shoprite) Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:freedom-park-taxi-rank",
+      "name": "Freedom Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Freedom Park Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:geluksdal-blue-taxi-rank",
+      "name": "Geluksdal Blue Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Geluksdal Blue Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:geluksdal-geluksdal-rank",
+      "name": "Geluksdal (Geluksdal Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Geluksdal (Geluksdal Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:hammanskraal-kopanong-taxi-rank",
+      "name": "Hammanskraal/Kopanong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Hammanskraal/Kopanong Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:hammanskraal-temba-city-taxi-rank",
+      "name": "Hammanskraal/ (Temba City) Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Hammanskraal/ (Temba City) Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:heidelberg-extension-7-taxi-rank-heidelberg",
+      "name": "Heidelberg Extension 7 Taxi Rank (Heidelberg)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Heidelberg Extension 7 Taxi Rank (Heidelberg)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:heidelberg-taxi-rank",
+      "name": "Heidelberg Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Heidelberg Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:heidelberg-taxi-rank-voortrekker-and-bekkerman",
+      "name": "Heidelberg Taxi Rank (Voortrekker and Bekkerman)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Heidelberg Taxi Rank (Voortrekker and Bekkerman)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:helen-joseph-hospital-taxi-rank",
+      "name": "Helen Joseph Hospital Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Helen Joseph Hospital Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:highgate-shopping-centre-taxi-rank",
+      "name": "Highgate Shopping Centre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Highgate Shopping Centre Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:irene-railway-station-taxi-rank",
+      "name": "Irene Railway Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Irene Railway Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:isando-crown-cork-taxi-rank",
+      "name": "Isando Crown Cork Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Isando Crown Cork Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:isando-temporary-allocated-taxi-rank",
+      "name": "Isando Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Isando Taxi Rank"
+      ],
+      "description": "Named \"Isando Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:ivory-park-extension-2-emthonjeni-taxi-rank-extension-3-kopanong-taxi-rank",
+      "name": "Ivory Park Extension 2 (Emthonjeni Taxi Rank) Extension 3 Kopanong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Ivory Park Extension 2 (Emthonjeni Taxi Rank) Extension 3 Kopanong Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:ivory-park-kopanong-taxi-rank",
+      "name": "Ivory Park Kopanong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Ivory Park Kopanong Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:jeppe-station-taxi-rank-at-c-o-john-page-drive-and-street",
+      "name": "Jeppe Station Taxi Rank @ C/O John Page Drive and Main Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Jeppe Station Taxi Rank @ C/O John Page Drive and Main Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-jack-mincer-taxi-rank",
+      "name": "Johannesburg Jack Mincer Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Johannesburg Jack Mincer Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-jeppe-and-polly-taxi-rank",
+      "name": "Johannesburg (Jeppe & Polly Taxi Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Johannesburg (Jeppe & Polly Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-park-central-taxi-rank-jack-mincer",
+      "name": "Johannesburg Park Central Taxi Rank/Jack Mincer",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Johannesburg Park Central Taxi Rank/Jack Mincer\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-park-city-taxi-rank",
+      "name": "Johannesburg Park City Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Johannesburg Park City Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-taxi-rank",
+      "name": "Johannesburg Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Johannesburg Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-temporary-allocated-taxi-rank-c-o-plein-and-king-george-street",
+      "name": "Johannesburg Taxi Rank (C/O Plein and King George Street) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Johannesburg Taxi Rank (C/O Plein and King George Street)"
+      ],
+      "description": "Named \"Johannesburg Temporary Allocated Taxi Rank (C/O Plein and King George Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-von-brandis-temporary-allocated-taxi-rank",
+      "name": "Johannesburg Von Brandis Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Johannesburg Von Brandis Taxi Rank"
+      ],
+      "description": "Named \"Johannesburg Von Brandis Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:johannesburg-wanderes-rank",
+      "name": "Johannesburg Wanderes Main Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Johannesburg Wanderes Main Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kaalfontein-station-taxi-rank",
+      "name": "Kaalfontein Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kaalfontein Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kagiso-ext-12-13-14-taxi-rank-at-geba-street",
+      "name": "Kagiso Extension 12, 13, 14 Taxi Rank at Geba Street",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kagiso Extension 12, 13, 14 Main Taxi Rank at Geba Street\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kagiso-ext-12-taxi-rank",
+      "name": "Kagiso Extension 12 Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kagiso Extension 12 Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kagiso-ext-6-temporary-allocated-taxi-rank-bomeno-street",
+      "name": "Kagiso Extension 6 Taxi Rank (Bomeno Street) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Kagiso Extension 6 Taxi Rank (Bomeno Street)"
+      ],
+      "description": "Named \"Kagiso Extension 6 Temporary Allocated Taxi Rank (Bomeno Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kagiso-ext-8-temporary-allocated-taxi-rank-otlega-street",
+      "name": "Kagiso Extension 8 Taxi Rank (Otlega Street) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Kagiso Extension 8 Taxi Rank (Otlega Street)"
+      ],
+      "description": "Named \"Kagiso Extension 8 Temporary Allocated Taxi Rank (Otlega Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kagiso-taxi-rank-kagiso",
+      "name": "Kagiso Taxi Rank (Kagiso)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kagiso Main Taxi Rank (Kagiso)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kagiso-taxi-rank-sonop-garage",
+      "name": "Kagiso Taxi Rank (Sonop Garage)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kagiso Main Taxi Rank (Sonop Garage)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:katlehong-kapta-taxi-rank",
+      "name": "Katlehong Kapta Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Katlehong Kapta Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kempton-park-holding-area-temporary-allocated-taxi-rank",
+      "name": "Kempton Park Holding Area Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Kempton Park Holding Area Taxi Rank"
+      ],
+      "description": "Named \"Kempton Park Holding Area Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kempton-park-taxi-rank",
+      "name": "Kempton Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kempton Park Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kempton-park-temporary-allocated-taxi-rank-holding-bay",
+      "name": "Kempton Park Taxi Rank (Holding Bay) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Kempton Park Taxi Rank (Holding Bay)"
+      ],
+      "description": "Named \"Kempton Park Temporary Allocated Taxi Rank (Holding Bay)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kgotso-temporary-allocated-taxi-rank-katlehong",
+      "name": "Kgotso Taxi Rank (Katlehong) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Kgotso Taxi Rank (Katlehong)"
+      ],
+      "description": "Named \"Kgotso Temporary Allocated Taxi Rank (Katlehong)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:khutsong-extension-3-taxi-rank-nxumalo-street",
+      "name": "Khutsong Extension 3 Taxi Rank (Nxumalo Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Khutsong Extension 3 Main Taxi Rank (Nxumalo Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:king-george-street-and-leyds-street-temporary-allocated-taxi-rank",
+      "name": "King George Street & Leyds Street Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "King George Street & Leyds Street Taxi Rank"
+      ],
+      "description": "Named \"King George Street & Leyds Street Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:klipspruit-west-shopping-center-taxi-rank",
+      "name": "Klipspruit West Shopping Center Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Klipspruit West Shopping Center Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:klipspruit-west-taxi-rank",
+      "name": "Klipspruit West Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Klipspruit West Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kliptown-post-office-walter-sisulu-square-taxi-rank-eldorado-park",
+      "name": "Kliptown Post Office Walter Sisulu Square Taxi Rank / Eldorado Park",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kliptown Post Office Walter Sisulu Square Taxi Rank / Eldorado Park\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kliptown-station-taxi-rank",
+      "name": "Kliptown Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kliptown Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kliptown-taxi-rank",
+      "name": "Kliptown Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kliptown Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kliptown-taxi-rank-eldorado-park",
+      "name": "Kliptown Taxi Rank / Eldorado Park",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kliptown Taxi Rank / Eldorado Park\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kliptown-walter-sisulu-square-taxi-rank-eldorado-park",
+      "name": "Kliptown (Walter Sisulu Square Taxi Rank) / Eldorado Park",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kliptown (Walter Sisulu Square Taxi Rank) / Eldorado Park\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:kopanong-taxi-rank",
+      "name": "Kopanong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Kopanong Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:krugersdorp-station-taxi-rank",
+      "name": "Krugersdorp Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Krugersdorp Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:lakeside-taxi-rank-lake-side-mall",
+      "name": "Lakeside Taxi Rank (Lake Side Mall)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Lakeside Taxi Rank (Lake Side Mall)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:las-vegas-taxi-rank-etwatwa",
+      "name": "Las Vegas Taxi Rank (Etwatwa)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Las Vegas Taxi Rank (Etwatwa)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:laudium-cbd-taxi-rank",
+      "name": "Laudium CBD Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Laudium CBD Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:laudium-erasmia-taxi-rank",
+      "name": "Laudium/Erasmia Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Laudium/Erasmia Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:laudium-taxi-rank",
+      "name": "Laudium Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Laudium Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:lawley-ext-2-taxi-rank",
+      "name": "Lawley Extension 2 Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Lawley Extension 2 Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:leratong-hospital-taxi-rank",
+      "name": "Leratong Hospital Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Leratong Hospital Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:lethabong-edenvale-eastleigh-commuters-taxi-rank",
+      "name": "(Lethabong) Edenvale Eastleigh Commuters Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"(Lethabong) Edenvale Eastleigh Commuters Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:lynwoodridge-shopping-centre-taxi-rank-temporary-allocated-rank",
+      "name": "Lynwoodridge Shopping Centre Taxi Rank ( Rank) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Lynwoodridge Shopping Centre Taxi Rank ( Rank)"
+      ],
+      "description": "Named \"Lynwoodridge Shopping Centre Taxi Rank (Temporary Allocated Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mabopane-railway-station-taxi-rank-brits",
+      "name": "Mabopane Railway Station Taxi Rank (Brits)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mabopane Railway Station Taxi Rank (Brits)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mabopane-station-taxi-rank",
+      "name": "Mabopane Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mabopane Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mahamba-taxi-rank",
+      "name": "Mahamba Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mahamba Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mailula-taxi-rank-vosloorus",
+      "name": "Mailula Taxi Rank (Vosloorus)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mailula Taxi Rank (Vosloorus)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:majola-taxi-rank-kwa-thema",
+      "name": "Majola Taxi Rank (Kwa Thema)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Majola Taxi Rank (Kwa Thema)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:malandela-taxi-rank",
+      "name": "Malandela Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Malandela Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mamelodi-denneboom-taxi-rank",
+      "name": "Mamelodi Denneboom Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mamelodi Denneboom Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mamelodi-east-temporary-allocated-taxi-rank",
+      "name": "Mamelodi East Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Mamelodi East Taxi Rank"
+      ],
+      "description": "Named \"Mamelodi East Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:marabastad-belle-ombre-taxi-rank",
+      "name": "Marabastad/ Belle Ombre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Marabastad/ Belle Ombre Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:masenkeng-zone-7-temporary-allocated-taxi-rank",
+      "name": "Masenkeng Zone 7 Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Masenkeng Zone 7 Taxi Rank"
+      ],
+      "description": "Named \"Masenkeng Zone 7 Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:maye-maye-johannesburg-temporary-allocated-taxi-rank",
+      "name": "Maye-Maye Johannesburg Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Maye-Maye Johannesburg Taxi Rank"
+      ],
+      "description": "Named \"Maye-Maye Johannesburg Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:meadowdale-kushkes-street-temporary-allocated-taxi-rank",
+      "name": "Meadowdale Kushkes Street Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Meadowdale Kushkes Street Taxi Rank"
+      ],
+      "description": "Named \"Meadowdale Kushkes Street Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:menlyn-shopping-centre-taxi-rank",
+      "name": "Menlyn Shopping Centre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Menlyn Shopping Centre Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:meyerton-taxi-rank",
+      "name": "Meyerton (Taxi Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Meyerton (Main Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:midrand-taxi-rank",
+      "name": "Midrand Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Midrand Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:midrand-taxi-rank-at-halfway-house",
+      "name": "Midrand Taxi Rank @ Halfway House",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Midrand Main Taxi Rank @ Halfway House\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:modderfontein-long-meadow-founder-s-view-temporary-allocated-taxi-rank",
+      "name": "Modderfontein/Long Meadow/Founder's View Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Modderfontein/Long Meadow/Founder's View Taxi Rank"
+      ],
+      "description": "Named \"Modderfontein/Long Meadow/Founder's View Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mohlakeng-mini-taxi-rank",
+      "name": "Mohlakeng Mini Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mohlakeng Mini Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mohlakeng-taxi-rank-at-four-square-shopping-complex",
+      "name": "Mohlakeng Taxi Rank (@ Four Square Shopping Complex)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mohlakeng Main Taxi Rank (@ Four Square Shopping Complex)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:moleleki-extention-2-temporary-allocated-taxi-rank",
+      "name": "Moleleki Extension 2 Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Moleleki Extension 2 Taxi Rank"
+      ],
+      "description": "Named \"Moleleki Extension 2 Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:motlalepula-taxi-rank",
+      "name": "Motlalepula Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Motlalepula Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:mphalane-taxi-rank",
+      "name": "Mphalane Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Mphalane Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:munsieville-police-station-taxi-rank",
+      "name": "Munsieville Police Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Munsieville Police Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:muthihouse-temporary-allocated-taxi-rank",
+      "name": "Muthihouse Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Muthihouse Taxi Rank"
+      ],
+      "description": "Named \"Muthihouse Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:natalspruit-hospital-taxi-rank",
+      "name": "Natalspruit Hospital Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Natalspruit Hospital Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:natalspruit-hospital-taxi-rank-in-katlehong",
+      "name": "Natalspruit Hospital Taxi Rank in Katlehong",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Natalspruit Hospital Taxi Rank in Katlehong\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:naturena-taxi-rank-suncity",
+      "name": "Naturena Taxi Rank/ Suncity",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Naturena Taxi Rank/ Suncity\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:nellmapius-taxi-rank",
+      "name": "Nellmapius Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Nellmapius Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:new-canada-station-taxi-rank",
+      "name": "New Canada Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"New Canada Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:nigel-taxi-rank",
+      "name": "Nigel Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Nigel Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:noordgesig-taxi-rank-road-and-station-street",
+      "name": "Noordgesig Taxi Rank (Main Road and Station Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Noordgesig Main Taxi Rank (Main Road and Station Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:norkem-park-shopping-centre-temporary-allocated-taxi-rank",
+      "name": "Norkem Park Shopping Centre Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Norkem Park Shopping Centre Taxi Rank"
+      ],
+      "description": "Named \"Norkem Park Shopping Centre Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:northmead-mall-taxi-rank",
+      "name": "Northmead Mall Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Northmead Mall Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:oakmoor-taxi-rank",
+      "name": "Oakmoor Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Oakmoor Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:oakmoor-taxi-rank-mainline",
+      "name": "Oakmoor Taxi Rank (Mainline)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Oakmoor Taxi Rank (Mainline)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:oakmoor-taxi-rank-rabasotho",
+      "name": "Oakmoor Taxi Rank (Rabasotho)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Oakmoor Taxi Rank (Rabasotho)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:oakmoor-west-taxi-rank",
+      "name": "Oakmoor West Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Oakmoor West Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:oakmore-station-taxi-rank",
+      "name": "Oakmore Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Oakmore Station Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:olifantsfontein-temporary-allocated-taxi-rank",
+      "name": "Olifantsfontein Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Olifantsfontein Taxi Rank"
+      ],
+      "description": "Named \"Olifantsfontein Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:olivaenhoutbosch-temporary-allocated-taxi-rank",
+      "name": "Olivaenhoutbosch Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Olivaenhoutbosch Taxi Rank"
+      ],
+      "description": "Named \"Olivaenhoutbosch Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:olivenhoutbosch-taxi-rank",
+      "name": "Olivenhoutbosch Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Olivenhoutbosch Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:olivenhoutsbosch-taxi-rank",
+      "name": "Olivenhoutsbosch Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Olivenhoutsbosch Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:or-tambo-international-airport-temporary-allocated-taxi-rank",
+      "name": "OR Tambo International Airport Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "OR Tambo International Airport Taxi Rank"
+      ],
+      "description": "Named \"OR Tambo International Airport Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:orange-farm-blue-taxi-rank",
+      "name": "Orange Farm Blue Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Orange Farm Blue Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:orange-farm-taxi-rank",
+      "name": "Orange Farm Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Orange Farm Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:palm-springs-temporary-allocated-taxi-rank",
+      "name": "Palm Springs Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Palm Springs Taxi Rank"
+      ],
+      "description": "Named \"Palm Springs Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:palmridge-temporary-allocated-taxi-rank",
+      "name": "Palmridge Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Palmridge Taxi Rank"
+      ],
+      "description": "Named \"Palmridge Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:park-city-taxi-rank-johannesburg",
+      "name": "Park City Taxi Rank (Johannesburg)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Park City Main Taxi Rank (Johannesburg)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:park-square-temporary-allocated-taxi-rank",
+      "name": "Park Square Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Park Square Taxi Rank"
+      ],
+      "description": "Named \"Park Square Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:phefeni-taxi-rank",
+      "name": "Phefeni Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Phefeni Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:phola-park-taxi-rank-thokoza",
+      "name": "Phola Park Taxi Rank (Thokoza)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Phola Park Taxi Rank (Thokoza)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:phola-park-temporary-allocated-taxi-rank",
+      "name": "Phola Park Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Phola Park Taxi Rank"
+      ],
+      "description": "Named \"Phola Park Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:phomolong-taxi-rank",
+      "name": "Phomolong Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Phomolong Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:phumula-temporary-allocated-taxi-rank",
+      "name": "Phumula Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Phumula Taxi Rank"
+      ],
+      "description": "Named \"Phumula Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:poortjie-taxi-rank",
+      "name": "Poortjie Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Poortjie Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:premier-mine-hostel-informal-taxi-rank",
+      "name": "Premier Mine Hostel Informal Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Premier Mine Hostel Informal Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:pretoria-belle-ombre-taxi-rank",
+      "name": "Pretoria Belle Ombre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Pretoria Belle Ombre Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:pretoria-bloed-street-retail-park-taxi-rank",
+      "name": "Pretoria Bloed Street Retail Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Pretoria Bloed Street Retail Park Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:pretoria-bloed-street-taxi-rank",
+      "name": "Pretoria Bloed Street Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Pretoria Bloed Street Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:pretoria-dairy-mall-taxi-rank",
+      "name": "Pretoria Dairy Mall Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Pretoria Dairy Mall Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:pretoria-marabastad-belle-ombre-taxi-rank",
+      "name": "Pretoria (Marabastad/Belle Ombre) Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Pretoria (Marabastad/Belle Ombre) Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:randburg-mall-taxi-rank-at-jan-smuts-and-hendrick-verwoerd-drive",
+      "name": "Randburg Mall Taxi Rank @ Jan Smuts & Hendrick Verwoerd Drive",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Randburg Mall Taxi Rank @ Jan Smuts & Hendrick Verwoerd Drive\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:randfontein-taxi-rank",
+      "name": "Randfontein Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Randfontein Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:refilwe-taxi-rank",
+      "name": "Refilwe Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Refilwe Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:reiger-park-taxi-rank",
+      "name": "Reiger Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Reiger Park Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:residensia-station-temporary-allocated-taxi-rank",
+      "name": "Residensia Station Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Residensia Station Taxi Rank"
+      ],
+      "description": "Named \"Residensia Station Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:residensia-temporary-allocated-taxi-rank",
+      "name": "Residensia Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Residensia Taxi Rank"
+      ],
+      "description": "Named \"Residensia Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:residensia-temporary-allocated-taxi-rank-shell-garage",
+      "name": "Residensia Taxi Rank (Shell Garage) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Residensia Taxi Rank (Shell Garage)"
+      ],
+      "description": "Named \"Residensia Temporary Allocated Taxi Rank (Shell Garage)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:rethabiseng-taxi-rank",
+      "name": "Rethabiseng Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Rethabiseng Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:riet-gat-taxi-rank-mabopane",
+      "name": "Riet-Gat Taxi Rank (Mabopane)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Riet-Gat Taxi Rank (Mabopane)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:roshnee-temporary-allocated-taxi-rank",
+      "name": "Roshnee Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Roshnee Taxi Rank"
+      ],
+      "description": "Named \"Roshnee Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:rosslyn-taxi-rank",
+      "name": "Rosslyn Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Rosslyn Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sandringham-taxi-rank",
+      "name": "Sandringham Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Sandringham Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sebenza-industrial-area-betschana-taxi-rank",
+      "name": "(Sebenza Industrial Area) Betschana Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"(Sebenza Industrial Area) Betschana Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sebenza-industrial-area-tsaka-taxi-rank",
+      "name": "(Sebenza Industrial Area) Tsaka Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"(Sebenza Industrial Area) Tsaka Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sebokeng-motlalepula-taxi-rank",
+      "name": "Sebokeng (Motlalepula Taxi Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Sebokeng (Motlalepula Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sebokeng-zone-14-temporary-allocated-taxi-rank",
+      "name": "Sebokeng Zone 14 Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Sebokeng Zone 14 Taxi Rank"
+      ],
+      "description": "Named \"Sebokeng Zone 14 Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:seyiso-and-eiselen-street-temporary-allocated-taxi-rank-daveyton",
+      "name": "Seyiso & Eiselen Street Taxi Rank (Daveyton) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Seyiso & Eiselen Street Taxi Rank (Daveyton)"
+      ],
+      "description": "Named \"Seyiso & Eiselen Street Temporary Allocated Taxi Rank (Daveyton)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sharpville-vuka-taxi-rank",
+      "name": "Sharpville (Vuka Taxi Rank)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Sharpville (Vuka Taxi Rank)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:slovo-park-taxi-rank-eldorado-park",
+      "name": "Slovo Park Taxi Rank / Eldorado Park",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Slovo Park Taxi Rank / Eldorado Park\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sontonga-temporary-taxi-rank-katlehong-cnr-m7-and-sontonga-str",
+      "name": "Sontonga Temporary Taxi Rank (Katlehong) Cnr. M7 & Sontonga Str",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Sontonga Temporary Taxi Rank (Katlehong) Cnr. M7 & Sontonga Str\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:soshanguve-rietgat-taxi-rank",
+      "name": "Soshanguve Rietgat Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Soshanguve Rietgat Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:soshanguve-transfer-temporary-taxi-rank",
+      "name": "Soshanguve Transfer Temporary Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Soshanguve Transfer Temporary Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:southgate-mall-taxi-rank",
+      "name": "Southgate Mall Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Southgate Mall Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:southgate-shopping-center-taxi-rank",
+      "name": "Southgate Shopping Center Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Southgate Shopping Center Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:soutpan-taxi-rank",
+      "name": "Soutpan Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Soutpan Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:springs-taxi-rank",
+      "name": "Springs Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Springs Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:sunninghill-rank-edison-street",
+      "name": "Sunninghill Main Rank (Edison Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Sunninghill Main Rank (Edison Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:swanneville-lusaka-ext-2-and-3-taxi-rank",
+      "name": "Swanneville (Lusaka) Extension 2&3 Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Swanneville (Lusaka) Extension 2&3 Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:swanneville-taxi-rank-lusaka",
+      "name": "Swanneville Taxi Rank (Lusaka)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Swanneville Main Taxi Rank (Lusaka)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:swazi-inn-temporary-allocated-taxi-rank",
+      "name": "Swazi Inn Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Swazi Inn Taxi Rank"
+      ],
+      "description": "Named \"Swazi Inn Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:swazi-inn-temporary-allocated-taxi-rank-rabasotho",
+      "name": "Swazi Inn Taxi Rank (Rabasotho) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Swazi Inn Taxi Rank (Rabasotho)"
+      ],
+      "description": "Named \"Swazi Inn Temporary Allocated Taxi Rank (Rabasotho)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tembisa-esivanabaqca-bus-stop-temporary-allocated-taxi-rank",
+      "name": "Tembisa Esivanabaqca Bus Stop Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Tembisa Esivanabaqca Bus Stop Taxi Rank"
+      ],
+      "description": "Named \"Tembisa Esivanabaqca Bus Stop Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tembisa-hospital-taxi-rank-line",
+      "name": "Tembisa Hospital Taxi Rank (Main Line)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tembisa Hospital Taxi Rank (Main Line)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tembisa-hospital-taxi-rank-rabasotho",
+      "name": "Tembisa Hospital Taxi Rank (Rabasotho)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tembisa Hospital Taxi Rank (Rabasotho)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:thiteng-taxi-rank",
+      "name": "Thiteng Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Thiteng Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:thokoza-temporary-allocated-taxi-rank",
+      "name": "Thokoza Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Thokoza Taxi Rank"
+      ],
+      "description": "Named \"Thokoza Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:thokoza-temporary-allocated-taxi-rank-next-to-council-adminstrartion-offices",
+      "name": "Thokoza Taxi Rank Next to Council Adminstrartion Offices (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Thokoza Taxi Rank Next to Council Adminstrartion Offices"
+      ],
+      "description": "Named \"Thokoza Temporary Allocated Taxi Rank Next to Council Adminstrartion Offices\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:toekomsrus-temporary-allocated-taxi-rank-diamant-street",
+      "name": "Toekomsrus Taxi Rank (Diamant Street) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Toekomsrus Taxi Rank (Diamant Street)"
+      ],
+      "description": "Named \"Toekomsrus Temporary Allocated Taxi Rank (Diamant Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tokoza-taxi-rank",
+      "name": "Tokoza Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tokoza Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tsaka-taxi-rank",
+      "name": "Tsaka Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tsaka Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tsakane-taxi-rank",
+      "name": "Tsakane Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tsakane Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tsepisong-location-ext-1-taxi-rank",
+      "name": "Tsepisong Location Extension 1 Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tsepisong Location Extension 1 Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tshepiso-taxi-rank-tshepiso",
+      "name": "Tshepiso Taxi Rank (Tshepiso)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tshepiso Taxi Rank (Tshepiso)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tsietsi-temporary-allocated-taxi-rank-corner-mqandane-and-sontonga-street",
+      "name": "Tsietsi Taxi Rank (Corner Mqandane & Sontonga Street (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Tsietsi Taxi Rank (Corner Mqandane & Sontonga Street"
+      ],
+      "description": "Named \"Tsietsi Temporary Allocated Taxi Rank (Corner Mqandane & Sontonga Street\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:tsutsumani-taxi-rank",
+      "name": "Tsutsumani Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Tsutsumani Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vaal-technikon-taxi-rank-vaal-triangle-technikon",
+      "name": "Vaal Technikon Taxi Rank (Vaal Triangle Technikon)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vaal Technikon Taxi Rank (Vaal Triangle Technikon)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:valelisa-temporary-allocated-taxi-rank-dawn-park",
+      "name": "Valelisa Taxi Rank (Dawn Park) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Valelisa Taxi Rank (Dawn Park)"
+      ],
+      "description": "Named \"Valelisa Temporary Allocated Taxi Rank (Dawn Park)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vanderbijlpark-civic-centre-taxi-rank",
+      "name": "Vanderbijlpark Civic Centre Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vanderbijlpark Civic Centre Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxi-rank",
+      "name": "Vereeniging Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxido-juction-taxi-rank",
+      "name": "Vereeniging Taxido Juction Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Taxido Juction Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxido-juction-taxi-rank-platform-30-31-and-33",
+      "name": "Vereeniging Taxido Juction Taxi Rank (Platform 30, 31 & 33)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Taxido Juction Taxi Rank (Platform 30, 31 & 33)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxido-juction-taxi-rank-platform-48-49-and-50",
+      "name": "Vereeniging Taxido Juction Taxi Rank (Platform 48, 49 & 50)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Taxido Juction Taxi Rank (Platform 48, 49 & 50)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxido-junction-taxi-rank",
+      "name": "Vereeniging Taxido Junction Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Taxido Junction Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxido-junction-taxi-rank-plarform-37",
+      "name": "Vereeniging Taxido Junction Taxi Rank Plarform 37",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Taxido Junction Taxi Rank Plarform 37\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereeniging-taxido-junction-taxi-rank-platform-34-and-35",
+      "name": "Vereeniging Taxido Junction Taxi Rank Platform 34 & 35",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereeniging Taxido Junction Taxi Rank Platform 34 & 35\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vereening-taxido-junction-taxi-rank-platform-47-48-and-49",
+      "name": "Vereening Taxido Junction Taxi Rank (Platform 47, 48 & 49)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vereening Taxido Junction Taxi Rank (Platform 47, 48 & 49)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vlakfontein-temporary-allocated-taxi-rank",
+      "name": "Vlakfontein Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Vlakfontein Taxi Rank"
+      ],
+      "description": "Named \"Vlakfontein Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:von-brandis-street-temporary-allocated-taxi-rank-johannesburg",
+      "name": "Von Brandis Street Taxi Rank (Johannesburg) (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Von Brandis Street Taxi Rank (Johannesburg)"
+      ],
+      "description": "Named \"Von Brandis Street Temporary Allocated Taxi Rank (Johannesburg)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vosloorus-corner-mzukuza-street-and-kusasa-street-temporary-allocated-taxi-rank",
+      "name": "Vosloorus Corner Mzukuza Street & Kusasa Street Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Vosloorus Corner Mzukuza Street & Kusasa Street Taxi Rank"
+      ],
+      "description": "Named \"Vosloorus Corner Mzukuza Street & Kusasa Street Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vosloorus-lesedi-taxi-rank",
+      "name": "Vosloorus Lesedi Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vosloorus Lesedi Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vosloorus-phase-1-nganu-street-temporary-allocated-taxi-rank",
+      "name": "Vosloorus Phase 1 Nganu Street Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Vosloorus Phase 1 Nganu Street Taxi Rank"
+      ],
+      "description": "Named \"Vosloorus Phase 1 Nganu Street Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:vosloorus-transfer-taxi-rank",
+      "name": "Vosloorus Transfer Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Vosloorus Transfer Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:wedela-taxi-rank",
+      "name": "Wedela Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Wedela Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:westonaria-mines-taxi-rank-westonaria",
+      "name": "Westonaria Mines Taxi Rank (Westonaria)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Westonaria Mines Taxi Rank (Westonaria)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:westonaria-taxi-rank-davies-street",
+      "name": "Westonaria Taxi Rank (Davies Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Westonaria Main Taxi Rank (Davies Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:westonaria-taxi-rank-edward-street",
+      "name": "Westonaria Taxi Rank (Edward Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Westonaria Main Taxi Rank (Edward Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:westonaria-taxi-rank-forges-street",
+      "name": "Westonaria Taxi Rank (Forges Street)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Westonaria Main Taxi Rank (Forges Street)\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:windmill-park-temporary-allocated-taxi-rank",
+      "name": "Windmill Park Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Windmill Park Taxi Rank"
+      ],
+      "description": "Named \"Windmill Park Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:winnie-mandela-taxi-rank",
+      "name": "Winnie Mandela Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Winnie Mandela Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:wonderboom-station-taxi-rank",
+      "name": "Wonderboom Station Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Wonderboom Station Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:zakaria-park-taxi-rank",
+      "name": "Zakaria Park Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Zakaria Park Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:zithobeni-taxi-rank",
+      "name": "Zithobeni Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Zithobeni Main Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:zonkizizwe-extention-2-sunrise-temporary-allocated-taxi-rank",
+      "name": "Zonkizizwe Extension 2 (Sunrise) Taxi Rank (temporary)",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [
+        "Zonkizizwe Extension 2 (Sunrise) Taxi Rank"
+      ],
+      "description": "Named \"Zonkizizwe Extension 2 (Sunrise) Temporary Allocated Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
+    },
+    {
+      "external_ref": "nltis:rank:zonkizizwe-taxi-rank",
+      "name": "Zonkizizwe Taxi Rank",
+      "category": "taxi_rank",
+      "lat": null,
+      "lng": null,
+      "address_text": "",
+      "aliases": [],
+      "description": "Named \"Zonkizizwe Taxi Rank\" in the national taxi association routes register (NLTIS). We haven't mapped exactly where it is yet. Ask locally before you travel.",
+      "source": "nltis"
     }
   ]
 }

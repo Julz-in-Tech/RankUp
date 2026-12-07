@@ -117,7 +117,36 @@ def test_bundled_johannesburg_file_loads():
     assert {"Noord Taxi Rank", "Bree Street Taxi Rank", "Rosebank Gautrain Station"} <= names
     assert TransportPlace.objects.filter(category__code="bus_station").count() == 35
     # Honeydew, Cosmo City, Enkomeni and MTN ranks, and the Wanderers Bus Terminal.
-    assert TransportPlace.objects.filter(location__isnull=True).count() == 5
+    placeholders = TransportPlace.objects.filter(external_ref__startswith="rankup:placeholder:")
+    assert placeholders.count() == 5
+    assert not placeholders.filter(location__isnull=False).exists()
+
+
+def test_ranks_from_the_nltis_register_have_no_guessed_location():
+    """Ranks named only in the national taxi association register (added 2026-12-07)."""
+    call_command("import_places", file=DEFAULT_FILE)
+    register = TransportPlace.objects.filter(external_ref__startswith="nltis:rank:")
+    assert register.count() >= 200
+    assert not register.filter(location__isnull=False).exists()
+    assert set(register.values_list("verification_status", flat=True)) == {"unverified"}
+    assert register.first().source.kind == "official"
+    # Register prefixes ("4 INP", "2.A1") never reach a rank's name.
+    assert not any(n[:1].isdigit() for n in register.values_list("name", flat=True))
+
+
+def test_bundled_file_covers_gauteng_taxi_ranks():
+    """Every Gauteng taxi rank on OpenStreetMap was added on 2026-12-07 (Pretoria, East and West Rand, Vaal)."""
+    call_command("import_places", file=DEFAULT_FILE)
+    ranks = TransportPlace.objects.filter(category__code="taxi_rank")
+    names = set(ranks.values_list("name", flat=True))
+    assert {"Bosman Taxi Rank", "Marabastad Taxi Rank", "Germiston Taxi Rank", "Krugersdorp Taxi Rank"} <= names
+    assert ranks.count() >= 100
+    # Unnamed ranks are named after their street, never after a council ward.
+    assert not any("Ward" in name for name in names)
+    # Metro Mall is the same place as Bree Street Taxi Rank, not a second rank.
+    bree = TransportPlace.objects.get(external_ref="osm:node/7886257586")
+    assert "Metro Mall" in bree.aliases.values_list("alias", flat=True)
+    assert not TransportPlace.objects.filter(name__startswith="Metro Mall").exists()
 
 
 def test_mtn_and_noord_are_different_ranks():
