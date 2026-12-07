@@ -1,7 +1,7 @@
 # Runtime dependencies (installed in production).
 # Edit this file, then re-lock with the command in backend/README.md.
 # Keep this list short: every package is code we trust with user data.
-Django>=5.2,<5.3                # web framework, ORM, sessions, CSRF, password hashing (5.2 = LTS)
+Django>=6.1.4,<6.2                # web framework, ORM, sessions, CSRF, password hashing (5.2 = LTS)
 djangorestframework>=3.15,<4    # REST API layer
 drf-spectacular>=0.28,<1        # OpenAPI schema -> frontend TypeScript types
 psycopg[binary]>=3.2,<4         # PostgreSQL driver
