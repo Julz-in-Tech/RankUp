@@ -75,9 +75,9 @@ Planned — **needs real, sourced signal data before it is useful to passengers.
 
 How they are shown:
 - Each sign gives the place it's used, a linked source and the label "Reported – not checked by RankUp".
-- Text only, no illustrations.
+- Each sign has an original drawing (`frontend/src/features/info/HandSignalArt.tsx`, built from the app's lucide icons plus motion marks) with a text description for screen readers. No published illustration is copied.
 - Sources were checked on 2026-12-07.
 - Train station, shopping mall, T-junction and Sebenza were left out because no source could be found.
 - Tests: `frontend/src/features/info/handSignals.test.tsx` checks that every sign has a place and a source, and that unconfirmed ones stay out.
 
-The backend `hand_signals` app, admin verification and illustrations are still planned.
+The backend `hand_signals` app and admin verification are still planned.

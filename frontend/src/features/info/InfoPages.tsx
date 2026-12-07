@@ -24,6 +24,7 @@ import { ComingSoon, PageHeader } from "../../components/ui/States";
 import { EmergencyContacts } from "../safety/EmergencyContacts";
 import { SafetyNoticeList } from "../safety/SafetyNoticeList";
 import { SafetyTips } from "../safety/SafetyTips";
+import { HandSignalArt } from "./HandSignalArt";
 import { HAND_SIGNALS, SIGNALS_CHECKED_ON } from "./handSignals";
 
 /** The reminder shown wherever we talk about choosing a taxi. */
@@ -78,8 +79,13 @@ export function SignalGuidePage() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {HAND_SIGNALS.map((signal) => (
               <li key={signal.destination} className="surface space-y-2 rounded-card p-4">
-                <p className="font-semibold text-fg">{signal.destination}</p>
-                <p className="text-fg">{signal.how}</p>
+                <div className="flex items-center gap-4">
+                  <HandSignalArt kind={signal.illustration} label={signal.imageLabel} />
+                  <div className="space-y-1">
+                    <p className="font-semibold text-fg">{signal.destination}</p>
+                    <p className="text-fg">{signal.how}</p>
+                  </div>
+                </div>
                 <p className="flex items-center gap-1.5 text-sm text-fg-2">
                   <MapPin className="h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
                   Used in {signal.where}
@@ -104,8 +110,8 @@ export function SignalGuidePage() {
         </section>
 
         <ComingSoon
-          title="Verified guides with illustrations are coming"
-          message="We'll add more signs, with pictures, once we've checked them at the ranks and recorded their source and date."
+          title="Verified guides are coming"
+          message="We'll add more signs once we've checked them at the ranks and recorded their source and date."
         />
 
         <section className="card space-y-3" aria-labelledby="not-sure-title">

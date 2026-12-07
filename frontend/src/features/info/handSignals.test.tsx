@@ -11,6 +11,7 @@ describe("taxi hand signs (feature 05)", () => {
     for (const signal of HAND_SIGNALS) {
       expect(signal.where.trim()).not.toBe("");
       expect(signal.how.trim()).not.toBe("");
+      expect(signal.imageLabel.trim()).not.toBe("");
       expect(signal.sources.length).toBeGreaterThan(0);
       for (const source of signal.sources) {
         expect(source.url).toMatch(/^https:\/\//);
@@ -32,6 +33,7 @@ describe("taxi hand signs (feature 05)", () => {
     HAND_SIGNALS.forEach((signal, i) => {
       const item = items[i]!;
       expect(within(item).getByText(signal.destination)).toBeInTheDocument();
+      expect(within(item).getByRole("img", { name: signal.imageLabel })).toBeInTheDocument();
       expect(within(item).getByText(`Used in ${signal.where}`)).toBeInTheDocument();
       expect(within(item).getByText(/reported – not checked by rankup/i)).toBeInTheDocument();
       const links = within(item).getAllByRole("link");
