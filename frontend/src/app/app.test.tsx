@@ -85,10 +85,21 @@ describe("home page (map)", () => {
     for (const label of ["Taxi Ranks", "Nearby Transport", "Walk Trail", "Live Alerts", "E-hailing"]) {
       expect(within(options).getByRole("link", { name: label })).toBeInTheDocument();
     }
-    // Phone: the bottom bar shows destinations instead of a "Home" tab, plus More.
+    // Phone: four tabs, the same on every page; everything else is under Services.
     const bottomBar = screen.getAllByRole("navigation", { name: "Main" }).at(-1)!;
-    expect(within(bottomBar).getAllByRole("link").map((a) => a.textContent)).toEqual(["Ranks", "Nearby", "Walk Trail", "Alerts"]);
-    expect(within(bottomBar).getByRole("button", { name: "More" })).toBeInTheDocument();
+    expect(within(bottomBar).getAllByRole("link").map((a) => a.textContent)).toEqual(["Home", "Services", "Alerts", "Account"]);
+    expect(within(bottomBar).queryByRole("button", { name: "More" })).not.toBeInTheDocument();
+  });
+
+  it("Services shows every feature as a tile, without the bottom-bar tabs", async () => {
+    mockApi();
+    renderApp("/services");
+    expect(await screen.findByRole("heading", { name: "Services" })).toBeInTheDocument();
+    const main = screen.getByRole("main");
+    for (const [label, href] of [["Ranks", "/ranks"], ["Stop a Taxi", "/signals"], ["Fares", "/fares"], ["Walk Trail", "/walk-trail"], ["Safety", "/safety"]]) {
+      expect(within(main).getByRole("link", { name: label })).toHaveAttribute("href", href);
+    }
+    for (const tab of ["Home", "Account", "Emergency"]) expect(within(main).queryByRole("link", { name: tab })).not.toBeInTheDocument();
   });
 
   it("shows live alerts on the map like Waze, with a Report button", async () => {

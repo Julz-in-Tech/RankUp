@@ -68,7 +68,7 @@ export function WalkingDirections({ nav, placeName }: { nav: WalkingNavigation; 
             </p>
           ) : (
             <>
-              <div className="rounded-2xl bg-gradient-to-br from-brand-500/30 to-brand-600/10 p-4 ring-1 ring-inset ring-brand-300/30">
+              <div className="rounded-2xl bg-brand-50 p-4 ring-1 ring-inset ring-line">
                 <p className="text-sm text-fg-2">
                   {rerouting ? "Finding a new route…" : `In ${formatDistance(distanceToNextTurn(route, position, stepIndex))}`}
                 </p>

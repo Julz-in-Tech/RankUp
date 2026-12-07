@@ -5,12 +5,16 @@
  * - Every sign names WHERE it is used and at least one SOURCE. A sign without a
  *   source does not go in this list.
  * - The wording follows the source. Nothing is added from memory or guesswork.
+ * - Each has an original drawing (HandSignalArt.tsx) and a text description of it.
  * - These are reported by others and not yet checked at ranks by RankUp, and the
- *   page says so. Verified guides with illustrations replace them later.
+ *   page says so. The sources are kept here (not shown on the page, owner's choice
+ *   2026-12-07) so every sign can be traced back.
  *
  * Checked against the sources on 7 December 2026. Left out because no source could
  * be found: train station, shopping mall, T-junction, Sebenza.
  */
+
+import type { SignalIllustration } from "./HandSignalArt";
 
 export interface SignalSource {
   title: string;
@@ -22,6 +26,9 @@ export interface SignalSource {
 
 export interface HandSignal {
   destination: string;
+  illustration: SignalIllustration;
+  /** Describes the drawing in words, for screen readers. */
+  imageLabel: string;
   /** How to make the sign, in the source's terms. */
   how: string;
   /** Where the source says it is used. */
@@ -51,12 +58,16 @@ const RANDBURG_SUN: SignalSource = {
 export const HAND_SIGNALS: HandSignal[] = [
   {
     destination: "Town (the CBD)",
+    illustration: "finger-up",
+    imageLabel: "A hand with the index finger pointing straight up.",
     how: "Point one index finger straight up.",
     where: "Johannesburg, including Cosmo City",
     sources: [MAIL_AND_GUARDIAN, RANDBURG_SUN],
   },
   {
     destination: "A local trip, around the township",
+    illustration: "finger-down",
+    imageLabel: "A hand with the index finger pointing down.",
     how: "Point one index finger down.",
     where: "Cosmo City",
     note: "In Cosmo City the same sign is also used for Randburg.",
@@ -64,12 +75,16 @@ export const HAND_SIGNALS: HandSignal[] = [
   },
   {
     destination: "Orange Farm",
+    illustration: "palm-up-fruit",
+    imageLabel: "A hand turned palm up, fingers curled round an invisible round fruit.",
     how: "Turn your hand palm up, with your fingers curled as if holding an invisible fruit.",
     where: "Johannesburg",
     sources: [MAIL_AND_GUARDIAN],
   },
   {
     destination: "Diepsloot",
+    illustration: "hand-wave",
+    imageLabel: "An open hand with arrows showing it moving up and down.",
     how: "Wave your hand up and down.",
     where: "Cosmo City",
     sources: [RANDBURG_SUN],

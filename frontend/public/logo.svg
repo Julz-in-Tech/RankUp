@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 64" role="img" aria-label="RankUp">
   <!-- Mark: a map pin (finding your place) holding two rank chevrons pointing up. -->
-  <rect width="64" height="64" rx="14" fill="#3A2531"/>
-  <path d="M32 9c-9.9 0-18 7.8-18 17.5C14 39.6 32 55 32 55s18-15.4 18-28.5C50 16.8 41.9 9 32 9z" fill="#ECE4DA"/>
-  <path d="M23.5 29 32 20.5 40.5 29M23.5 37 32 28.5 40.5 37" fill="none" stroke="#C98C62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="14" fill="#14213D"/>
+  <path d="M32 9c-9.9 0-18 7.8-18 17.5C14 39.6 32 55 32 55s18-15.4 18-28.5C50 16.8 41.9 9 32 9z" fill="#FFFFFF"/>
+  <path d="M23.5 29 32 20.5 40.5 29M23.5 37 32 28.5 40.5 37" fill="none" stroke="#E5487F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- Wordmark -->
   <text x="78" y="43" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">
-    <tspan fill="#0F172A">Rank</tspan><tspan fill="#3A2531">Up</tspan>
+    <tspan fill="#0F172A">Rank</tspan><tspan fill="#14213D">Up</tspan>
   </text>
 </svg>

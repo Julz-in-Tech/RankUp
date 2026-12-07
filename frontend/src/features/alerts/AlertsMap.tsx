@@ -38,7 +38,7 @@ export default function AlertsMap({ centre, alerts, picked, onPick }: AlertsMapP
       <TileLayer url={street.url} attribution={street.attribution} maxZoom={street.maxZoom} className={street.className} />
       <Recentre centre={centre} />
       <ClickToPick onPick={onPick} />
-      <CircleMarker center={[centre.lat, centre.lng]} radius={7} pathOptions={{ color: "#19151B", fillColor: "#ECE4DA", fillOpacity: 1, weight: 2 }}>
+      <CircleMarker center={[centre.lat, centre.lng]} radius={7} pathOptions={{ color: "#FFFFFF", fillColor: "#14213D", fillOpacity: 1, weight: 2 }}>
         <Tooltip>Your starting point</Tooltip>
       </CircleMarker>
       {alerts.map((alert) => (
@@ -47,7 +47,7 @@ export default function AlertsMap({ centre, alerts, picked, onPick }: AlertsMapP
           key={alert.id}
           center={[alert.location.lat, alert.location.lng]}
           radius={11}
-          pathOptions={{ color: "#19151B", fillColor: "#DCAE63", fillOpacity: 0.95, weight: 2 }}
+          pathOptions={{ color: "#FFFFFF", fillColor: "#E0A43A", fillOpacity: 0.95, weight: 2 }}
         >
           <Tooltip>{alert.alert_type_label}</Tooltip>
         </CircleMarker>
@@ -56,7 +56,7 @@ export default function AlertsMap({ centre, alerts, picked, onPick }: AlertsMapP
         <Circle
           center={[picked.lat, picked.lng]}
           radius={150}
-          pathOptions={{ color: "#CF6A5F", fillColor: "#CF6A5F", fillOpacity: 0.2, dashArray: "4 4" }}
+          pathOptions={{ color: "#E05A50", fillColor: "#E05A50", fillOpacity: 0.15, dashArray: "4 4" }}
         />
       )}
     </MapContainer>

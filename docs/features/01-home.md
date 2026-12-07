@@ -7,8 +7,9 @@ The home page **is a map** (changed on the owner's request, 2026-11-12). It show
 1. The app opens on the map and **asks for your location straight away** (decision D22). A blue **pin** marks exactly where you are, with a faint ring showing how accurate the device's fix is ("pin accurate to about 20 m"). If you say no, or your position can't be found, the map shows the ranks around **Johannesburg CBD**, explains why, and offers **Try again** and search.
 2. A search box floats at the top: type an area ("Sandton", "Soweto"…) and the map moves there and shows its ranks. Recent searches appear as chips under the box (this device only, decision D10) with a **Clear** button.
 3. A status line says how many ranks are shown and where ("8 taxi ranks within 10 km of you").
-4. Tap a rank pin: a small card shows its name, address and distance, with a link to its details and walking directions.
-5. **Options at the bottom.** On a phone the app's bottom bar becomes the options row: **Ranks · Nearby · Walk Trail · Alerts · More** (More opens everything else), so there is one row of buttons, not two. On tablets and desktops a row of pills over the map lists Taxi Ranks · Nearby Transport · Taxi Routes · Walking Trails · Live Alerts · E-hailing · Stop a Taxi · Fares · Safety Centre.
+4. **Rank pins** (owner's reference, 2026-12-07): each taxi rank is a round pink pin with a minibus, and its name sits beside it on the home map (`showLabels` on MapView).
+5. **Tap a rank pin** (owner's request, 2026-12-07): a card shows the rank's name and distance, then **where its taxis go and the fare for each**: one row per destination, a big pink destination button next to its fare (approved passenger-reported fares, D25, labelled "Reported fares. Check with the driver."), and one **Walk there** button. A rank with no fares says "No fares yet. Ask the rank marshal." The card opens as a bottom sheet just above the tab bar; the Report and Ask RankUp buttons step aside while it is open. (`features/home/RankCard.tsx`, `useRankFares` → `GET /fares/taxi?origin_place_id=`).
+6. **Navigation.** On a phone the bottom bar has four tabs on every page: **Home · Services · Alerts · Account**. Services is a grid of every other feature. On tablets and desktops a row of pills over the map lists Taxi Ranks · Nearby Transport · Taxi Routes · Walking Trails · Live Alerts · E-hailing · Stop a Taxi · Fares · Safety Centre.
 6. **Map view** switcher in the top-right corner: Street, Satellite, Hybrid, Terrain, plus "find me". The full-screen button is hidden here because the home map already fills the screen. (Shared with every other map, feature 15.)
 
 Kept deliberately simple on phones (owner's request, 2026-11-12): one search box, one short status line ("5 taxi ranks within 10 km of you"), two map buttons, one bottom bar. The pin's accuracy is shown as a ring (and in the pin's tooltip), not as text.
@@ -16,7 +17,7 @@ Kept deliberately simple on phones (owner's request, 2026-11-12): one search box
 ## Where the code lives
 | Side | Path |
 |---|---|
-| Frontend | `frontend/src/features/home/HomePage.tsx` (one file). Map: `frontend/src/components/map/MapView.tsx` (`onFindMe`/`locating` let the page own the location request; `userPosition`/`userAccuracyM` draw the "You are here" pin and accuracy ring). Hook: `useGeolocation({ highAccuracy: true })`. Default centre: `components/map/defaults.ts`. The app shell drops its page padding and footer on `/` and swaps the phone bottom bar to `HOME_BOTTOM_NAV` (`AppShell.tsx`, `navigation.ts`). |
+| Frontend | `frontend/src/features/home/HomePage.tsx` (one file). Map: `frontend/src/components/map/MapView.tsx` (`onFindMe`/`locating` let the page own the location request; `userPosition`/`userAccuracyM` draw the "You are here" pin and accuracy ring). Hook: `useGeolocation({ highAccuracy: true })`. Default centre: `components/map/defaults.ts`. The app shell drops its page padding and footer on `/` and uses the same four phone tabs as every page (`BOTTOM_NAV` in `navigation.ts`). |
 | Backend | No home-specific code. It reuses `places` and `geo`. |
 
 ## Data
@@ -43,7 +44,7 @@ Nothing new. Recent searches live in `localStorage` under `rankup.recentSearches
 - Your location is kept in memory only (`OriginContext`) and never sent anywhere except as the `nearby` query.
 
 ## Tests
-`frontend/src/app/app.test.tsx` ("home page (map)"): the position is requested once on open with high accuracy and the ranks around it load; the phone bottom bar shows Ranks · Nearby · Walk Trail · Alerts · More; denied location falls back to the CBD with a message and **Try again**; searching an area moves the map and stores the recent search. Map pins are checked in the browser only (Leaflet is not unit tested).
+`frontend/src/app/app.test.tsx` ("home page (map)"): the position is requested once on open with high accuracy and the ranks around it load; the phone bottom bar shows Home · Services · Alerts · Account; Services lists every feature as a tile; `features/home/RankCard.test.tsx` checks the rank card lists destinations and fares for that rank only; denied location falls back to the CBD with a message and **Try again**; searching an area moves the map and stores the recent search. Map pins are checked in the browser only (Leaflet is not unit tested).
 
 ## Status
 ✅ Frontend done · ✅ Tested (map home, 2026-11-12). Safety notices preview was dropped from this page: notices live in the Safety Centre (feature 07).

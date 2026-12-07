@@ -31,7 +31,7 @@ export function RouteFinderPage() {
     <>
       <PageHeader
         title="Taxi routes"
-        intro="Tell us where you're going. We'll show which rank has taxis there, starting with ranks closest to you."
+        intro="Which rank has taxis to where you're going."
       />
       <div className="space-y-6">
         <section className="card space-y-4" aria-labelledby="trip-title">

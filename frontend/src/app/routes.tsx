@@ -19,6 +19,7 @@ import { PlaceDetailPage } from "../features/places/PlaceDetailPage";
 import { RankFinderPage } from "../features/ranks/RankFinderPage";
 import { ReportPage } from "../features/reports/ReportPage";
 import { RouteFinderPage } from "../features/routes/RouteFinderPage";
+import { ServicesPage } from "../features/services/ServicesPage";
 import { WalkTrailPage } from "../features/walk/WalkTrailPage";
 import { AppShell } from "./AppShell";
 
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
     element: <AppShell />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "services", element: <ServicesPage /> },
       { path: "nearby", element: <NearbyPage /> },
       { path: "ranks", element: <RankFinderPage /> },
       { path: "places/:placeId", element: <PlaceDetailPage /> },

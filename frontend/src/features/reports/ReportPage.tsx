@@ -95,7 +95,7 @@ export function ReportPage() {
 
   return (
     <>
-      <PageHeader title="Report a problem" intro="Tell us when something in RankUp is wrong, or about a safety concern." />
+      <PageHeader title="Report a problem" intro="Tell us what's wrong or unsafe." />
       <form onSubmit={onSubmit} className="card mx-auto max-w-2xl space-y-5" noValidate>
         {targetType && targetId && (
           <p className="rounded-btn bg-white/10 px-3 py-2 text-sm text-fg">You're reporting {TARGET_WORDS[targetType]}.</p>

@@ -2,6 +2,7 @@ import {
   CarTaxiFront,
   CircleHelp,
   Footprints,
+  Grip,
   Hand,
   Home,
   MapPinned,
@@ -51,7 +52,12 @@ export const ACCOUNT_PATH = "/account";
 /** Shown in the menu only to moderators and admins (the backend checks again). */
 export const ADMIN_ITEM: NavItem = { to: "/admin", label: "Moderation", short: "Moderation", Icon: ShieldCheck };
 
-/** The four most important on the mobile bottom bar; the rest live under "More". */
-export const BOTTOM_NAV = ["/", "/nearby", "/ranks", "/signals"];
-/** On the home map the bottom bar IS the options row, so "Home" gives way to more destinations. */
-export const HOME_BOTTOM_NAV = ["/ranks", "/nearby", "/walk-trail", "/alerts"];
+/** "Services": one grid of every feature (the phone's bottom bar keeps just four tabs). */
+export const SERVICES_ITEM: NavItem = { to: "/services", label: "Services", short: "Services", Icon: Grip };
+
+/** The tiles on the Services page: everything except the bottom-bar tabs and Emergency (always in the header). */
+export const SERVICE_ITEMS: NavItem[] = NAV_ITEMS.filter((item) => !["/", "/alerts", "/account", "/emergency"].includes(item.to));
+
+/** The phone's bottom bar: four tabs, the same on every page (owner's request, 2026-12-07). */
+export const BOTTOM_NAV = ["/", "/services", "/alerts", "/account"];
+export const HOME_BOTTOM_NAV = BOTTOM_NAV;

@@ -3,7 +3,7 @@
  * you're walking or riding, and get a walking route back to where you started.
  * Everything stays on your phone, and only while this page is open.
  */
-import { CarTaxiFront, Footprints, Loader2, Lock, Play, Route as RouteIcon, Square, Timer, Undo2 } from "lucide-react";
+import { CarTaxiFront, Footprints, Loader2, Lock, Play, Square, Timer, Undo2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { LazyMapView } from "../../components/map/LazyMapView";
@@ -44,8 +44,8 @@ export function WalkTrailPage() {
   return (
     <>
       <PageHeader
-        title="Walk trail"
-        intro="See how far you've walked, and get guided back to where you started if you're not sure of the way."
+        title="Walk Trail"
+        intro="Track your walk. Get guided back."
       />
 
       <div className="space-y-4">
@@ -54,22 +54,9 @@ export function WalkTrailPage() {
             <h2 id="walk-start-title" className="text-lg font-semibold text-fg">
               Start a walk
             </h2>
-            <ul className="space-y-2 text-fg-2">
-              <li className="flex gap-2">
-                <RouteIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-300" aria-hidden="true" /> Your path is drawn on the
-                map as you walk, with the distance and time.
-              </li>
-              <li className="flex gap-2">
-                <Undo2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-300" aria-hidden="true" />
-                <span>
-                  Tap <strong className="text-fg">Guide me back</strong> any time for a walking route to your starting point.
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent-300" aria-hidden="true" /> Private: your walk stays on this
-                phone, only while this page is open, and is forgotten when you stop.
-              </li>
-            </ul>
+            <p className="flex gap-2 text-sm text-fg-2">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Private: your walk stays on this phone.
+            </p>
             {walk.status === "denied" && (
               <p role="alert" className="text-sm text-caution-300">
                 Location is off for this site. Allow location in your browser settings, then try again.
