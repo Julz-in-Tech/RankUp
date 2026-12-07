@@ -7,4 +7,4 @@ factory-boy>=3.3
 ruff>=0.8
 bandit>=1.7
 pip-audit>=2.7
-uv>=0.8                       # creates the hash-locked requirements .txt files
+uv>=0.13.12                       # creates the hash-locked requirements .txt files
