@@ -18,7 +18,7 @@ There is one file per feature. Every file uses the same sections:
 | 02 | [Nearby transport and map](02-nearby-transport-map.md) | ✅ Done |
 | 03 | [Taxi rank finder](03-taxi-rank-finder.md) | ✅ Done |
 | 04 | [Taxi route finder](04-taxi-routes.md) | ✅ Route finder done · Tested (variations, stops, operators planned) |
-| 05 | [How to stop a taxi (hand signals)](05-hand-signal-guide.md) | Planned (needs owner decision on sources, D7) |
+| 05 | [How to stop a taxi (hand signals)](05-hand-signal-guide.md) | 🟡 Four sourced signs shown (reported, not checked); verified guides planned |
 | 06 | [E-hailing pickup information](06-ehailing-pickup-info.md) | ✅ Backend done · Frontend done · Tested |
 | 07 | [Passenger safety centre](07-safety-centre.md) | ✅ Notices, emergency numbers, reporting done · Tested (trip sharing later) |
 | 08 | [Reports and moderation](08-reports-moderation.md) | 🟡 Submission + moderation state machine done · Tested (staff API and "My reports" wait for accounts) |

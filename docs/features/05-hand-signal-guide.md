@@ -66,3 +66,18 @@ Write access is staff only, MFA protected and audited. Guide text is plain text 
 
 ## Status
 Planned — **needs real, sourced signal data before it is useful to passengers.** *2026-11-26:* not built on purpose. D7 shows only `verified` or `official` guides; published research alone is not verification (and the best-known research and illustrations are copyrighted). Needs an owner decision: a field check of research-sourced signals, or permission from a published source.
+
+*2026-12-07 (owner decision, D7):* the Stop a Taxi page (`frontend/src/features/info/InfoPages.tsx`) now shows **four signs from published reports**, listed in `frontend/src/features/info/handSignals.ts`:
+- **Town:** index finger up (Johannesburg, including Cosmo City). Mail & Guardian, 28 June 2013; Randburg Sun, 3 April 2023.
+- **Local trip:** index finger down (Cosmo City, where it is also used for Randburg). Randburg Sun.
+- **Orange Farm:** palm up, fingers curled round an invisible fruit (Johannesburg). Mail & Guardian.
+- **Diepsloot:** hand waved up and down (Cosmo City). Randburg Sun.
+
+How they are shown:
+- Each sign gives the place it's used, a linked source and the label "Reported – not checked by RankUp".
+- Text only, no illustrations.
+- Sources were checked on 2026-12-07.
+- Train station, shopping mall, T-junction and Sebenza were left out because no source could be found.
+- Tests: `frontend/src/features/info/handSignals.test.tsx` checks that every sign has a place and a source, and that unconfirmed ones stay out.
+
+The backend `hand_signals` app, admin verification and illustrations are still planned.
