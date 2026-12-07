@@ -24,6 +24,7 @@ import { ComingSoon, PageHeader } from "../../components/ui/States";
 import { EmergencyContacts } from "../safety/EmergencyContacts";
 import { SafetyNoticeList } from "../safety/SafetyNoticeList";
 import { SafetyTips } from "../safety/SafetyTips";
+import { HAND_SIGNALS, SIGNALS_CHECKED_ON } from "./handSignals";
 
 /** The reminder shown wherever we talk about choosing a taxi. */
 function ConfirmReminder() {
@@ -63,9 +64,48 @@ export function SignalGuidePage() {
           ))}
         </ol>
 
+        <section className="space-y-3" aria-labelledby="signals-title">
+          <div>
+            <h2 id="signals-title" className="flex items-center gap-2 text-lg font-semibold text-fg">
+              <Hand className="h-5 w-5 text-brand-300" aria-hidden="true" />
+              Signs reported in Gauteng
+            </h2>
+            <p className="text-sm text-fg-2">
+              The same sign can mean a different place in a different area, so each one says where it's used.
+              These come from published reports and haven't been checked at the ranks by RankUp yet.
+            </p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {HAND_SIGNALS.map((signal) => (
+              <li key={signal.destination} className="surface space-y-2 rounded-card p-4">
+                <p className="font-semibold text-fg">{signal.destination}</p>
+                <p className="text-fg">{signal.how}</p>
+                <p className="flex items-center gap-1.5 text-sm text-fg-2">
+                  <MapPin className="h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+                  Used in {signal.where}
+                </p>
+                {signal.note && <p className="text-sm text-fg-2">{signal.note}</p>}
+                <p className="text-xs text-fg-3">
+                  Reported – not checked by RankUp. Source:{" "}
+                  {signal.sources.map((source, index) => (
+                    <span key={source.url}>
+                      {index > 0 && "; "}
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
+                        {source.publisher}, “{source.title}”
+                      </a>{" "}
+                      ({source.published})
+                    </span>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-fg-3">Sources checked on {SIGNALS_CHECKED_ON}.</p>
+        </section>
+
         <ComingSoon
-          title="Verified signal guides are coming soon"
-          message="The same hand signal can mean different destinations in different areas, so we only show a signal together with the place it's used, its source and when it was last checked."
+          title="Verified guides with illustrations are coming"
+          message="We'll add more signs, with pictures, once we've checked them at the ranks and recorded their source and date."
         />
 
         <section className="card space-y-3" aria-labelledby="not-sure-title">
