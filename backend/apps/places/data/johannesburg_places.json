@@ -565,6 +565,34 @@
       ],
       "description": "Long-distance departures reported by the RankUp team. We haven't mapped exactly where it is yet. Ask locally before you travel.",
       "source": "placeholder"
+    },
+    {
+      "external_ref": "osm:node/2920292751",
+      "lat": -25.9225167,
+      "lng": 28.020694,
+      "description": "Named \"Ext 2 Taxi Rank\" on OpenStreetMap.",
+      "address_text": "King Senzagakhona Road, Diepsloot",
+      "aliases": [
+        "Ext 2 Taxi Rank",
+        "Diepsloot Ext 2",
+        "Diepsloot rank"
+      ],
+      "name": "Diepsloot Ext 2 Taxi Rank",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
+    },
+    {
+      "external_ref": "osm:node/10654255559",
+      "lat": -25.9423971,
+      "lng": 28.0169298,
+      "description": "Marked as a taxi rank on OpenStreetMap, without a name.",
+      "address_text": "Zonki'Zizwe Street, Diepsloot",
+      "aliases": [
+        "Diepsloot"
+      ],
+      "name": "Taxi rank, Zonki'Zizwe Street",
+      "category": "taxi_rank",
+      "source": "openstreetmap"
     }
   ]
 }
